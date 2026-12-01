@@ -1,6 +1,6 @@
 {
   "schema": "jbis.sire.rank.manifest/v1",
-  "updatedAt": "2026-12-01T12:15:28+09:00",
+  "updatedAt": "2026-12-01T14:55:07+09:00",
   "types": {
     "t1-2yo-central": {
       "name": "中央 サラ系 2歳",
@@ -548,7 +548,11 @@
       "t4-gen-central@2024": "ok",
       "t4-gen-central@2023": "ok",
       "t5-gen-overall@2024": "ok",
-      "t5-gen-overall@2023": "ok"
+      "t5-gen-overall@2023": "ok",
+      "t2-annual-central-turf@2026": "ok",
+      "t2-annual-central-dirt@2026": "ok",
+      "t3-annual-overall-turf@2026": "ok",
+      "t3-annual-overall-dirt@2026": "ok"
     }
   }
 }
