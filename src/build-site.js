@@ -126,6 +126,9 @@ for (const b of boards) {
   const latestOut = {
     schema: "jbis.sire.rank.latest/v1",
     type: b.t.id,
+    base: b.t.base, // 榜单族 id（场地筛选按此聚合）
+    surface: b.t.surface, // overall | turf | dirt
+    surfaceLabel: b.t.surfaceLabel,
     board: b.boardId,
     boardMode: b.t.board,
     year: b.y1 ? parseInt(b.y1, 10) : null,
@@ -173,7 +176,7 @@ for (const b of boards) {
   console.log(`[build] ${b.boardId}: date=${latest.date} rows=${latest.rows.length}`);
 }
 
-// ---- 板索引（UI 的 tabs / 年份切换依据） ----
+// ---- 板索引（UI 的 tabs / 场地 / 年份切换依据） ----
 const index = {
   schema: "jbis.sire.rank.index/v1",
   generatedAt: new Date().toISOString(),
@@ -182,7 +185,16 @@ const index = {
       .filter((b) => b.t.id === t.id && b.y1)
       .map((b) => parseInt(b.y1, 10))
       .sort((a, b2) => b2 - a);
-    return { id: t.id, name: t.name, jp: t.jp, board: t.board, years: ys };
+    return {
+      id: t.id,
+      base: t.base,           // 榜单族（前端 L2/L4 分组用）
+      surface: t.surface,     // overall | turf | dirt
+      surfaceLabel: t.surfaceLabel,
+      name: t.name,
+      jp: t.jp,
+      board: t.board,
+      years: ys,
+    };
   }),
 };
 fs.writeFileSync(path.join(derivedRoot, "index.json"), JSON.stringify(index));

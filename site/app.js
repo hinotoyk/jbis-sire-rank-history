@@ -2,8 +2,10 @@
 // 简约清爽版：4 套低彩主题（?theme=mint|mist|ink|sand），默认 mint 薄荷
 const $ = (s) => document.querySelector(s);
 const MB_PAGE = 30; // MB 端明细分页：默认 30 条，「查看更多」每次增量 +30 追加（PC 保持「展开全部」现状）
-const state = { type: null, year: null, index: null, latest: null, period: "daily", expanded: false, limit: 50, mbShown: MB_PAGE, mbPrev: 0, chartTab: "bar" };
+const state = { type: null, year: null, surface: "overall", index: null, latest: null, period: "daily", expanded: false, limit: 50, mbShown: MB_PAGE, mbPrev: 0, chartTab: "bar" };
 const TYPE_ORDER = ["t1-2yo-central", "t2-annual-central", "t3-annual-overall", "t4-gen-central", "t5-gen-overall"];
+// 馬場维度（L4）：仅「年度別サイアー」有——JBIS 的 2歳榜/世代別榜带 racetype1=芝/ダート 会返回空
+const SURFACE_ORDER = ["overall", "turf", "dirt"];
 // 一级导航分组（仅 MB 启用三层导航）：L1 类别 → L2 区分（中央/総合）→ L3 年度；
 // PC 恢复平铺 5 板完整名 tab（无 L2）。2歳 只有中央，无 L2
 const GROUPS = [
@@ -11,7 +13,11 @@ const GROUPS = [
   { id: "annual", labelMb: "年度別サイアー サラ系", boards: ["t2-annual-central", "t3-annual-overall"] },
   { id: "generation", labelMb: "世代別サイアー サラ系", boards: ["t4-gen-central", "t5-gen-overall"] },
 ];
-const groupOf = (id) => GROUPS.find((g) => g.boards.includes(id));
+// 采集单元 = 榜单族 × 場（id 形如 t2-annual-central / t2-annual-central-turf / ...-dirt）。
+// 导航切换按「族」走，场地与年度作为同层筛选维度叠加。
+const typeOf = (id) => state.index?.types.find((x) => x.id === id) || null;
+const baseIdOf = (id) => typeOf(id)?.base || id;
+const groupOf = (id) => GROUPS.find((g) => g.boards.includes(baseIdOf(id)));
 const charts = {};
 const REDUCE_MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FONT_BODY = '"Segoe UI", "Microsoft YaHei", "Hiragino Kaku Gothic ProN", system-ui, sans-serif';
@@ -91,6 +97,7 @@ JB.device.onChange(() => {
   state.mbPrev = 0;
   renderTabs(); // 导航形态随设备重建（PC 平铺 / MB 三层）
   renderDivSwitch(groupOf(state.type));
+  renderSurfaceSwitch(typeOf(state.type));
   renderHint();
   renderBar(); // 跨断点重设柱图 grid
   renderTable();
@@ -115,7 +122,8 @@ function applyChartTab() {
 async function main() {
   const index = await json("derived/index.json");
   state.index = index;
-  const ids = index.types.filter((t) => TYPE_ORDER.includes(t.id)).map((t) => t.id);
+  // 深链 type 可以是场地变体（如 t2-annual-central-dirt），所以按全部 id 校验
+  const ids = index.types.filter((t) => TYPE_ORDER.includes(t.base)).map((t) => t.id);
   renderTabs();
   const defType = ids.includes(qsType)
     ? qsType
@@ -131,9 +139,10 @@ async function main() {
 function renderTabs() {
   const tabs = $("#type-tabs");
   tabs.innerHTML = "";
-  const types = state.index.types.filter((t) => TYPE_ORDER.includes(t.id));
+  // 按「族」筛选（base），场地变体不进 L1
+  const types = state.index.types.filter((t) => TYPE_ORDER.includes(t.base));
   if (JB.device.isMb()) {
-    const avail = new Set(types.map((t) => t.id));
+    const avail = new Set(types.map((t) => t.base));
     for (const g of GROUPS.filter((g) => g.boards.some((b) => avail.has(b)))) {
       const b = document.createElement("button");
       b.textContent = g.labelMb;
@@ -142,11 +151,16 @@ function renderTabs() {
       tabs.appendChild(b);
     }
   } else {
-    for (const t of types) {
+    // PC：每族一个 tab（场地由下方「場」行切换）
+    for (const t of types.filter((x) => x.surface === "overall")) {
       const b = document.createElement("button");
       b.textContent = t.name;
-      b.dataset.id = t.id;
-      b.onclick = () => selectType(t.id);
+      b.dataset.id = t.base;
+      b.onclick = () => {
+        // 切族时尽量保留当前场地（目标族有该变体才用，否则回落総合）
+        const variant = state.surface === "overall" ? null : typeOf(`${t.base}-${state.surface}`);
+        selectType(variant ? variant.id : t.id, state.year);
+      };
       tabs.appendChild(b);
     }
   }
@@ -156,27 +170,34 @@ function renderTabs() {
 function syncTabsOn() {
   const mb = JB.device.isMb();
   const g = groupOf(state.type);
+  const base = baseIdOf(state.type);
   document.querySelectorAll("#type-tabs button").forEach((b) =>
-    b.classList.toggle("on", mb ? b.dataset.group === g?.id : b.dataset.id === state.type)
+    b.classList.toggle("on", mb ? b.dataset.group === g?.id : b.dataset.id === base)
   );
 }
 
-// L1（仅 MB 三层导航生效）：切换类别——保持区内当前选择，否则优先中央、兜底第一个可用板
+// L1（仅 MB 三层导航生效）：切换类别——保持区内当前选择、并尽量保留当前场地
 function selectGroup(gid) {
   if (groupOf(state.type)?.id === gid) return;
   const g = GROUPS.find((x) => x.id === gid);
   const avail = g.boards.filter((b) => state.index.types.some((t) => t.id === b));
-  const next = avail.includes(state.type)
-    ? state.type
+  const curBase = baseIdOf(state.type);
+  const nextBase = avail.includes(curBase)
+    ? curBase
     : avail.find((b) => b.includes("central")) || avail[0];
-  selectType(next, state.year); // selectType 内部会回退到该板最新年度
+  const surf = typeOf(state.type)?.surface || "overall";
+  const variant = surf === "overall" ? null : typeOf(`${nextBase}-${surf}`);
+  selectType(variant ? variant.id : nextBase, state.year);
 }
 
-async function selectType(id, year) {
-  const t = state.index.types.find((x) => x.id === id);
+async function selectType(id, year, surface) {
+  const t = typeOf(id) || state.index.types.find((x) => TYPE_ORDER.includes(x.base));
+  id = t.id;
   state.type = id;
+  state.surface = t.surface || "overall";
   syncTabsOn();
   renderDivSwitch(groupOf(id));
+  renderSurfaceSwitch(t);
   // 统一"板 = 类型 × 年度"：默认展示最新年份；cohort（世代別）仅影响能否回采历史年度
   state.year = t.years.length ? (t.years.includes(year) ? year : t.years[0]) : null;
   // 深链双向同步：切换榜单/年度即回写 URL（replaceState 不留历史），刷新/分享保持当前视图；theme 参数原样保留
@@ -236,11 +257,15 @@ function renderDivSwitch(g) {
     return;
   }
   nav.classList.add("show");
+  const base = baseIdOf(state.type);
   nav.innerHTML = avail
-    .map((b) => `<button data-b="${b}" class="${b === state.type ? "on" : ""}">${b.includes("overall") ? "総合" : "中央"}</button>`)
+    .map((b) => `<button data-b="${b}" class="${b === base ? "on" : ""}">${b.includes("overall") ? "総合" : "中央"}</button>`)
     .join("");
   nav.querySelectorAll("button").forEach((btn) => {
-    btn.onclick = () => selectType(btn.dataset.b, state.year);
+    // 切区分时保留当前场地（该族有对应变体就用，否则回落総合）
+    const surf = state.surface;
+    const variant = surf === "overall" ? null : typeOf(`${btn.dataset.b}-${surf}`);
+    btn.onclick = () => selectType(variant ? variant.id : btn.dataset.b, state.year);
   });
 }
 
@@ -259,6 +284,34 @@ function renderYearSwitch(t) {
     t.years.map((y) => `<button data-y="${y}" class="${y === state.year ? "on" : ""}">${y}</button>`).join("");
   nav.querySelectorAll("button").forEach((b) => {
     b.onclick = () => selectType(t.id, parseInt(b.dataset.y, 10));
+  });
+}
+
+// L4：馬場切换器（総合/芝/ダート）——放在年度行下方；仅「年度別サイアー」有此维度
+// （2歳榜 / 世代別榜 JBIS 无场地细分，此时整行隐藏，不显示禁用态）
+function renderSurfaceSwitch(t) {
+  const nav = $("#surface-switch");
+  if (!t) {
+    nav.classList.remove("show");
+    nav.innerHTML = "";
+    return;
+  }
+  const variants = SURFACE_ORDER
+    .map((s) => state.index.types.find((x) => x.base === t.base && x.surface === s && x.years.length))
+    .filter(Boolean);
+  if (variants.length < 2) {
+    nav.classList.remove("show");
+    nav.innerHTML = "";
+    return;
+  }
+  nav.classList.add("show");
+  nav.innerHTML =
+    `<span class="ys-label">場</span>` +
+    variants
+      .map((v) => `<button data-b="${v.id}" class="${v.id === state.type ? "on" : ""}">${esc(v.surfaceLabel)}</button>`)
+      .join("");
+  nav.querySelectorAll("button").forEach((b) => {
+    b.onclick = () => selectType(b.dataset.b, state.year);
   });
 }
 
