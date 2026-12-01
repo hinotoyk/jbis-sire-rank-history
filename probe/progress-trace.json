@@ -1,0 +1,17 @@
+{
+  "phase": "done",
+  "sires": 28,
+  "requests": 601,
+  "ok": 601,
+  "err": 0,
+  "elapsedSec": 1239,
+  "officialSum": 107219.6,
+  "centralSum": 107219.6,
+  "belong1Sum": 115175.3,
+  "localSum": 99791.3,
+  "overseaSum": 0,
+  "exactAfterTrace": 28,
+  "maxResidual": 0,
+  "failedRecords": 0,
+  "failedNames": []
+}

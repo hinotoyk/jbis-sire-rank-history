@@ -1,0 +1,425 @@
+{
+  "requests": 45,
+  "siress": [
+    {
+      "name": "キタサンブラック",
+      "id": "0001155349",
+      "off": 22477.5,
+      "belong1": 21977.5,
+      "belong0": 21977.5,
+      "deltaB0": 500,
+      "exactB0": false,
+      "rows": 123
+    },
+    {
+      "name": "エピファネイア",
+      "id": "0001124297",
+      "off": 16935.9,
+      "belong1": 16625.9,
+      "belong0": 17297.9,
+      "deltaB0": -362,
+      "exactB0": false,
+      "rows": 63
+    },
+    {
+      "name": "タワーオブロンドン",
+      "id": "0001209439",
+      "off": 15415.7,
+      "belong1": 14917.7,
+      "belong0": 18244.1,
+      "deltaB0": -2828.4,
+      "exactB0": false,
+      "rows": 64
+    },
+    {
+      "name": "グレーターロンドン",
+      "id": "0001149061",
+      "off": 12789.6,
+      "belong1": 13023.1,
+      "belong0": 14158.7,
+      "deltaB0": -1369.1,
+      "exactB0": false,
+      "rows": 66
+    },
+    {
+      "name": "ルヴァンスレーヴ",
+      "id": "0001205475",
+      "off": 12485.2,
+      "belong1": 12285.2,
+      "belong0": 23761.4,
+      "deltaB0": -11276.2,
+      "exactB0": false,
+      "rows": 96
+    },
+    {
+      "name": "ダノンスマッシュ",
+      "id": "0001208468",
+      "off": 10594.4,
+      "belong1": 10444.4,
+      "belong0": 12867.7,
+      "deltaB0": -2273.3,
+      "exactB0": false,
+      "rows": 75
+    },
+    {
+      "name": "ナダル(USA)",
+      "id": "0001328857",
+      "off": 10460.5,
+      "belong1": 16960.5,
+      "belong0": 17237.2,
+      "deltaB0": -6776.7,
+      "exactB0": false,
+      "rows": 51
+    },
+    {
+      "name": "ホットロッドチャーリー(USA)",
+      "id": "0001349317",
+      "off": 9580.6,
+      "belong1": 9460.6,
+      "belong0": 15045.1,
+      "deltaB0": -5464.5,
+      "exactB0": false,
+      "rows": 56
+    },
+    {
+      "name": "マインドユアビスケッツ(USA)",
+      "id": "0001302899",
+      "off": 9476.5,
+      "belong1": 10581.5,
+      "belong0": 13962.8,
+      "deltaB0": -4486.3,
+      "exactB0": false,
+      "rows": 111
+    },
+    {
+      "name": "ドレフォン(USA)",
+      "id": "0001240055",
+      "off": 8117,
+      "belong1": 8517,
+      "belong0": 9385,
+      "deltaB0": -1268,
+      "exactB0": false,
+      "rows": 71
+    },
+    {
+      "name": "フィレンツェファイア(USA)",
+      "id": "0001252338",
+      "off": 5883,
+      "belong1": 5103,
+      "belong0": 10989.6,
+      "deltaB0": -5106.6,
+      "exactB0": false,
+      "rows": 57
+    },
+    {
+      "name": "スワーヴリチャード",
+      "id": "0001190059",
+      "off": 5798.9,
+      "belong1": 5739.9,
+      "belong0": 5930.9,
+      "deltaB0": -132,
+      "exactB0": false,
+      "rows": 45
+    },
+    {
+      "name": "シャンハイボビー(USA)",
+      "id": "0001162862",
+      "off": 5654.5,
+      "belong1": 6854.5,
+      "belong0": 17141.4,
+      "deltaB0": -11486.9,
+      "exactB0": false,
+      "rows": 79
+    },
+    {
+      "name": "オルフェーヴル",
+      "id": "0001090360",
+      "off": 5390,
+      "belong1": 5092,
+      "belong0": 6312.2,
+      "deltaB0": -922.2,
+      "exactB0": false,
+      "rows": 77
+    },
+    {
+      "name": "ウインブライト",
+      "id": "0001188466",
+      "off": 4946,
+      "belong1": 4887,
+      "belong0": 5114,
+      "deltaB0": -168,
+      "exactB0": false,
+      "rows": 36
+    },
+    {
+      "name": "フィエールマン",
+      "id": "0001204307",
+      "off": 4944,
+      "belong1": 4164,
+      "belong0": 5596.1,
+      "deltaB0": -652.1,
+      "exactB0": false,
+      "rows": 39
+    },
+    {
+      "name": "ミスチヴィアスアレックス(USA)",
+      "id": "0001350527",
+      "off": 4368,
+      "belong1": 4290,
+      "belong0": 12504.9,
+      "deltaB0": -8136.9,
+      "exactB0": false,
+      "rows": 44
+    },
+    {
+      "name": "ウィルテイクチャージ(USA)",
+      "id": "0001177347",
+      "off": 4231,
+      "belong1": 3971,
+      "belong0": 13079.5,
+      "deltaB0": -8848.5,
+      "exactB0": false,
+      "rows": 72
+    },
+    {
+      "name": "マテラスカイ(USA)",
+      "id": "0001222285",
+      "off": 4153,
+      "belong1": 4490.5,
+      "belong0": 14846.4,
+      "deltaB0": -10693.4,
+      "exactB0": false,
+      "rows": 80
+    },
+    {
+      "name": "ダノンプレミアム",
+      "id": "0001208294",
+      "off": 3775,
+      "belong1": 3505,
+      "belong0": 5664.3,
+      "deltaB0": -1889.3,
+      "exactB0": false,
+      "rows": 40
+    },
+    {
+      "name": "ミスターメロディ(USA)",
+      "id": "0001241663",
+      "off": 3535,
+      "belong1": 3685,
+      "belong0": 11929.7,
+      "deltaB0": -8394.7,
+      "exactB0": false,
+      "rows": 54
+    },
+    {
+      "name": "ミッキーアイル",
+      "id": "0001141719",
+      "off": 3245,
+      "belong1": 3167,
+      "belong0": 4680.5,
+      "deltaB0": -1435.5,
+      "exactB0": false,
+      "rows": 46
+    },
+    {
+      "name": "ジャスタウェイ",
+      "id": "0001106251",
+      "off": 2768,
+      "belong1": 2972,
+      "belong0": 3393.6,
+      "deltaB0": -625.6,
+      "exactB0": false,
+      "rows": 39
+    },
+    {
+      "name": "リアルインパクト",
+      "id": "0001088812",
+      "off": 2622.8,
+      "belong1": 2772.8,
+      "belong0": 3404.6,
+      "deltaB0": -781.8,
+      "exactB0": false,
+      "rows": 17
+    },
+    {
+      "name": "モーニン(USA)",
+      "id": "0001193277",
+      "off": 2468,
+      "belong1": 2390,
+      "belong0": 14872.1,
+      "deltaB0": -12404.1,
+      "exactB0": false,
+      "rows": 67
+    },
+    {
+      "name": "サトノアラジン",
+      "id": "0001137571",
+      "off": 1979,
+      "belong1": 1859,
+      "belong0": 3127,
+      "deltaB0": -1148,
+      "exactB0": false,
+      "rows": 20
+    },
+    {
+      "name": "ヘンリーバローズ",
+      "id": "0001208483",
+      "off": 1944.7,
+      "belong1": 1511,
+      "belong0": 3142.5,
+      "deltaB0": -1197.8,
+      "exactB0": false,
+      "rows": 28
+    },
+    {
+      "name": "キセキ",
+      "id": "0001190850",
+      "off": 1904,
+      "belong1": 1704,
+      "belong0": 5877.6,
+      "deltaB0": -3973.6,
+      "exactB0": false,
+      "rows": 45
+    },
+    {
+      "name": "エスポワールシチー",
+      "id": "0000888832",
+      "off": 1716,
+      "belong1": 2416,
+      "belong0": 4876,
+      "deltaB0": -3160,
+      "exactB0": false,
+      "rows": 36
+    },
+    {
+      "name": "カレンブラックヒル",
+      "id": "0001110454",
+      "off": 1560,
+      "belong1": 1590,
+      "belong0": 6438.6,
+      "deltaB0": -4878.6,
+      "exactB0": false,
+      "rows": 36
+    },
+    {
+      "name": "タニノフランケル(IRE)",
+      "id": "0001228783",
+      "off": 1334,
+      "belong1": 1074,
+      "belong0": 3174.1,
+      "deltaB0": -1840.1,
+      "exactB0": false,
+      "rows": 19
+    },
+    {
+      "name": "Charlatan(USA)",
+      "id": "0001364713",
+      "off": 1229,
+      "belong1": 1244,
+      "belong0": 5014,
+      "deltaB0": -3785,
+      "exactB0": false,
+      "rows": 9
+    },
+    {
+      "name": "トーセンレーヴ",
+      "id": "0001088332",
+      "off": 1209,
+      "belong1": 1120,
+      "belong0": 1601.5,
+      "deltaB0": -392.5,
+      "exactB0": false,
+      "rows": 5
+    },
+    {
+      "name": "ネロ",
+      "id": "0001139796",
+      "off": 798.8,
+      "belong1": 150,
+      "belong0": 2207.8,
+      "deltaB0": -1409,
+      "exactB0": false,
+      "rows": 9
+    },
+    {
+      "name": "ディーマジェスティ",
+      "id": "0001167517",
+      "off": 798,
+      "belong1": 720,
+      "belong0": 2729,
+      "deltaB0": -1931,
+      "exactB0": false,
+      "rows": 19
+    },
+    {
+      "name": "Corniche(USA)",
+      "id": "0001350652",
+      "off": 605,
+      "belong1": 156,
+      "belong0": 156,
+      "deltaB0": 449,
+      "exactB0": false,
+      "rows": 2
+    },
+    {
+      "name": "トランセンド",
+      "id": "0000989072",
+      "off": 434.3,
+      "belong1": 0,
+      "belong0": 692.6,
+      "deltaB0": -258.3,
+      "exactB0": false,
+      "rows": 6
+    },
+    {
+      "name": "St Mark&#39;s Basilica(FR)",
+      "id": "0001349309",
+      "off": 378,
+      "belong1": 228,
+      "belong0": 378,
+      "deltaB0": 0,
+      "exactB0": true,
+      "rows": 4
+    },
+    {
+      "name": "セイウンコウセイ",
+      "id": "0001171762",
+      "off": 228,
+      "belong1": 0,
+      "belong0": 204,
+      "deltaB0": 24,
+      "exactB0": false,
+      "rows": 8
+    },
+    {
+      "name": "サブノジュニア",
+      "id": "0001188664",
+      "off": 170,
+      "belong1": 0,
+      "belong0": 1332.5,
+      "deltaB0": -1162.5,
+      "exactB0": false,
+      "rows": 6
+    },
+    {
+      "name": "ブラックタイド",
+      "id": "0000722797",
+      "off": 89,
+      "belong1": 0,
+      "belong0": 89,
+      "deltaB0": 0,
+      "exactB0": true,
+      "rows": 4
+    },
+    {
+      "name": "インティ",
+      "id": "0001189892",
+      "off": 0,
+      "belong1": 22.5,
+      "belong0": 7292,
+      "deltaB0": -7292,
+      "exactB0": false,
+      "rows": 37
+    }
+  ]
+}

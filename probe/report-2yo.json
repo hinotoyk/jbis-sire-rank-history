@@ -1,0 +1,7124 @@
+{
+  "generatedAt": "2026-11-30T07:39:57.859Z",
+  "summary": {
+    "board": "t1-2yo-central 2026 中央 サラ系 2歳",
+    "boardTotal": 245,
+    "verified": 245,
+    "exactCount": 217,
+    "exactRate": 88.57,
+    "mismatchCount": 28,
+    "progenyPagesAvg": 1.02,
+    "requests": 252,
+    "ok": 252,
+    "err": 0,
+    "bytes": 7702772,
+    "elapsedSec": 754,
+    "errors": []
+  },
+  "sires": [
+    {
+      "rank": 1,
+      "id": "0001266977",
+      "name": "エフフォーリア",
+      "offspringRows": 102,
+      "progenyPages": 2,
+      "computed": {
+        "prizeSum": 36634.5,
+        "prizePositive": 44,
+        "ranCount": 64,
+        "bySexPrize": {
+          "牡": 27826.2,
+          "牝": 8808.3,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 36634.5,
+        "runners": 66,
+        "starts": 136,
+        "wins": 26,
+        "aei": 2.09
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 2,
+      "id": "0001215724",
+      "name": "サートゥルナーリア",
+      "offspringRows": 105,
+      "progenyPages": 2,
+      "computed": {
+        "prizeSum": 28811.4,
+        "prizePositive": 38,
+        "ranCount": 65,
+        "bySexPrize": {
+          "牡": 17455.6,
+          "牝": 11355.8,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 28811.4,
+        "runners": 66,
+        "starts": 123,
+        "wins": 19,
+        "aei": 1.64
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 3,
+      "id": "0001237042",
+      "name": "コントレイル",
+      "offspringRows": 115,
+      "progenyPages": 2,
+      "computed": {
+        "prizeSum": 25457.2,
+        "prizePositive": 49,
+        "ranCount": 66,
+        "bySexPrize": {
+          "牝": 8098.8,
+          "牡": 17358.4
+        }
+      },
+      "official": {
+        "prizeOverall": 25457.2,
+        "runners": 66,
+        "starts": 131,
+        "wins": 19,
+        "aei": 1.45
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 4,
+      "id": "0001155349",
+      "name": "キタサンブラック",
+      "offspringRows": 125,
+      "progenyPages": 2,
+      "computed": {
+        "prizeSum": 22477.5,
+        "prizePositive": 46,
+        "ranCount": 70,
+        "bySexPrize": {
+          "牡": 9702,
+          "牝": 12775.5
+        }
+      },
+      "official": {
+        "prizeOverall": 22477.5,
+        "runners": 72,
+        "starts": 117,
+        "wins": 18,
+        "aei": 1.18
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 5,
+      "id": "0001120570",
+      "name": "キズナ",
+      "offspringRows": 83,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 22292.6,
+        "prizePositive": 37,
+        "ranCount": 53,
+        "bySexPrize": {
+          "牡": 14813.6,
+          "牝": 7479
+        }
+      },
+      "official": {
+        "prizeOverall": 22292.6,
+        "runners": 51,
+        "starts": 94,
+        "wins": 16,
+        "aei": 1.65
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 6,
+      "id": "0001330729",
+      "name": "シスキン(USA)",
+      "offspringRows": 38,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 22185.4,
+        "prizePositive": 21,
+        "ranCount": 30,
+        "bySexPrize": {
+          "牡": 9670.1,
+          "牝": 12515.3
+        }
+      },
+      "official": {
+        "prizeOverall": 22185.4,
+        "runners": 30,
+        "starts": 64,
+        "wins": 13,
+        "aei": 2.79
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 7,
+      "id": "0001171845",
+      "name": "シルバーステート",
+      "offspringRows": 67,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 21595.6,
+        "prizePositive": 31,
+        "ranCount": 41,
+        "bySexPrize": {
+          "牡": 10967.2,
+          "牝": 10628.4
+        }
+      },
+      "official": {
+        "prizeOverall": 21595.6,
+        "runners": 42,
+        "starts": 83,
+        "wins": 15,
+        "aei": 1.94
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 8,
+      "id": "0001138240",
+      "name": "モーリス",
+      "offspringRows": 79,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 17528.6,
+        "prizePositive": 27,
+        "ranCount": 50,
+        "bySexPrize": {
+          "牡": 6681,
+          "牝": 10847.6
+        }
+      },
+      "official": {
+        "prizeOverall": 17528.6,
+        "runners": 50,
+        "starts": 95,
+        "wins": 12,
+        "aei": 1.32
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 9,
+      "id": "0001124297",
+      "name": "エピファネイア",
+      "offspringRows": 63,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 16935.9,
+        "prizePositive": 33,
+        "ranCount": 38,
+        "bySexPrize": {
+          "牡": 6798.6,
+          "牝": 10137.3
+        }
+      },
+      "official": {
+        "prizeOverall": 16935.9,
+        "runners": 39,
+        "starts": 73,
+        "wins": 14,
+        "aei": 1.64
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 10,
+      "id": "0001237164",
+      "name": "サリオス",
+      "offspringRows": 76,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 16100.4,
+        "prizePositive": 28,
+        "ranCount": 50,
+        "bySexPrize": {
+          "牝": 10453.4,
+          "牡": 5278,
+          "セ": 369
+        }
+      },
+      "official": {
+        "prizeOverall": 16100.4,
+        "runners": 51,
+        "starts": 110,
+        "wins": 10,
+        "aei": 1.19
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 11,
+      "id": "0001209439",
+      "name": "タワーオブロンドン",
+      "offspringRows": 49,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 15415.7,
+        "prizePositive": 26,
+        "ranCount": 38,
+        "bySexPrize": {
+          "牝": 12266.7,
+          "牡": 3149
+        }
+      },
+      "official": {
+        "prizeOverall": 15415.7,
+        "runners": 41,
+        "starts": 110,
+        "wins": 6,
+        "aei": 1.42
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 12,
+      "id": "0001142673",
+      "name": "ビッグアーサー",
+      "offspringRows": 59,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 13476.8,
+        "prizePositive": 17,
+        "ranCount": 37,
+        "bySexPrize": {
+          "牡": 11617.8,
+          "牝": 1859
+        }
+      },
+      "official": {
+        "prizeOverall": 13476.8,
+        "runners": 39,
+        "starts": 86,
+        "wins": 8,
+        "aei": 1.3
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 13,
+      "id": "0001149061",
+      "name": "グレーターロンドン",
+      "offspringRows": 58,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 13023.1,
+        "prizePositive": 29,
+        "ranCount": 41,
+        "bySexPrize": {
+          "牝": 3375.5,
+          "牡": 9647.6
+        }
+      },
+      "official": {
+        "prizeOverall": 12789.6,
+        "runners": 42,
+        "starts": 96,
+        "wins": 10,
+        "aei": 1.15
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -233.5
+      }
+    },
+    {
+      "rank": 14,
+      "id": "0001205475",
+      "name": "ルヴァンスレーヴ",
+      "offspringRows": 65,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 12485.2,
+        "prizePositive": 28,
+        "ranCount": 44,
+        "bySexPrize": {
+          "牡": 6738.2,
+          "牝": 5747
+        }
+      },
+      "official": {
+        "prizeOverall": 12485.2,
+        "runners": 45,
+        "starts": 84,
+        "wins": 13,
+        "aei": 1.05
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 15,
+      "id": "0001221956",
+      "name": "アドマイヤマーズ",
+      "offspringRows": 61,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 11222.4,
+        "prizePositive": 26,
+        "ranCount": 50,
+        "bySexPrize": {
+          "牝": 4992.2,
+          "牡": 6230.2
+        }
+      },
+      "official": {
+        "prizeOverall": 11222.4,
+        "runners": 50,
+        "starts": 103,
+        "wins": 7,
+        "aei": 0.85
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 16,
+      "id": "0001362205",
+      "name": "Flightline(USA)",
+      "offspringRows": 21,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 11128.6,
+        "prizePositive": 8,
+        "ranCount": 8,
+        "bySexPrize": {
+          "牡": 9029.6,
+          "牝": 2099
+        }
+      },
+      "official": {
+        "prizeOverall": 11128.6,
+        "runners": 8,
+        "starts": 18,
+        "wins": 7,
+        "aei": 5.24
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 17,
+      "id": "0001206175",
+      "name": "インディチャンプ",
+      "offspringRows": 43,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 10595,
+        "prizePositive": 17,
+        "ranCount": 25,
+        "bySexPrize": {
+          "牝": 2276,
+          "牡": 8319
+        }
+      },
+      "official": {
+        "prizeOverall": 10595,
+        "runners": 27,
+        "starts": 64,
+        "wins": 6,
+        "aei": 1.48
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 18,
+      "id": "0001208468",
+      "name": "ダノンスマッシュ",
+      "offspringRows": 55,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 10444.4,
+        "prizePositive": 25,
+        "ranCount": 36,
+        "bySexPrize": {
+          "牝": 6054.4,
+          "牡": 4390
+        }
+      },
+      "official": {
+        "prizeOverall": 10594.4,
+        "runners": 40,
+        "starts": 103,
+        "wins": 8,
+        "aei": 1
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 150
+      }
+    },
+    {
+      "rank": 19,
+      "id": "0001328857",
+      "name": "ナダル(USA)",
+      "offspringRows": 47,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 16960.5,
+        "prizePositive": 15,
+        "ranCount": 27,
+        "bySexPrize": {
+          "牡": 9429,
+          "牝": 7531.5
+        }
+      },
+      "official": {
+        "prizeOverall": 10460.5,
+        "runners": 28,
+        "starts": 44,
+        "wins": 11,
+        "aei": 1.41
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -6500
+      }
+    },
+    {
+      "rank": 20,
+      "id": "0001189721",
+      "name": "レイデオロ",
+      "offspringRows": 70,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 9759.2,
+        "prizePositive": 25,
+        "ranCount": 51,
+        "bySexPrize": {
+          "牡": 7202.6,
+          "牝": 2556.6
+        }
+      },
+      "official": {
+        "prizeOverall": 9759.2,
+        "runners": 51,
+        "starts": 88,
+        "wins": 6,
+        "aei": 0.72
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 21,
+      "id": "0001349317",
+      "name": "ホットロッドチャーリー(USA)",
+      "offspringRows": 42,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 9460.6,
+        "prizePositive": 16,
+        "ranCount": 22,
+        "bySexPrize": {
+          "牡": 6138.6,
+          "牝": 3322,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 9580.6,
+        "runners": 25,
+        "starts": 62,
+        "wins": 7,
+        "aei": 1.44
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 120
+      }
+    },
+    {
+      "rank": 22,
+      "id": "0001302899",
+      "name": "マインドユアビスケッツ(USA)",
+      "offspringRows": 93,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 10701.5,
+        "prizePositive": 17,
+        "ranCount": 55,
+        "bySexPrize": {
+          "牝": 4682.5,
+          "牡": 6019,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 9476.5,
+        "runners": 59,
+        "starts": 108,
+        "wins": 8,
+        "aei": 0.61
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -1225
+      }
+    },
+    {
+      "rank": 23,
+      "id": "0001042049",
+      "name": "ルーラーシップ",
+      "offspringRows": 72,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 8498,
+        "prizePositive": 26,
+        "ranCount": 42,
+        "bySexPrize": {
+          "牡": 4582,
+          "牝": 3916
+        }
+      },
+      "official": {
+        "prizeOverall": 8498,
+        "runners": 42,
+        "starts": 85,
+        "wins": 4,
+        "aei": 0.76
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 24,
+      "id": "0001215726",
+      "name": "クリソベリル",
+      "offspringRows": 54,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 8417.4,
+        "prizePositive": 21,
+        "ranCount": 33,
+        "bySexPrize": {
+          "牝": 2997,
+          "牡": 5420.4,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 8417.4,
+        "runners": 34,
+        "starts": 73,
+        "wins": 5,
+        "aei": 0.93
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 25,
+      "id": "0001228749",
+      "name": "ジャンダルム(USA)",
+      "offspringRows": 36,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 8388.6,
+        "prizePositive": 14,
+        "ranCount": 22,
+        "bySexPrize": {
+          "牡": 3399.4,
+          "セ": 78,
+          "牝": 4911.2
+        }
+      },
+      "official": {
+        "prizeOverall": 8388.6,
+        "runners": 22,
+        "starts": 70,
+        "wins": 3,
+        "aei": 1.44
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 26,
+      "id": "0001240055",
+      "name": "ドレフォン(USA)",
+      "offspringRows": 64,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 8517,
+        "prizePositive": 19,
+        "ranCount": 35,
+        "bySexPrize": {
+          "牡": 2877,
+          "牝": 5640
+        }
+      },
+      "official": {
+        "prizeOverall": 8117,
+        "runners": 36,
+        "starts": 65,
+        "wins": 8,
+        "aei": 0.85
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -400
+      }
+    },
+    {
+      "rank": 27,
+      "id": "0001170063",
+      "name": "リオンディーズ",
+      "offspringRows": 34,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 8059.8,
+        "prizePositive": 14,
+        "ranCount": 19,
+        "bySexPrize": {
+          "牡": 4680.4,
+          "牝": 3379.4
+        }
+      },
+      "official": {
+        "prizeOverall": 8059.8,
+        "runners": 19,
+        "starts": 36,
+        "wins": 6,
+        "aei": 1.6
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 28,
+      "id": "0001298815",
+      "name": "ニューイヤーズデイ(USA)",
+      "offspringRows": 56,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 7820,
+        "prizePositive": 23,
+        "ranCount": 36,
+        "bySexPrize": {
+          "牝": 2003,
+          "牡": 5817,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 7820,
+        "runners": 38,
+        "starts": 76,
+        "wins": 5,
+        "aei": 0.78
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 29,
+      "id": "0001213491",
+      "name": "モズアスコット(USA)",
+      "offspringRows": 50,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 7462,
+        "prizePositive": 14,
+        "ranCount": 26,
+        "bySexPrize": {
+          "牡": 5436,
+          "牝": 2026,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 7462,
+        "runners": 27,
+        "starts": 60,
+        "wins": 4,
+        "aei": 1.04
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 30,
+      "id": "0001028940",
+      "name": "ヘニーヒューズ(USA)",
+      "offspringRows": 37,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 7111.5,
+        "prizePositive": 14,
+        "ranCount": 21,
+        "bySexPrize": {
+          "牝": 4173.5,
+          "牡": 2938
+        }
+      },
+      "official": {
+        "prizeOverall": 7111.5,
+        "runners": 24,
+        "starts": 65,
+        "wins": 7,
+        "aei": 1.12
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 31,
+      "id": "0001221761",
+      "name": "ダノンキングリー",
+      "offspringRows": 31,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 7013,
+        "prizePositive": 13,
+        "ranCount": 20,
+        "bySexPrize": {
+          "牝": 2025,
+          "セ": 0,
+          "牡": 4988
+        }
+      },
+      "official": {
+        "prizeOverall": 7013,
+        "runners": 22,
+        "starts": 49,
+        "wins": 5,
+        "aei": 1.2
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 32,
+      "id": "0001089850",
+      "name": "ロードカナロア",
+      "offspringRows": 68,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 6995.9,
+        "prizePositive": 17,
+        "ranCount": 38,
+        "bySexPrize": {
+          "牡": 3318.9,
+          "牝": 3677
+        }
+      },
+      "official": {
+        "prizeOverall": 6995.9,
+        "runners": 38,
+        "starts": 66,
+        "wins": 5,
+        "aei": 0.69
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 33,
+      "id": "0001162905",
+      "name": "サトノクラウン",
+      "offspringRows": 60,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 6773,
+        "prizePositive": 19,
+        "ranCount": 33,
+        "bySexPrize": {
+          "牝": 1794,
+          "牡": 4740,
+          "セ": 239
+        }
+      },
+      "official": {
+        "prizeOverall": 6773,
+        "runners": 33,
+        "starts": 71,
+        "wins": 5,
+        "aei": 0.77
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 34,
+      "id": "0001157711",
+      "name": "リアルスティール",
+      "offspringRows": 53,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 6760,
+        "prizePositive": 15,
+        "ranCount": 27,
+        "bySexPrize": {
+          "牝": 3552,
+          "セ": 0,
+          "牡": 3208
+        }
+      },
+      "official": {
+        "prizeOverall": 6760,
+        "runners": 29,
+        "starts": 51,
+        "wins": 4,
+        "aei": 0.88
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 35,
+      "id": "0001181460",
+      "name": "デクラレーションオブウォー(USA)",
+      "offspringRows": 51,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 6714,
+        "prizePositive": 17,
+        "ranCount": 34,
+        "bySexPrize": {
+          "牝": 1731,
+          "牡": 4983,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 6714,
+        "runners": 34,
+        "starts": 74,
+        "wins": 5,
+        "aei": 0.74
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 36,
+      "id": "0001226634",
+      "name": "カラヴァッジオ(USA)",
+      "offspringRows": 33,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 6676.6,
+        "prizePositive": 9,
+        "ranCount": 17,
+        "bySexPrize": {
+          "牝": 2981.6,
+          "牡": 3695,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 6676.6,
+        "runners": 17,
+        "starts": 43,
+        "wins": 4,
+        "aei": 1.48
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 37,
+      "id": "0001142398",
+      "name": "イスラボニータ",
+      "offspringRows": 58,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 6671.8,
+        "prizePositive": 14,
+        "ranCount": 31,
+        "bySexPrize": {
+          "牡": 4734.8,
+          "牝": 1937
+        }
+      },
+      "official": {
+        "prizeOverall": 6671.8,
+        "runners": 33,
+        "starts": 70,
+        "wins": 4,
+        "aei": 0.76
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 38,
+      "id": "0001293348",
+      "name": "ブリックスアンドモルタル(USA)",
+      "offspringRows": 76,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 6541,
+        "prizePositive": 20,
+        "ranCount": 36,
+        "bySexPrize": {
+          "牡": 4333,
+          "牝": 2208,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 6541,
+        "runners": 38,
+        "starts": 87,
+        "wins": 2,
+        "aei": 0.65
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 39,
+      "id": "0001252338",
+      "name": "フィレンツェファイア(USA)",
+      "offspringRows": 38,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 5883,
+        "prizePositive": 16,
+        "ranCount": 25,
+        "bySexPrize": {
+          "牝": 2994,
+          "牡": 2889,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 5883,
+        "runners": 26,
+        "starts": 66,
+        "wins": 4,
+        "aei": 0.85
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 40,
+      "id": "0001104811",
+      "name": "ゴールドシップ",
+      "offspringRows": 58,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 5881.7,
+        "prizePositive": 15,
+        "ranCount": 34,
+        "bySexPrize": {
+          "牡": 4027.7,
+          "牝": 1854
+        }
+      },
+      "official": {
+        "prizeOverall": 5881.7,
+        "runners": 36,
+        "starts": 84,
+        "wins": 3,
+        "aei": 0.62
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 41,
+      "id": "0001190059",
+      "name": "スワーヴリチャード",
+      "offspringRows": 44,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 5739.9,
+        "prizePositive": 13,
+        "ranCount": 28,
+        "bySexPrize": {
+          "牝": 4422.9,
+          "牡": 1317,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 5798.9,
+        "runners": 29,
+        "starts": 59,
+        "wins": 3,
+        "aei": 0.75
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 59
+      }
+    },
+    {
+      "rank": 42,
+      "id": "0001162862",
+      "name": "シャンハイボビー(USA)",
+      "offspringRows": 39,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 6854.5,
+        "prizePositive": 12,
+        "ranCount": 19,
+        "bySexPrize": {
+          "牡": 5127.5,
+          "牝": 1727
+        }
+      },
+      "official": {
+        "prizeOverall": 5654.5,
+        "runners": 23,
+        "starts": 59,
+        "wins": 4,
+        "aei": 0.93
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -1200
+      }
+    },
+    {
+      "rank": 43,
+      "id": "0001293778",
+      "name": "ベンバトル(GB)",
+      "offspringRows": 59,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 5458.4,
+        "prizePositive": 13,
+        "ranCount": 36,
+        "bySexPrize": {
+          "牝": 3315.4,
+          "牡": 2143
+        }
+      },
+      "official": {
+        "prizeOverall": 5458.4,
+        "runners": 38,
+        "starts": 88,
+        "wins": 2,
+        "aei": 0.54
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 44,
+      "id": "0001191607",
+      "name": "アルアイン",
+      "offspringRows": 39,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 5424,
+        "prizePositive": 13,
+        "ranCount": 23,
+        "bySexPrize": {
+          "牡": 3514,
+          "牝": 1130,
+          "セ": 780
+        }
+      },
+      "official": {
+        "prizeOverall": 5424,
+        "runners": 25,
+        "starts": 50,
+        "wins": 4,
+        "aei": 0.82
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 45,
+      "id": "0001170750",
+      "name": "ゴールドドリーム",
+      "offspringRows": 35,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 5418.6,
+        "prizePositive": 11,
+        "ranCount": 23,
+        "bySexPrize": {
+          "牡": 3870.6,
+          "牝": 1548
+        }
+      },
+      "official": {
+        "prizeOverall": 5418.6,
+        "runners": 25,
+        "starts": 51,
+        "wins": 5,
+        "aei": 0.82
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 46,
+      "id": "0001090360",
+      "name": "オルフェーヴル",
+      "offspringRows": 67,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 5390,
+        "prizePositive": 18,
+        "ranCount": 35,
+        "bySexPrize": {
+          "牝": 2118,
+          "牡": 3272,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 5390,
+        "runners": 35,
+        "starts": 60,
+        "wins": 4,
+        "aei": 0.58
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 47,
+      "id": "0001188466",
+      "name": "ウインブライト",
+      "offspringRows": 36,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 4946,
+        "prizePositive": 11,
+        "ranCount": 20,
+        "bySexPrize": {
+          "牡": 677,
+          "牝": 4269,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 4946,
+        "runners": 24,
+        "starts": 59,
+        "wins": 1,
+        "aei": 0.78
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 48,
+      "id": "0001204307",
+      "name": "フィエールマン",
+      "offspringRows": 34,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 4944,
+        "prizePositive": 13,
+        "ranCount": 20,
+        "bySexPrize": {
+          "牝": 1977,
+          "牡": 2967,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 4944,
+        "runners": 21,
+        "starts": 47,
+        "wins": 2,
+        "aei": 0.89
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 49,
+      "id": "0001090769",
+      "name": "ダノンバラード",
+      "offspringRows": 38,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 4608,
+        "prizePositive": 12,
+        "ranCount": 27,
+        "bySexPrize": {
+          "牝": 1584,
+          "牡": 3024
+        }
+      },
+      "official": {
+        "prizeOverall": 4608,
+        "runners": 27,
+        "starts": 67,
+        "wins": 3,
+        "aei": 0.64
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 50,
+      "id": "0001350527",
+      "name": "ミスチヴィアスアレックス(USA)",
+      "offspringRows": 29,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 4290,
+        "prizePositive": 9,
+        "ranCount": 16,
+        "bySexPrize": {
+          "牡": 3566,
+          "牝": 724
+        }
+      },
+      "official": {
+        "prizeOverall": 4368,
+        "runners": 18,
+        "starts": 44,
+        "wins": 2,
+        "aei": 0.91
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 78
+      }
+    },
+    {
+      "rank": 51,
+      "id": "0001177347",
+      "name": "ウィルテイクチャージ(USA)",
+      "offspringRows": 34,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 3971,
+        "prizePositive": 11,
+        "ranCount": 15,
+        "bySexPrize": {
+          "牝": 2393,
+          "牡": 1578
+        }
+      },
+      "official": {
+        "prizeOverall": 4231,
+        "runners": 16,
+        "starts": 37,
+        "wins": 2,
+        "aei": 1
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 260
+      }
+    },
+    {
+      "rank": 52,
+      "id": "0001222285",
+      "name": "マテラスカイ(USA)",
+      "offspringRows": 38,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 4490.5,
+        "prizePositive": 9,
+        "ranCount": 24,
+        "bySexPrize": {
+          "牡": 3463.5,
+          "牝": 1027
+        }
+      },
+      "official": {
+        "prizeOverall": 4153,
+        "runners": 31,
+        "starts": 71,
+        "wins": 3,
+        "aei": 0.5
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -337.5
+      }
+    },
+    {
+      "rank": 53,
+      "id": "0001228444",
+      "name": "ハイランドリール(IRE)",
+      "offspringRows": 17,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 3987,
+        "prizePositive": 6,
+        "ranCount": 10,
+        "bySexPrize": {
+          "牡": 2118,
+          "牝": 1869
+        }
+      },
+      "official": {
+        "prizeOverall": 3987,
+        "runners": 13,
+        "starts": 38,
+        "wins": 3,
+        "aei": 1.16
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 54,
+      "id": "0001346307",
+      "name": "ポエティックフレア(IRE)",
+      "offspringRows": 9,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 3788.9,
+        "prizePositive": 3,
+        "ranCount": 4,
+        "bySexPrize": {
+          "牡": 780,
+          "牝": 3008.9
+        }
+      },
+      "official": {
+        "prizeOverall": 3788.9,
+        "runners": 5,
+        "starts": 8,
+        "wins": 4,
+        "aei": 2.86
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 55,
+      "id": "0001208294",
+      "name": "ダノンプレミアム",
+      "offspringRows": 26,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 3775,
+        "prizePositive": 10,
+        "ranCount": 17,
+        "bySexPrize": {
+          "牝": 2268,
+          "牡": 1507
+        }
+      },
+      "official": {
+        "prizeOverall": 3775,
+        "runners": 18,
+        "starts": 36,
+        "wins": 2,
+        "aei": 0.79
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 56,
+      "id": "0001341999",
+      "name": "フォーウィールドライブ(USA)",
+      "offspringRows": 26,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 3743,
+        "prizePositive": 9,
+        "ranCount": 19,
+        "bySexPrize": {
+          "牡": 3743,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 3743,
+        "runners": 19,
+        "starts": 44,
+        "wins": 3,
+        "aei": 0.74
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 57,
+      "id": "0001211258",
+      "name": "カリフォルニアクローム(USA)",
+      "offspringRows": 27,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 3610,
+        "prizePositive": 8,
+        "ranCount": 12,
+        "bySexPrize": {
+          "牡": 816,
+          "牝": 2794
+        }
+      },
+      "official": {
+        "prizeOverall": 3610,
+        "runners": 12,
+        "starts": 30,
+        "wins": 2,
+        "aei": 1.13
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 58,
+      "id": "0001241663",
+      "name": "ミスターメロディ(USA)",
+      "offspringRows": 33,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 3685,
+        "prizePositive": 12,
+        "ranCount": 19,
+        "bySexPrize": {
+          "牡": 2078,
+          "牝": 1607
+        }
+      },
+      "official": {
+        "prizeOverall": 3535,
+        "runners": 19,
+        "starts": 39,
+        "wins": 2,
+        "aei": 0.7
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -150
+      }
+    },
+    {
+      "rank": 59,
+      "id": "0001226963",
+      "name": "サンダースノー(IRE)",
+      "offspringRows": 33,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 3313,
+        "prizePositive": 9,
+        "ranCount": 19,
+        "bySexPrize": {
+          "牡": 2786,
+          "牝": 527
+        }
+      },
+      "official": {
+        "prizeOverall": 3313,
+        "runners": 20,
+        "starts": 35,
+        "wins": 2,
+        "aei": 0.62
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 60,
+      "id": "0001302275",
+      "name": "Mitole(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 3275.9,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 3275.9
+        }
+      },
+      "official": {
+        "prizeOverall": 3275.9,
+        "runners": 1,
+        "starts": 4,
+        "wins": 2,
+        "aei": 12.34
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 61,
+      "id": "0001141719",
+      "name": "ミッキーアイル",
+      "offspringRows": 36,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 3245,
+        "prizePositive": 13,
+        "ranCount": 21,
+        "bySexPrize": {
+          "牝": 1413,
+          "牡": 1832
+        }
+      },
+      "official": {
+        "prizeOverall": 3245,
+        "runners": 24,
+        "starts": 60,
+        "wins": 1,
+        "aei": 0.51
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 62,
+      "id": "0001350454",
+      "name": "Life Is Good(USA)",
+      "offspringRows": 8,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 3161.5,
+        "prizePositive": 8,
+        "ranCount": 8,
+        "bySexPrize": {
+          "牝": 1099,
+          "牡": 2062.5
+        }
+      },
+      "official": {
+        "prizeOverall": 3161.5,
+        "runners": 8,
+        "starts": 16,
+        "wins": 1,
+        "aei": 1.49
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 63,
+      "id": "0001124405",
+      "name": "ロゴタイプ",
+      "offspringRows": 11,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 3098,
+        "prizePositive": 5,
+        "ranCount": 6,
+        "bySexPrize": {
+          "牡": 3098,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 3098,
+        "runners": 6,
+        "starts": 15,
+        "wins": 3,
+        "aei": 1.95
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 64,
+      "id": "0001175221",
+      "name": "サトノダイヤモンド",
+      "offspringRows": 26,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 3082.8,
+        "prizePositive": 5,
+        "ranCount": 15,
+        "bySexPrize": {
+          "牝": 179,
+          "牡": 2903.8
+        }
+      },
+      "official": {
+        "prizeOverall": 3082.8,
+        "runners": 15,
+        "starts": 25,
+        "wins": 2,
+        "aei": 0.77
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 65,
+      "id": "0001351610",
+      "name": "Blue Point(IRE)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 3078.6,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 3078.6
+        }
+      },
+      "official": {
+        "prizeOverall": 3078.6,
+        "runners": 1,
+        "starts": 3,
+        "wins": 1,
+        "aei": 11.6
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 66,
+      "id": "0001383170",
+      "name": "Nashville(USA)",
+      "offspringRows": 6,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2998,
+        "prizePositive": 4,
+        "ranCount": 6,
+        "bySexPrize": {
+          "牝": 1324,
+          "牡": 1674
+        }
+      },
+      "official": {
+        "prizeOverall": 2998,
+        "runners": 6,
+        "starts": 13,
+        "wins": 3,
+        "aei": 1.88
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 67,
+      "id": "0001221464",
+      "name": "ロジャーバローズ",
+      "offspringRows": 24,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2965.2,
+        "prizePositive": 8,
+        "ranCount": 15,
+        "bySexPrize": {
+          "牡": 357,
+          "牝": 2608.2
+        }
+      },
+      "official": {
+        "prizeOverall": 2965.2,
+        "runners": 18,
+        "starts": 46,
+        "wins": 1,
+        "aei": 0.62
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 68,
+      "id": "0001085636",
+      "name": "パイロ(USA)",
+      "offspringRows": 15,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2922,
+        "prizePositive": 4,
+        "ranCount": 9,
+        "bySexPrize": {
+          "牝": 1849,
+          "牡": 1073
+        }
+      },
+      "official": {
+        "prizeOverall": 2922,
+        "runners": 9,
+        "starts": 18,
+        "wins": 3,
+        "aei": 1.22
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 69,
+      "id": "0001185811",
+      "name": "サングレーザー",
+      "offspringRows": 4,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2891.8,
+        "prizePositive": 2,
+        "ranCount": 4,
+        "bySexPrize": {
+          "牡": 2813.8,
+          "牝": 78
+        }
+      },
+      "official": {
+        "prizeOverall": 2891.8,
+        "runners": 4,
+        "starts": 13,
+        "wins": 2,
+        "aei": 2.72
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 70,
+      "id": "0001084779",
+      "name": "Into Mischief(USA)",
+      "offspringRows": 5,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2820,
+        "prizePositive": 5,
+        "ranCount": 5,
+        "bySexPrize": {
+          "牡": 2820
+        }
+      },
+      "official": {
+        "prizeOverall": 2820,
+        "runners": 5,
+        "starts": 7,
+        "wins": 3,
+        "aei": 2.13
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 71,
+      "id": "0001204521",
+      "name": "ステルヴィオ",
+      "offspringRows": 25,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2792,
+        "prizePositive": 8,
+        "ranCount": 18,
+        "bySexPrize": {
+          "牡": 895,
+          "牝": 1897
+        }
+      },
+      "official": {
+        "prizeOverall": 2792,
+        "runners": 21,
+        "starts": 50,
+        "wins": 1,
+        "aei": 0.5
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 72,
+      "id": "0001106251",
+      "name": "ジャスタウェイ",
+      "offspringRows": 30,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2972,
+        "prizePositive": 9,
+        "ranCount": 14,
+        "bySexPrize": {
+          "牝": 1578,
+          "牡": 1394
+        }
+      },
+      "official": {
+        "prizeOverall": 2768,
+        "runners": 16,
+        "starts": 40,
+        "wins": 2,
+        "aei": 0.65
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -204
+      }
+    },
+    {
+      "rank": 73,
+      "id": "0000985381",
+      "name": "ディスクリートキャット(USA)",
+      "offspringRows": 19,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2759,
+        "prizePositive": 8,
+        "ranCount": 13,
+        "bySexPrize": {
+          "牡": 2502,
+          "牝": 257
+        }
+      },
+      "official": {
+        "prizeOverall": 2759,
+        "runners": 13,
+        "starts": 32,
+        "wins": 2,
+        "aei": 0.8
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 74,
+      "id": "0001083691",
+      "name": "マジェスティックウォリアー(USA)",
+      "offspringRows": 34,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2734,
+        "prizePositive": 10,
+        "ranCount": 18,
+        "bySexPrize": {
+          "牡": 1969,
+          "牝": 765
+        }
+      },
+      "official": {
+        "prizeOverall": 2734,
+        "runners": 19,
+        "starts": 39,
+        "wins": 2,
+        "aei": 0.54
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 75,
+      "id": "0001173702",
+      "name": "ファインニードル",
+      "offspringRows": 17,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2629,
+        "prizePositive": 5,
+        "ranCount": 10,
+        "bySexPrize": {
+          "牝": 710,
+          "牡": 1919,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 2629,
+        "runners": 10,
+        "starts": 17,
+        "wins": 3,
+        "aei": 0.99
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 76,
+      "id": "0001088812",
+      "name": "リアルインパクト",
+      "offspringRows": 12,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2772.8,
+        "prizePositive": 4,
+        "ranCount": 9,
+        "bySexPrize": {
+          "牝": 1936.8,
+          "牡": 836
+        }
+      },
+      "official": {
+        "prizeOverall": 2622.8,
+        "runners": 10,
+        "starts": 20,
+        "wins": 2,
+        "aei": 0.99
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -150
+      }
+    },
+    {
+      "rank": 77,
+      "id": "0001313862",
+      "name": "Too Darn Hot(GB)",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2619.6,
+        "prizePositive": 2,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牝": 2619.6
+        }
+      },
+      "official": {
+        "prizeOverall": 2619.6,
+        "runners": 2,
+        "starts": 3,
+        "wins": 2,
+        "aei": 4.94
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 78,
+      "id": "0001193277",
+      "name": "モーニン(USA)",
+      "offspringRows": 13,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2468,
+        "prizePositive": 5,
+        "ranCount": 7,
+        "bySexPrize": {
+          "牝": 78,
+          "牡": 2390,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 2468,
+        "runners": 9,
+        "starts": 17,
+        "wins": 2,
+        "aei": 1.03
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 79,
+      "id": "0001096885",
+      "name": "トーセンラー",
+      "offspringRows": 4,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2270,
+        "prizePositive": 3,
+        "ranCount": 3,
+        "bySexPrize": {
+          "牡": 200,
+          "牝": 2070
+        }
+      },
+      "official": {
+        "prizeOverall": 2270,
+        "runners": 3,
+        "starts": 6,
+        "wins": 2,
+        "aei": 2.85
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 80,
+      "id": "0001162685",
+      "name": "ダノンレジェンド(USA)",
+      "offspringRows": 17,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2215,
+        "prizePositive": 5,
+        "ranCount": 7,
+        "bySexPrize": {
+          "牡": 2015,
+          "牝": 200
+        }
+      },
+      "official": {
+        "prizeOverall": 2215,
+        "runners": 7,
+        "starts": 19,
+        "wins": 0,
+        "aei": 1.19
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 81,
+      "id": "0001115148",
+      "name": "ハービンジャー(GB)",
+      "offspringRows": 18,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2069,
+        "prizePositive": 4,
+        "ranCount": 9,
+        "bySexPrize": {
+          "牡": 1890,
+          "牝": 179
+        }
+      },
+      "official": {
+        "prizeOverall": 2069,
+        "runners": 10,
+        "starts": 21,
+        "wins": 2,
+        "aei": 0.78
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 82,
+      "id": "0001346357",
+      "name": "ヴァンゴッホ(USA)",
+      "offspringRows": 22,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2042,
+        "prizePositive": 6,
+        "ranCount": 15,
+        "bySexPrize": {
+          "牝": 1516,
+          "牡": 526
+        }
+      },
+      "official": {
+        "prizeOverall": 2042,
+        "runners": 17,
+        "starts": 34,
+        "wins": 1,
+        "aei": 0.45
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 83,
+      "id": "0001107477",
+      "name": "ホッコータルマエ",
+      "offspringRows": 35,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2013,
+        "prizePositive": 8,
+        "ranCount": 15,
+        "bySexPrize": {
+          "牡": 1556,
+          "牝": 457,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 2013,
+        "runners": 16,
+        "starts": 24,
+        "wins": 1,
+        "aei": 0.47
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 84,
+      "id": "0001137571",
+      "name": "サトノアラジン",
+      "offspringRows": 10,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1859,
+        "prizePositive": 4,
+        "ranCount": 7,
+        "bySexPrize": {
+          "牡": 959,
+          "牝": 900
+        }
+      },
+      "official": {
+        "prizeOverall": 1979,
+        "runners": 8,
+        "starts": 19,
+        "wins": 2,
+        "aei": 0.93
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 120
+      }
+    },
+    {
+      "rank": 85,
+      "id": "0001025279",
+      "name": "シニスターミニスター(USA)",
+      "offspringRows": 24,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1954,
+        "prizePositive": 7,
+        "ranCount": 14,
+        "bySexPrize": {
+          "牝": 1324,
+          "牡": 630,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 1954,
+        "runners": 14,
+        "starts": 20,
+        "wins": 1,
+        "aei": 0.53
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 86,
+      "id": "0001208483",
+      "name": "ヘンリーバローズ",
+      "offspringRows": 12,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1511,
+        "prizePositive": 6,
+        "ranCount": 8,
+        "bySexPrize": {
+          "牡": 846,
+          "牝": 665
+        }
+      },
+      "official": {
+        "prizeOverall": 1944.7,
+        "runners": 9,
+        "starts": 22,
+        "wins": 0,
+        "aei": 0.81
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 433.7
+      }
+    },
+    {
+      "rank": 87,
+      "id": "0001190850",
+      "name": "キセキ",
+      "offspringRows": 25,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1904,
+        "prizePositive": 7,
+        "ranCount": 10,
+        "bySexPrize": {
+          "牝": 238,
+          "牡": 1666
+        }
+      },
+      "official": {
+        "prizeOverall": 1904,
+        "runners": 11,
+        "starts": 29,
+        "wins": 1,
+        "aei": 0.65
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 88,
+      "id": "0001164410",
+      "name": "Twirling Candy(USA)",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1900,
+        "prizePositive": 2,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牝": 1120,
+          "牡": 780
+        }
+      },
+      "official": {
+        "prizeOverall": 1900,
+        "runners": 2,
+        "starts": 3,
+        "wins": 2,
+        "aei": 3.58
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 89,
+      "id": "0001350466",
+      "name": "Baaeed(GB)",
+      "offspringRows": 8,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1822.8,
+        "prizePositive": 4,
+        "ranCount": 6,
+        "bySexPrize": {
+          "牝": 310,
+          "牡": 1512.8
+        }
+      },
+      "official": {
+        "prizeOverall": 1822.8,
+        "runners": 6,
+        "starts": 8,
+        "wins": 1,
+        "aei": 1.14
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 90,
+      "id": "0000991842",
+      "name": "リーチザクラウン",
+      "offspringRows": 6,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1810,
+        "prizePositive": 3,
+        "ranCount": 5,
+        "bySexPrize": {
+          "牡": 780,
+          "牝": 1030
+        }
+      },
+      "official": {
+        "prizeOverall": 1810,
+        "runners": 7,
+        "starts": 16,
+        "wins": 2,
+        "aei": 0.97
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 91,
+      "id": "0001136428",
+      "name": "ゴールドアクター",
+      "offspringRows": 11,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1778,
+        "prizePositive": 2,
+        "ranCount": 7,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 1778
+        }
+      },
+      "official": {
+        "prizeOverall": 1778,
+        "runners": 7,
+        "starts": 19,
+        "wins": 1,
+        "aei": 0.96
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 92,
+      "id": "0001288621",
+      "name": "Gun Runner(USA)",
+      "offspringRows": 8,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1739,
+        "prizePositive": 3,
+        "ranCount": 4,
+        "bySexPrize": {
+          "牝": 780,
+          "牡": 959
+        }
+      },
+      "official": {
+        "prizeOverall": 1739,
+        "runners": 5,
+        "starts": 7,
+        "wins": 2,
+        "aei": 1.31
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 93,
+      "id": "0001152403",
+      "name": "シュヴァルグラン",
+      "offspringRows": 22,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1727,
+        "prizePositive": 4,
+        "ranCount": 10,
+        "bySexPrize": {
+          "牡": 207,
+          "牝": 1520
+        }
+      },
+      "official": {
+        "prizeOverall": 1727,
+        "runners": 10,
+        "starts": 18,
+        "wins": 2,
+        "aei": 0.65
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 94,
+      "id": "0000888832",
+      "name": "エスポワールシチー",
+      "offspringRows": 19,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2416,
+        "prizePositive": 5,
+        "ranCount": 12,
+        "bySexPrize": {
+          "牝": 237,
+          "牡": 2179
+        }
+      },
+      "official": {
+        "prizeOverall": 1716,
+        "runners": 13,
+        "starts": 27,
+        "wins": 2,
+        "aei": 0.5
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -700
+      }
+    },
+    {
+      "rank": 95,
+      "id": "0001191873",
+      "name": "サンライズノヴァ",
+      "offspringRows": 5,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1680,
+        "prizePositive": 2,
+        "ranCount": 3,
+        "bySexPrize": {
+          "牝": 780,
+          "牡": 900
+        }
+      },
+      "official": {
+        "prizeOverall": 1680,
+        "runners": 4,
+        "starts": 8,
+        "wins": 2,
+        "aei": 1.58
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 96,
+      "id": "0001144167",
+      "name": "Karakontie(JPN)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1640,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 1640
+        }
+      },
+      "official": {
+        "prizeOverall": 1640,
+        "runners": 1,
+        "starts": 5,
+        "wins": 1,
+        "aei": 6.18
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 97,
+      "id": "0001208666",
+      "name": "グローリーヴェイズ",
+      "offspringRows": 17,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1587,
+        "prizePositive": 4,
+        "ranCount": 9,
+        "bySexPrize": {
+          "牝": 278,
+          "牡": 1309
+        }
+      },
+      "official": {
+        "prizeOverall": 1587,
+        "runners": 10,
+        "starts": 19,
+        "wins": 1,
+        "aei": 0.6
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 98,
+      "id": "0001346117",
+      "name": "Yaupon(USA)",
+      "offspringRows": 7,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1570,
+        "prizePositive": 3,
+        "ranCount": 6,
+        "bySexPrize": {
+          "牡": 1570
+        }
+      },
+      "official": {
+        "prizeOverall": 1570,
+        "runners": 6,
+        "starts": 9,
+        "wins": 1,
+        "aei": 0.99
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 99,
+      "id": "0001110454",
+      "name": "カレンブラックヒル",
+      "offspringRows": 15,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1590,
+        "prizePositive": 6,
+        "ranCount": 10,
+        "bySexPrize": {
+          "牝": 477,
+          "牡": 1113
+        }
+      },
+      "official": {
+        "prizeOverall": 1560,
+        "runners": 11,
+        "starts": 28,
+        "wins": 1,
+        "aei": 0.53
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -30
+      }
+    },
+    {
+      "rank": 100,
+      "id": "0001218645",
+      "name": "ワールドプレミア",
+      "offspringRows": 22,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1486,
+        "prizePositive": 4,
+        "ranCount": 13,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 1486
+        }
+      },
+      "official": {
+        "prizeOverall": 1486,
+        "runners": 13,
+        "starts": 23,
+        "wins": 1,
+        "aei": 0.43
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 101,
+      "id": "0000996482",
+      "name": "ロジユニヴァース",
+      "offspringRows": 6,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1458,
+        "prizePositive": 4,
+        "ranCount": 4,
+        "bySexPrize": {
+          "牡": 868,
+          "牝": 590
+        }
+      },
+      "official": {
+        "prizeOverall": 1458,
+        "runners": 4,
+        "starts": 10,
+        "wins": 2,
+        "aei": 1.37
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 102,
+      "id": "0001207641",
+      "name": "アルクトス",
+      "offspringRows": 9,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1415,
+        "prizePositive": 5,
+        "ranCount": 6,
+        "bySexPrize": {
+          "牡": 137,
+          "牝": 1278
+        }
+      },
+      "official": {
+        "prizeOverall": 1415,
+        "runners": 7,
+        "starts": 15,
+        "wins": 1,
+        "aei": 0.76
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 103,
+      "id": "0001206059",
+      "name": "オメガパフューム",
+      "offspringRows": 25,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1393,
+        "prizePositive": 8,
+        "ranCount": 13,
+        "bySexPrize": {
+          "牡": 695,
+          "牝": 698
+        }
+      },
+      "official": {
+        "prizeOverall": 1393,
+        "runners": 15,
+        "starts": 31,
+        "wins": 0,
+        "aei": 0.35
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 104,
+      "id": "0001228783",
+      "name": "タニノフランケル(IRE)",
+      "offspringRows": 10,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1074,
+        "prizePositive": 1,
+        "ranCount": 5,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 1074
+        }
+      },
+      "official": {
+        "prizeOverall": 1334,
+        "runners": 7,
+        "starts": 18,
+        "wins": 1,
+        "aei": 0.72
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 260
+      }
+    },
+    {
+      "rank": 105,
+      "id": "0001350745",
+      "name": "Golden Pal(USA)",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1250,
+        "prizePositive": 2,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牡": 1250
+        }
+      },
+      "official": {
+        "prizeOverall": 1250,
+        "runners": 2,
+        "starts": 5,
+        "wins": 1,
+        "aei": 2.35
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 106,
+      "id": "0001364713",
+      "name": "Charlatan(USA)",
+      "offspringRows": 8,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1244,
+        "prizePositive": 4,
+        "ranCount": 6,
+        "bySexPrize": {
+          "牡": 1244
+        }
+      },
+      "official": {
+        "prizeOverall": 1229,
+        "runners": 6,
+        "starts": 12,
+        "wins": 0,
+        "aei": 0.77
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -15
+      }
+    },
+    {
+      "rank": 107,
+      "id": "0001088332",
+      "name": "トーセンレーヴ",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1120,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 1120,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 1209,
+        "runners": 3,
+        "starts": 8,
+        "wins": 1,
+        "aei": 1.52
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 89
+      }
+    },
+    {
+      "rank": 108,
+      "id": "0001224373",
+      "name": "タリスマニック(GB)",
+      "offspringRows": 9,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1030,
+        "prizePositive": 2,
+        "ranCount": 4,
+        "bySexPrize": {
+          "牝": 1030,
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 1030,
+        "runners": 5,
+        "starts": 11,
+        "wins": 1,
+        "aei": 0.78
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 109,
+      "id": "0001151891",
+      "name": "アレスバローズ",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1020,
+        "prizePositive": 2,
+        "ranCount": 3,
+        "bySexPrize": {
+          "牝": 240,
+          "セ": 0,
+          "牡": 780
+        }
+      },
+      "official": {
+        "prizeOverall": 1020,
+        "runners": 3,
+        "starts": 9,
+        "wins": 1,
+        "aei": 1.28
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 110,
+      "id": "0001141165",
+      "name": "ショウナンバッハ",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 960,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 960
+        }
+      },
+      "official": {
+        "prizeOverall": 960,
+        "runners": 1,
+        "starts": 4,
+        "wins": 1,
+        "aei": 3.62
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 111,
+      "id": "0001123166",
+      "name": "コパノリッキー",
+      "offspringRows": 8,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 959,
+        "prizePositive": 1,
+        "ranCount": 5,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 959
+        }
+      },
+      "official": {
+        "prizeOverall": 959,
+        "runners": 8,
+        "starts": 15,
+        "wins": 1,
+        "aei": 0.45
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 112,
+      "id": "0001128881",
+      "name": "マクフィ(GB)",
+      "offspringRows": 15,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 938,
+        "prizePositive": 3,
+        "ranCount": 9,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 938
+        }
+      },
+      "official": {
+        "prizeOverall": 938,
+        "runners": 10,
+        "starts": 23,
+        "wins": 0,
+        "aei": 0.35
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 113,
+      "id": "0001301057",
+      "name": "Roadster(USA)",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 900,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 900
+        }
+      },
+      "official": {
+        "prizeOverall": 900,
+        "runners": 1,
+        "starts": 2,
+        "wins": 1,
+        "aei": 3.39
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 114,
+      "id": "0001346464",
+      "name": "Minzaal(IRE)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 879,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 879
+        }
+      },
+      "official": {
+        "prizeOverall": 879,
+        "runners": 1,
+        "starts": 3,
+        "wins": 1,
+        "aei": 3.31
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 115,
+      "id": "0001313451",
+      "name": "Justify(USA)",
+      "offspringRows": 4,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 858,
+        "prizePositive": 2,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 858
+        }
+      },
+      "official": {
+        "prizeOverall": 858,
+        "runners": 2,
+        "starts": 2,
+        "wins": 1,
+        "aei": 1.62
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 116,
+      "id": "0001139796",
+      "name": "ネロ",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 150,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 150,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 798.8,
+        "runners": 3,
+        "starts": 7,
+        "wins": 0,
+        "aei": 1
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 648.8
+      }
+    },
+    {
+      "rank": 117,
+      "id": "0001167517",
+      "name": "ディーマジェスティ",
+      "offspringRows": 10,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 798,
+        "prizePositive": 3,
+        "ranCount": 6,
+        "bySexPrize": {
+          "牡": 78,
+          "牝": 720
+        }
+      },
+      "official": {
+        "prizeOverall": 798,
+        "runners": 9,
+        "starts": 19,
+        "wins": 0,
+        "aei": 0.33
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 118,
+      "id": "0001206350",
+      "name": "チュウワウィザード",
+      "offspringRows": 41,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 793,
+        "prizePositive": 6,
+        "ranCount": 23,
+        "bySexPrize": {
+          "牡": 793,
+          "牝": 0,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 793,
+        "runners": 24,
+        "starts": 42,
+        "wins": 0,
+        "aei": 0.12
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 119,
+      "id": "0001364140",
+      "name": "Pinatubo(IRE)",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 780,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 780,
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 780,
+        "runners": 1,
+        "starts": 1,
+        "wins": 1,
+        "aei": 2.94
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 119,
+      "id": "0001236815",
+      "name": "レッドベルジュール",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 780,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 780
+        }
+      },
+      "official": {
+        "prizeOverall": 780,
+        "runners": 1,
+        "starts": 1,
+        "wins": 1,
+        "aei": 2.94
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 119,
+      "id": "0001364680",
+      "name": "Speaker&#39;s Corner(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 780,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 780
+        }
+      },
+      "official": {
+        "prizeOverall": 780,
+        "runners": 1,
+        "starts": 1,
+        "wins": 1,
+        "aei": 2.94
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 119,
+      "id": "0001019744",
+      "name": "Kodiac(GB)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 780,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 780
+        }
+      },
+      "official": {
+        "prizeOverall": 780,
+        "runners": 1,
+        "starts": 2,
+        "wins": 1,
+        "aei": 2.94
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 119,
+      "id": "0001208401",
+      "name": "Saxon Warrior(JPN)",
+      "offspringRows": 4,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 780,
+        "prizePositive": 1,
+        "ranCount": 3,
+        "bySexPrize": {
+          "牝": 780
+        }
+      },
+      "official": {
+        "prizeOverall": 780,
+        "runners": 3,
+        "starts": 5,
+        "wins": 1,
+        "aei": 0.98
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 124,
+      "id": "0001293152",
+      "name": "Practical Joke(USA)",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 728,
+        "prizePositive": 3,
+        "ranCount": 3,
+        "bySexPrize": {
+          "牡": 728
+        }
+      },
+      "official": {
+        "prizeOverall": 728,
+        "runners": 3,
+        "starts": 7,
+        "wins": 0,
+        "aei": 0.91
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 125,
+      "id": "0001185710",
+      "name": "ウォータービルド",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 710,
+        "prizePositive": 1,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牡": 710
+        }
+      },
+      "official": {
+        "prizeOverall": 710,
+        "runners": 2,
+        "starts": 3,
+        "wins": 1,
+        "aei": 1.34
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 125,
+      "id": "0001238289",
+      "name": "アメリカンファラオ(USA)",
+      "offspringRows": 6,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 710,
+        "prizePositive": 3,
+        "ranCount": 6,
+        "bySexPrize": {
+          "牡": 200,
+          "牝": 510
+        }
+      },
+      "official": {
+        "prizeOverall": 710,
+        "runners": 6,
+        "starts": 9,
+        "wins": 0,
+        "aei": 0.45
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 127,
+      "id": "0001193383",
+      "name": "ミラアイトーン",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 649,
+        "prizePositive": 1,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牝": 649,
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 649,
+        "runners": 2,
+        "starts": 5,
+        "wins": 1,
+        "aei": 1.22
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 128,
+      "id": "0001211267",
+      "name": "New Bay(GB)",
+      "offspringRows": 4,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 607,
+        "prizePositive": 2,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牡": 607,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 607,
+        "runners": 3,
+        "starts": 7,
+        "wins": 0,
+        "aei": 0.76
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 129,
+      "id": "0001350652",
+      "name": "Corniche(USA)",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 605,
+        "prizePositive": 3,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牝": 605
+        }
+      },
+      "official": {
+        "prizeOverall": 605,
+        "runners": 3,
+        "starts": 8,
+        "wins": 0,
+        "aei": 0.76
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 130,
+      "id": "0001052586",
+      "name": "エイシンフラッシュ",
+      "offspringRows": 8,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 597,
+        "prizePositive": 2,
+        "ranCount": 6,
+        "bySexPrize": {
+          "牡": 597,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 597,
+        "runners": 6,
+        "starts": 11,
+        "wins": 0,
+        "aei": 0.37
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 131,
+      "id": "0001329396",
+      "name": "Mystic Guide(USA)",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 590,
+        "prizePositive": 1,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牡": 590
+        }
+      },
+      "official": {
+        "prizeOverall": 590,
+        "runners": 2,
+        "starts": 3,
+        "wins": 1,
+        "aei": 1.11
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 132,
+      "id": "0001350672",
+      "name": "Jack Christopher(USA)",
+      "offspringRows": 5,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 574,
+        "prizePositive": 3,
+        "ranCount": 5,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 574
+        }
+      },
+      "official": {
+        "prizeOverall": 574,
+        "runners": 5,
+        "starts": 11,
+        "wins": 0,
+        "aei": 0.43
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 133,
+      "id": "0000725485",
+      "name": "ダイワメジャー",
+      "offspringRows": 4,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 558,
+        "prizePositive": 1,
+        "ranCount": 3,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 558
+        }
+      },
+      "official": {
+        "prizeOverall": 558,
+        "runners": 3,
+        "starts": 6,
+        "wins": 0,
+        "aei": 0.7
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 134,
+      "id": "0001091384",
+      "name": "スノードラゴン",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 550,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 550
+        }
+      },
+      "official": {
+        "prizeOverall": 550,
+        "runners": 1,
+        "starts": 4,
+        "wins": 0,
+        "aei": 2.07
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 135,
+      "id": "0001175196",
+      "name": "ミッキーロケット",
+      "offspringRows": 7,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 510,
+        "prizePositive": 2,
+        "ranCount": 4,
+        "bySexPrize": {
+          "牝": 200,
+          "牡": 310
+        }
+      },
+      "official": {
+        "prizeOverall": 510,
+        "runners": 4,
+        "starts": 6,
+        "wins": 0,
+        "aei": 0.48
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 136,
+      "id": "0001177896",
+      "name": "アジアエクスプレス(USA)",
+      "offspringRows": 14,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 466,
+        "prizePositive": 2,
+        "ranCount": 6,
+        "bySexPrize": {
+          "牡": 299,
+          "牝": 167,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 466,
+        "runners": 6,
+        "starts": 15,
+        "wins": 0,
+        "aei": 0.29
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 137,
+      "id": "0000989072",
+      "name": "トランセンド",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 434.3,
+        "runners": 3,
+        "starts": 4,
+        "wins": 0,
+        "aei": 0.55
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 434.3
+      }
+    },
+    {
+      "rank": 138,
+      "id": "0001223183",
+      "name": "Kingman(GB)",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 390,
+        "prizePositive": 1,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牡": 390
+        }
+      },
+      "official": {
+        "prizeOverall": 390,
+        "runners": 2,
+        "starts": 4,
+        "wins": 0,
+        "aei": 0.73
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 138,
+      "id": "0001250270",
+      "name": "Flameaway(CAN)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 390,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 390
+        }
+      },
+      "official": {
+        "prizeOverall": 390,
+        "runners": 1,
+        "starts": 5,
+        "wins": 0,
+        "aei": 1.47
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 138,
+      "id": "0001142460",
+      "name": "バンドワゴン",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 390,
+        "prizePositive": 1,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牡": 0,
+          "牝": 390
+        }
+      },
+      "official": {
+        "prizeOverall": 390,
+        "runners": 2,
+        "starts": 6,
+        "wins": 0,
+        "aei": 0.73
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 141,
+      "id": "0001244377",
+      "name": "アメリカンペイトリオット(USA)",
+      "offspringRows": 23,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 379,
+        "prizePositive": 3,
+        "ranCount": 15,
+        "bySexPrize": {
+          "牝": 259,
+          "牡": 120
+        }
+      },
+      "official": {
+        "prizeOverall": 379,
+        "runners": 17,
+        "starts": 29,
+        "wins": 0,
+        "aei": 0.08
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 142,
+      "id": "0001349309",
+      "name": "St Mark&#39;s Basilica(FR)",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 228,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 228,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 378,
+        "runners": 2,
+        "starts": 7,
+        "wins": 0,
+        "aei": 0.71
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 150
+      }
+    },
+    {
+      "rank": 142,
+      "id": "0001128605",
+      "name": "アニマルキングダム(USA)",
+      "offspringRows": 11,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 378,
+        "prizePositive": 3,
+        "ranCount": 6,
+        "bySexPrize": {
+          "牡": 378,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 378,
+        "runners": 6,
+        "starts": 14,
+        "wins": 0,
+        "aei": 0.24
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 144,
+      "id": "0001364139",
+      "name": "Tiz the Law(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 350,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 350
+        }
+      },
+      "official": {
+        "prizeOverall": 350,
+        "runners": 1,
+        "starts": 3,
+        "wins": 0,
+        "aei": 1.32
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 144,
+      "id": "0001217869",
+      "name": "ワイドファラオ",
+      "offspringRows": 5,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 350,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 350
+        }
+      },
+      "official": {
+        "prizeOverall": 350,
+        "runners": 1,
+        "starts": 5,
+        "wins": 0,
+        "aei": 1.32
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 146,
+      "id": "0001177659",
+      "name": "Siyouni(FR)",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 329,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 329,
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 329,
+        "runners": 1,
+        "starts": 4,
+        "wins": 0,
+        "aei": 1.24
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 146,
+      "id": "0001289896",
+      "name": "ホークビル(USA)",
+      "offspringRows": 7,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 329,
+        "prizePositive": 3,
+        "ranCount": 6,
+        "bySexPrize": {
+          "牝": 156,
+          "牡": 173
+        }
+      },
+      "official": {
+        "prizeOverall": 329,
+        "runners": 7,
+        "starts": 17,
+        "wins": 0,
+        "aei": 0.18
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 148,
+      "id": "0001197660",
+      "name": "Upstart(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 310,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 310
+        }
+      },
+      "official": {
+        "prizeOverall": 310,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 1.17
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 148,
+      "id": "0001383874",
+      "name": "Army Mule(USA)",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 310,
+        "prizePositive": 1,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 310
+        }
+      },
+      "official": {
+        "prizeOverall": 310,
+        "runners": 2,
+        "starts": 3,
+        "wins": 0,
+        "aei": 0.58
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 148,
+      "id": "0001161937",
+      "name": "ノーブルミッション(GB)",
+      "offspringRows": 6,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 310,
+        "prizePositive": 1,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牡": 0,
+          "牝": 310
+        }
+      },
+      "official": {
+        "prizeOverall": 310,
+        "runners": 4,
+        "starts": 9,
+        "wins": 0,
+        "aei": 0.29
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 151,
+      "id": "0001051353",
+      "name": "Curlin(USA)",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 270,
+        "prizePositive": 2,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牝": 270
+        }
+      },
+      "official": {
+        "prizeOverall": 270,
+        "runners": 2,
+        "starts": 3,
+        "wins": 0,
+        "aei": 0.51
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 152,
+      "id": "0001443184",
+      "name": "Highly Motivated(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 240,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 240
+        }
+      },
+      "official": {
+        "prizeOverall": 240,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0.9
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 152,
+      "id": "0000881793",
+      "name": "スマートファルコン",
+      "offspringRows": 6,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 240,
+        "prizePositive": 1,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牝": 240,
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 240,
+        "runners": 2,
+        "starts": 5,
+        "wins": 0,
+        "aei": 0.45
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 154,
+      "id": "0001173259",
+      "name": "ケイティブレイブ",
+      "offspringRows": 5,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 228,
+        "prizePositive": 1,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 228
+        }
+      },
+      "official": {
+        "prizeOverall": 228,
+        "runners": 2,
+        "starts": 4,
+        "wins": 0,
+        "aei": 0.43
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 154,
+      "id": "0001171762",
+      "name": "セイウンコウセイ",
+      "offspringRows": 7,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 78,
+        "prizePositive": 1,
+        "ranCount": 4,
+        "bySexPrize": {
+          "牡": 78,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 228,
+        "runners": 6,
+        "starts": 15,
+        "wins": 0,
+        "aei": 0.14
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 150
+      }
+    },
+    {
+      "rank": 156,
+      "id": "0001221695",
+      "name": "サトノジェネシス",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 209,
+        "prizePositive": 1,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牡": 209
+        }
+      },
+      "official": {
+        "prizeOverall": 209,
+        "runners": 2,
+        "starts": 4,
+        "wins": 0,
+        "aei": 0.39
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 157,
+      "id": "0001345214",
+      "name": "Vekoma(USA)",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 200,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0,
+          "牝": 200
+        }
+      },
+      "official": {
+        "prizeOverall": 200,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0.75
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 157,
+      "id": "0001313871",
+      "name": "ソットサス(FR)",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 200,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 200
+        }
+      },
+      "official": {
+        "prizeOverall": 200,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0.75
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 157,
+      "id": "0001364520",
+      "name": "Olympiad(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 200,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 200
+        }
+      },
+      "official": {
+        "prizeOverall": 200,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0.75
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 157,
+      "id": "0001110554",
+      "name": "ディープブリランテ",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 200,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 200,
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 200,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0.75
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 157,
+      "id": "0001366827",
+      "name": "Earthlight(IRE)",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 200,
+        "prizePositive": 1,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牡": 200,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 200,
+        "runners": 2,
+        "starts": 4,
+        "wins": 0,
+        "aei": 0.38
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 157,
+      "id": "0001151528",
+      "name": "ヤングマンパワー",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 200,
+        "prizePositive": 1,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牡": 0,
+          "牝": 200
+        }
+      },
+      "official": {
+        "prizeOverall": 200,
+        "runners": 2,
+        "starts": 5,
+        "wins": 0,
+        "aei": 0.38
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 157,
+      "id": "0001203083",
+      "name": "エポカドーロ",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 200,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 200
+        }
+      },
+      "official": {
+        "prizeOverall": 200,
+        "runners": 3,
+        "starts": 8,
+        "wins": 0,
+        "aei": 0.25
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 157,
+      "id": "0001144053",
+      "name": "ケープブランコ(IRE)",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 200,
+        "prizePositive": 1,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 200
+        }
+      },
+      "official": {
+        "prizeOverall": 200,
+        "runners": 3,
+        "starts": 10,
+        "wins": 0,
+        "aei": 0.25
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 165,
+      "id": "0001218470",
+      "name": "マスターフェンサー",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 179,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 179
+        }
+      },
+      "official": {
+        "prizeOverall": 179,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0.67
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 166,
+      "id": "0001188664",
+      "name": "サブノジュニア",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 0,
+        "bySexPrize": {
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 170,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0.64
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 170
+      }
+    },
+    {
+      "rank": 166,
+      "id": "0001186808",
+      "name": "カデナ",
+      "offspringRows": 4,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 170,
+        "prizePositive": 1,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牡": 170,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 170,
+        "runners": 3,
+        "starts": 12,
+        "wins": 0,
+        "aei": 0.21
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 168,
+      "id": "0001364633",
+      "name": "Epicenter(USA)",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 167,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0,
+          "牝": 167
+        }
+      },
+      "official": {
+        "prizeOverall": 167,
+        "runners": 1,
+        "starts": 3,
+        "wins": 0,
+        "aei": 0.63
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 169,
+      "id": "0001195144",
+      "name": "Starspangledbanner(AUS)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 150,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 150
+        }
+      },
+      "official": {
+        "prizeOverall": 150,
+        "runners": 1,
+        "starts": 3,
+        "wins": 0,
+        "aei": 0.57
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 169,
+      "id": "0001350453",
+      "name": "Jackie&#39;s Warrior(USA)",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 150,
+        "prizePositive": 1,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牝": 150,
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 150,
+        "runners": 2,
+        "starts": 4,
+        "wins": 0,
+        "aei": 0.28
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 171,
+      "id": "0001094329",
+      "name": "アイファーソング",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 148,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 148
+        }
+      },
+      "official": {
+        "prizeOverall": 148,
+        "runners": 1,
+        "starts": 3,
+        "wins": 0,
+        "aei": 0.56
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 172,
+      "id": "0001313873",
+      "name": "Space Blues(IRE)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 137,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 137
+        }
+      },
+      "official": {
+        "prizeOverall": 137,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0.52
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 173,
+      "id": "0001350488",
+      "name": "Pinehurst(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 120,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 120
+        }
+      },
+      "official": {
+        "prizeOverall": 120,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0.45
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 173,
+      "id": "0001134576",
+      "name": "トゥザワールド",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 120,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 120,
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 120,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0.45
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 173,
+      "id": "0001291356",
+      "name": "Mehmas(IRE)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 120,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 120
+        }
+      },
+      "official": {
+        "prizeOverall": 120,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0.45
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 173,
+      "id": "0001238287",
+      "name": "Constitution(USA)",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 120,
+        "prizePositive": 1,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牡": 120,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 120,
+        "runners": 2,
+        "starts": 3,
+        "wins": 0,
+        "aei": 0.23
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 173,
+      "id": "0001043835",
+      "name": "タイセイレジェンド",
+      "offspringRows": 4,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 120,
+        "prizePositive": 1,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牡": 120
+        }
+      },
+      "official": {
+        "prizeOverall": 120,
+        "runners": 3,
+        "starts": 7,
+        "wins": 0,
+        "aei": 0.15
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 173,
+      "id": "0001171707",
+      "name": "マカヒキ",
+      "offspringRows": 17,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 120,
+        "prizePositive": 1,
+        "ranCount": 5,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 120
+        }
+      },
+      "official": {
+        "prizeOverall": 120,
+        "runners": 6,
+        "starts": 12,
+        "wins": 0,
+        "aei": 0.08
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 179,
+      "id": "0001127395",
+      "name": "ダンカーク(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 89,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 89
+        }
+      },
+      "official": {
+        "prizeOverall": 89,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0.34
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 179,
+      "id": "0001136641",
+      "name": "アルバート",
+      "offspringRows": 5,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 89,
+        "prizePositive": 1,
+        "ranCount": 3,
+        "bySexPrize": {
+          "牝": 89,
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 89,
+        "runners": 3,
+        "starts": 5,
+        "wins": 0,
+        "aei": 0.11
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 179,
+      "id": "0001383193",
+      "name": "Volatile(USA)",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 89,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 89
+        }
+      },
+      "official": {
+        "prizeOverall": 89,
+        "runners": 1,
+        "starts": 5,
+        "wins": 0,
+        "aei": 0.34
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 179,
+      "id": "0000722797",
+      "name": "ブラックタイド",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 0,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 89,
+        "runners": 1,
+        "starts": 6,
+        "wins": 0,
+        "aei": 0.34
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 89
+      }
+    },
+    {
+      "rank": 179,
+      "id": "0001122040",
+      "name": "ラブリーデイ",
+      "offspringRows": 8,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 89,
+        "prizePositive": 1,
+        "ranCount": 3,
+        "bySexPrize": {
+          "牡": 89,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 89,
+        "runners": 4,
+        "starts": 7,
+        "wins": 0,
+        "aei": 0.08
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 184,
+      "id": "0001208403",
+      "name": "エタリオウ",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 78,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 78
+        }
+      },
+      "official": {
+        "prizeOverall": 78,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0.29
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 184,
+      "id": "0001162406",
+      "name": "Showcasing(GB)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 78,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 78
+        }
+      },
+      "official": {
+        "prizeOverall": 78,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0.29
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 184,
+      "id": "0001137511",
+      "name": "エイシンヒカリ",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 78,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 78
+        }
+      },
+      "official": {
+        "prizeOverall": 78,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0.29
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 184,
+      "id": "0001153071",
+      "name": "グァンチャーレ",
+      "offspringRows": 4,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 78,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 78,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 78,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0.29
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 184,
+      "id": "0001416057",
+      "name": "Maximus Mischief(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 78,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 78
+        }
+      },
+      "official": {
+        "prizeOverall": 78,
+        "runners": 1,
+        "starts": 3,
+        "wins": 0,
+        "aei": 0.29
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 184,
+      "id": "0001238286",
+      "name": "Liam&#39;s Map(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 78,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 78
+        }
+      },
+      "official": {
+        "prizeOverall": 78,
+        "runners": 1,
+        "starts": 4,
+        "wins": 0,
+        "aei": 0.29
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 190,
+      "id": "0001217150",
+      "name": "オーヴァルエース",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 59,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 59,
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 59,
+        "runners": 2,
+        "starts": 5,
+        "wins": 0,
+        "aei": 0.11
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 190,
+      "id": "0001126608",
+      "name": "インカンテーション",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 59,
+        "prizePositive": 1,
+        "ranCount": 3,
+        "bySexPrize": {
+          "牡": 59,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 59,
+        "runners": 3,
+        "starts": 11,
+        "wins": 0,
+        "aei": 0.07
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001165010",
+      "name": "Uncle Mo(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001175168",
+      "name": "ヴァンキッシュラン",
+      "offspringRows": 0,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 0,
+        "bySexPrize": {}
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001295560",
+      "name": "Ghaiyyath(IRE)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001124234",
+      "name": "クラウンレガーロ",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0000978108",
+      "name": "Ghostzapper(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001295864",
+      "name": "ゴールデンマンデラ(GB)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001364652",
+      "name": "Cyberknife(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001171881",
+      "name": "シュウジ",
+      "offspringRows": 0,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 0,
+        "bySexPrize": {}
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0000888992",
+      "name": "シルポート",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001189665",
+      "name": "スーパーステション",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001270982",
+      "name": "Nyquist(USA)",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001196731",
+      "name": "No Nay Never(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0000999190",
+      "name": "フサイチセブン",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001197426",
+      "name": "Frosted(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001300974",
+      "name": "McKinzie(USA)",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001173807",
+      "name": "ロジクライ",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001203567",
+      "name": "アールスター",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001101689",
+      "name": "ヴァンセンヌ",
+      "offspringRows": 4,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 2,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001186327",
+      "name": "エピカリス",
+      "offspringRows": 4,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001190223",
+      "name": "キャプテンキング",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001244591",
+      "name": "Cracksman(GB)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 0,
+        "bySexPrize": {
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001152385",
+      "name": "コパノチャーリー",
+      "offspringRows": 0,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 0,
+        "bySexPrize": {}
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 2,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0000995275",
+      "name": "ストロングリターン",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001168238",
+      "name": "スマートオーディン",
+      "offspringRows": 5,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 2,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001003266",
+      "name": "Teofilo(IRE)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001203593",
+      "name": "ヒロシゲゴールド",
+      "offspringRows": 0,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 0,
+        "bySexPrize": {}
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001163175",
+      "name": "ベストウォーリア(USA)",
+      "offspringRows": 5,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牡": 0,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 2,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001154658",
+      "name": "ミュゼスルタン",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001250287",
+      "name": "Mendelssohn(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001218512",
+      "name": "モンブランテソーロ",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001193308",
+      "name": "ルックスザットキル(USA)",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 2,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001360727",
+      "name": "Improbable(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001427546",
+      "name": "Tacitus(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 2,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001188522",
+      "name": "アドミラブル",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牡": 0,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 2,
+        "starts": 3,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001331296",
+      "name": "Authentic(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 3,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001178418",
+      "name": "ノヴェリスト(IRE)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 3,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0000849057",
+      "name": "バゴ(FR)",
+      "offspringRows": 4,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 3,
+        "bySexPrize": {
+          "牡": 0,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 3,
+        "starts": 3,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001149689",
+      "name": "ブルドッグボス",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 2,
+        "starts": 3,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001049453",
+      "name": "ドリームバレンチノ",
+      "offspringRows": 4,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 2,
+        "starts": 4,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001103563",
+      "name": "ハタノヴァンクール",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 4,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001100416",
+      "name": "Munnings(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 4,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001171105",
+      "name": "ミッキーグローリー",
+      "offspringRows": 5,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0,
+          "セ": 0,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 4,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001194505",
+      "name": "ラニ(USA)",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牡": 0,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 2,
+        "starts": 4,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001383172",
+      "name": "Drain the Clock(USA)",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 1,
+        "starts": 4,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001141176",
+      "name": "オジュウチョウサン",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牡": 0,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 2,
+        "starts": 5,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001223164",
+      "name": "キングオブコージ",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 2,
+        "starts": 5,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001134867",
+      "name": "レッドファルクス",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 2,
+        "starts": 5,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001240339",
+      "name": "Violence(USA)",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 3,
+        "bySexPrize": {
+          "牡": 0,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 3,
+        "starts": 7,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0000621040",
+      "name": "スクワートルスクワート(USA)",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 2,
+        "starts": 7,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001364823",
+      "name": "ストラクター(USA)",
+      "offspringRows": 6,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 3,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 3,
+        "starts": 7,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001216661",
+      "name": "リオンリオン",
+      "offspringRows": 4,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 3,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 3,
+        "starts": 7,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001189892",
+      "name": "インティ",
+      "offspringRows": 6,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 22.5,
+        "prizePositive": 1,
+        "ranCount": 3,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 22.5
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 3,
+        "starts": 8,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -22.5
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001243519",
+      "name": "ビーチパトロール(USA)",
+      "offspringRows": 13,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 4,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 6,
+        "starts": 8,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    },
+    {
+      "rank": 192,
+      "id": "0001129173",
+      "name": "エスケンデレヤ(USA)",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牡": 0,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 0,
+        "runners": 3,
+        "starts": 10,
+        "wins": 0,
+        "aei": 0
+      },
+      "match": {
+        "prizeExact": true,
+        "prizeDelta": 0
+      }
+    }
+  ],
+  "topMismatch": [
+    {
+      "rank": 19,
+      "id": "0001328857",
+      "name": "ナダル(USA)",
+      "offspringRows": 47,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 16960.5,
+        "prizePositive": 15,
+        "ranCount": 27,
+        "bySexPrize": {
+          "牡": 9429,
+          "牝": 7531.5
+        }
+      },
+      "official": {
+        "prizeOverall": 10460.5,
+        "runners": 28,
+        "starts": 44,
+        "wins": 11,
+        "aei": 1.41
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -6500
+      }
+    },
+    {
+      "rank": 22,
+      "id": "0001302899",
+      "name": "マインドユアビスケッツ(USA)",
+      "offspringRows": 93,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 10701.5,
+        "prizePositive": 17,
+        "ranCount": 55,
+        "bySexPrize": {
+          "牝": 4682.5,
+          "牡": 6019,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 9476.5,
+        "runners": 59,
+        "starts": 108,
+        "wins": 8,
+        "aei": 0.61
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -1225
+      }
+    },
+    {
+      "rank": 42,
+      "id": "0001162862",
+      "name": "シャンハイボビー(USA)",
+      "offspringRows": 39,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 6854.5,
+        "prizePositive": 12,
+        "ranCount": 19,
+        "bySexPrize": {
+          "牡": 5127.5,
+          "牝": 1727
+        }
+      },
+      "official": {
+        "prizeOverall": 5654.5,
+        "runners": 23,
+        "starts": 59,
+        "wins": 4,
+        "aei": 0.93
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -1200
+      }
+    },
+    {
+      "rank": 94,
+      "id": "0000888832",
+      "name": "エスポワールシチー",
+      "offspringRows": 19,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2416,
+        "prizePositive": 5,
+        "ranCount": 12,
+        "bySexPrize": {
+          "牝": 237,
+          "牡": 2179
+        }
+      },
+      "official": {
+        "prizeOverall": 1716,
+        "runners": 13,
+        "starts": 27,
+        "wins": 2,
+        "aei": 0.5
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -700
+      }
+    },
+    {
+      "rank": 116,
+      "id": "0001139796",
+      "name": "ネロ",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 150,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 150,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 798.8,
+        "runners": 3,
+        "starts": 7,
+        "wins": 0,
+        "aei": 1
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 648.8
+      }
+    },
+    {
+      "rank": 137,
+      "id": "0000989072",
+      "name": "トランセンド",
+      "offspringRows": 2,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 2,
+        "bySexPrize": {
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 434.3,
+        "runners": 3,
+        "starts": 4,
+        "wins": 0,
+        "aei": 0.55
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 434.3
+      }
+    },
+    {
+      "rank": 86,
+      "id": "0001208483",
+      "name": "ヘンリーバローズ",
+      "offspringRows": 12,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1511,
+        "prizePositive": 6,
+        "ranCount": 8,
+        "bySexPrize": {
+          "牡": 846,
+          "牝": 665
+        }
+      },
+      "official": {
+        "prizeOverall": 1944.7,
+        "runners": 9,
+        "starts": 22,
+        "wins": 0,
+        "aei": 0.81
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 433.7
+      }
+    },
+    {
+      "rank": 26,
+      "id": "0001240055",
+      "name": "ドレフォン(USA)",
+      "offspringRows": 64,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 8517,
+        "prizePositive": 19,
+        "ranCount": 35,
+        "bySexPrize": {
+          "牡": 2877,
+          "牝": 5640
+        }
+      },
+      "official": {
+        "prizeOverall": 8117,
+        "runners": 36,
+        "starts": 65,
+        "wins": 8,
+        "aei": 0.85
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -400
+      }
+    },
+    {
+      "rank": 52,
+      "id": "0001222285",
+      "name": "マテラスカイ(USA)",
+      "offspringRows": 38,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 4490.5,
+        "prizePositive": 9,
+        "ranCount": 24,
+        "bySexPrize": {
+          "牡": 3463.5,
+          "牝": 1027
+        }
+      },
+      "official": {
+        "prizeOverall": 4153,
+        "runners": 31,
+        "starts": 71,
+        "wins": 3,
+        "aei": 0.5
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -337.5
+      }
+    },
+    {
+      "rank": 51,
+      "id": "0001177347",
+      "name": "ウィルテイクチャージ(USA)",
+      "offspringRows": 34,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 3971,
+        "prizePositive": 11,
+        "ranCount": 15,
+        "bySexPrize": {
+          "牝": 2393,
+          "牡": 1578
+        }
+      },
+      "official": {
+        "prizeOverall": 4231,
+        "runners": 16,
+        "starts": 37,
+        "wins": 2,
+        "aei": 1
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 260
+      }
+    },
+    {
+      "rank": 104,
+      "id": "0001228783",
+      "name": "タニノフランケル(IRE)",
+      "offspringRows": 10,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 1074,
+        "prizePositive": 1,
+        "ranCount": 5,
+        "bySexPrize": {
+          "牝": 0,
+          "牡": 1074
+        }
+      },
+      "official": {
+        "prizeOverall": 1334,
+        "runners": 7,
+        "starts": 18,
+        "wins": 1,
+        "aei": 0.72
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 260
+      }
+    },
+    {
+      "rank": 13,
+      "id": "0001149061",
+      "name": "グレーターロンドン",
+      "offspringRows": 58,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 13023.1,
+        "prizePositive": 29,
+        "ranCount": 41,
+        "bySexPrize": {
+          "牝": 3375.5,
+          "牡": 9647.6
+        }
+      },
+      "official": {
+        "prizeOverall": 12789.6,
+        "runners": 42,
+        "starts": 96,
+        "wins": 10,
+        "aei": 1.15
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -233.5
+      }
+    },
+    {
+      "rank": 72,
+      "id": "0001106251",
+      "name": "ジャスタウェイ",
+      "offspringRows": 30,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2972,
+        "prizePositive": 9,
+        "ranCount": 14,
+        "bySexPrize": {
+          "牝": 1578,
+          "牡": 1394
+        }
+      },
+      "official": {
+        "prizeOverall": 2768,
+        "runners": 16,
+        "starts": 40,
+        "wins": 2,
+        "aei": 0.65
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -204
+      }
+    },
+    {
+      "rank": 166,
+      "id": "0001188664",
+      "name": "サブノジュニア",
+      "offspringRows": 1,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 0,
+        "prizePositive": 0,
+        "ranCount": 0,
+        "bySexPrize": {
+          "牡": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 170,
+        "runners": 1,
+        "starts": 1,
+        "wins": 0,
+        "aei": 0.64
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 170
+      }
+    },
+    {
+      "rank": 18,
+      "id": "0001208468",
+      "name": "ダノンスマッシュ",
+      "offspringRows": 55,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 10444.4,
+        "prizePositive": 25,
+        "ranCount": 36,
+        "bySexPrize": {
+          "牝": 6054.4,
+          "牡": 4390
+        }
+      },
+      "official": {
+        "prizeOverall": 10594.4,
+        "runners": 40,
+        "starts": 103,
+        "wins": 8,
+        "aei": 1
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 150
+      }
+    },
+    {
+      "rank": 58,
+      "id": "0001241663",
+      "name": "ミスターメロディ(USA)",
+      "offspringRows": 33,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 3685,
+        "prizePositive": 12,
+        "ranCount": 19,
+        "bySexPrize": {
+          "牡": 2078,
+          "牝": 1607
+        }
+      },
+      "official": {
+        "prizeOverall": 3535,
+        "runners": 19,
+        "starts": 39,
+        "wins": 2,
+        "aei": 0.7
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -150
+      }
+    },
+    {
+      "rank": 76,
+      "id": "0001088812",
+      "name": "リアルインパクト",
+      "offspringRows": 12,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 2772.8,
+        "prizePositive": 4,
+        "ranCount": 9,
+        "bySexPrize": {
+          "牝": 1936.8,
+          "牡": 836
+        }
+      },
+      "official": {
+        "prizeOverall": 2622.8,
+        "runners": 10,
+        "starts": 20,
+        "wins": 2,
+        "aei": 0.99
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": -150
+      }
+    },
+    {
+      "rank": 142,
+      "id": "0001349309",
+      "name": "St Mark&#39;s Basilica(FR)",
+      "offspringRows": 3,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 228,
+        "prizePositive": 1,
+        "ranCount": 1,
+        "bySexPrize": {
+          "牡": 228,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 378,
+        "runners": 2,
+        "starts": 7,
+        "wins": 0,
+        "aei": 0.71
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 150
+      }
+    },
+    {
+      "rank": 154,
+      "id": "0001171762",
+      "name": "セイウンコウセイ",
+      "offspringRows": 7,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 78,
+        "prizePositive": 1,
+        "ranCount": 4,
+        "bySexPrize": {
+          "牡": 78,
+          "牝": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 228,
+        "runners": 6,
+        "starts": 15,
+        "wins": 0,
+        "aei": 0.14
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 150
+      }
+    },
+    {
+      "rank": 21,
+      "id": "0001349317",
+      "name": "ホットロッドチャーリー(USA)",
+      "offspringRows": 42,
+      "progenyPages": 1,
+      "computed": {
+        "prizeSum": 9460.6,
+        "prizePositive": 16,
+        "ranCount": 22,
+        "bySexPrize": {
+          "牡": 6138.6,
+          "牝": 3322,
+          "セ": 0
+        }
+      },
+      "official": {
+        "prizeOverall": 9580.6,
+        "runners": 25,
+        "starts": 62,
+        "wins": 7,
+        "aei": 1.44
+      },
+      "match": {
+        "prizeExact": false,
+        "prizeDelta": 120
+      }
+    }
+  ]
+}

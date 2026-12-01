@@ -1,0 +1,16 @@
+{
+  "phase": "done",
+  "board": "t1-2yo-central 2026 中央 サラ系 2歳",
+  "boardTotal": 245,
+  "verified": 245,
+  "exactCount": 217,
+  "exactRate": 88.57,
+  "mismatchCount": 28,
+  "progenyPagesAvg": 1.02,
+  "requests": 252,
+  "ok": 252,
+  "err": 0,
+  "bytes": 7702772,
+  "elapsedSec": 754,
+  "errors": []
+}

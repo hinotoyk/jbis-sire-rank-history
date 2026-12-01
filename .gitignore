@@ -15,3 +15,11 @@ _site/
 
 # 本地智能体工作目录
 .workbuddy/
+
+# 自算管道的本地缓存 / 断点 / 请求流水（data-self/{年}/ 快照跑全量后再入库）
+data-self/cache/
+data-self/.run/
+data-self/logs/
+
+# probe 逐条请求流水（体积大、可重放；结论见 probe/RESULTS-2yo.md）
+probe/*.jsonl

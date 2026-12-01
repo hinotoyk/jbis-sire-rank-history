@@ -1,0 +1,5993 @@
+{
+  "generatedAt": "2026-11-30T08:01:23.207Z",
+  "summary": {
+    "sires": 28,
+    "requests": 601,
+    "ok": 601,
+    "err": 0,
+    "elapsedSec": 1239,
+    "officialSum": 107219.6,
+    "centralSum": 107219.6,
+    "belong1Sum": 115175.3,
+    "localSum": 99791.3,
+    "overseaSum": 0,
+    "exactAfterTrace": 28,
+    "maxResidual": 0,
+    "failedRecords": 0,
+    "failedNames": []
+  },
+  "sires": [
+    {
+      "name": "グレーターロンドン",
+      "id": "0001149061",
+      "rank": 13,
+      "official": 12789.6,
+      "belong1Self": 13023.1,
+      "delta": -233.5,
+      "progenyAll": 82,
+      "earners": 36,
+      "centralSum": 12789.6,
+      "localSum": 1369.1,
+      "overseaSum": 0,
+      "underCount": 89,
+      "overCount": 322.5,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "アポカリプト",
+          "sex": "牡",
+          "localReg": false,
+          "total": 289,
+          "central": 289,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "アルパイングリーン",
+          "sex": "牝",
+          "localReg": false,
+          "total": 209,
+          "central": 209,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "カガセレーネ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "キムケンシーサー",
+          "sex": "牡",
+          "localReg": false,
+          "total": 879,
+          "central": 879,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "グレーターマーク",
+          "sex": "牝",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ケンチャナヨ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 178.7,
+          "central": 0,
+          "local": 178.7,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "コパノブロンド",
+          "sex": "牝",
+          "localReg": true,
+          "total": 65,
+          "central": 0,
+          "local": 65,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "コペルニクス",
+          "sex": "牡",
+          "localReg": false,
+          "total": 178,
+          "central": 178,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ゴーゼンチュー",
+          "sex": "牝",
+          "localReg": false,
+          "total": 59,
+          "central": 59,
+          "local": 0,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "サノノソルジャー",
+          "sex": "牡",
+          "localReg": false,
+          "total": 1050,
+          "central": 1050,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "サノノファイター",
+          "sex": "牡",
+          "localReg": false,
+          "total": 980,
+          "central": 980,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "サノノベリー",
+          "sex": "牝",
+          "localReg": false,
+          "total": 200,
+          "central": 200,
+          "local": 0,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "シクラメン",
+          "sex": "牝",
+          "localReg": false,
+          "total": 179,
+          "central": 179,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ジャストゴーイング",
+          "sex": "牡",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ストロングボイス",
+          "sex": "牡",
+          "localReg": false,
+          "total": 78,
+          "central": 78,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "スマートエール",
+          "sex": "牝",
+          "localReg": false,
+          "total": 460,
+          "central": 460,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "スマートライナー",
+          "sex": "牝",
+          "localReg": false,
+          "total": 59,
+          "central": 59,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "セカンドナッツ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 301.3,
+          "central": 0,
+          "local": 301.3,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "ダディーズレガリア",
+          "sex": "牡",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ドミナートル",
+          "sex": "牡",
+          "localReg": false,
+          "total": 888,
+          "central": 888,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ハーフサイズ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 14.2,
+          "central": 0,
+          "local": 14.2,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "パープルタウン",
+          "sex": "牝",
+          "localReg": false,
+          "total": 59,
+          "central": 59,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ビップラージャ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 287,
+          "central": 287,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "フクノブルースカイ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 289,
+          "central": 289,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ベストガーデン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 44.4,
+          "central": 0,
+          "local": 44.4,
+          "oversea": 0,
+          "races": 11
+        },
+        {
+          "name": "ミコアイランド",
+          "sex": "牝",
+          "localReg": false,
+          "total": 78,
+          "central": 78,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ミホマル",
+          "sex": "牡",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ヤマニンリゼット",
+          "sex": "牝",
+          "localReg": true,
+          "total": 200,
+          "central": 0,
+          "local": 200,
+          "oversea": 0,
+          "races": 9
+        },
+        {
+          "name": "リケアチャチャチャ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 332,
+          "central": 89,
+          "local": 243,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "レイオウロンド",
+          "sex": "牝",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "レイクイーン",
+          "sex": "牝",
+          "localReg": false,
+          "total": 1030,
+          "central": 1030,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "レイヨンラゼール",
+          "sex": "牡",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ロイヤルガンモ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 22.5,
+          "central": 0,
+          "local": 22.5,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ロンドンガーズ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 2499.6,
+          "central": 2499.6,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ロンドンレガシー",
+          "sex": "牡",
+          "localReg": false,
+          "total": 200,
+          "central": 200,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ロードグレイル",
+          "sex": "牡",
+          "localReg": false,
+          "total": 890,
+          "central": 590,
+          "local": 300,
+          "oversea": 0,
+          "races": 3
+        }
+      ]
+    },
+    {
+      "name": "ダノンスマッシュ",
+      "id": "0001208468",
+      "rank": 18,
+      "official": 10594.4,
+      "belong1Self": 10444.4,
+      "delta": 150,
+      "progenyAll": 89,
+      "earners": 41,
+      "centralSum": 10594.4,
+      "localSum": 2273.3,
+      "overseaSum": 0,
+      "underCount": 150,
+      "overCount": 0,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "アミノショコラ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 20.4,
+          "central": 0,
+          "local": 20.4,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "ウィリーウィリー",
+          "sex": "牡",
+          "localReg": false,
+          "total": 59,
+          "central": 59,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ヴィンチェローズ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ウインリスノアール",
+          "sex": "牝",
+          "localReg": false,
+          "total": 298,
+          "central": 298,
+          "local": 0,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "エルジェム",
+          "sex": "牝",
+          "localReg": true,
+          "total": 95,
+          "central": 0,
+          "local": 95,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "カロヤカ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 111.4,
+          "central": 0,
+          "local": 111.4,
+          "oversea": 0,
+          "races": 9
+        },
+        {
+          "name": "キミノスキナアイス",
+          "sex": "牝",
+          "localReg": true,
+          "total": 124.8,
+          "central": 0,
+          "local": 124.8,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "クィーンズファミリ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 334,
+          "central": 0,
+          "local": 334,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "クラストムーン",
+          "sex": "牡",
+          "localReg": false,
+          "total": 259,
+          "central": 259,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ケーズグロリア",
+          "sex": "牡",
+          "localReg": true,
+          "total": 233.8,
+          "central": 0,
+          "local": 233.8,
+          "oversea": 0,
+          "races": 10
+        },
+        {
+          "name": "ケーリュケイオン",
+          "sex": "牡",
+          "localReg": false,
+          "total": 350,
+          "central": 350,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "コパノキャンペーン",
+          "sex": "牡",
+          "localReg": false,
+          "total": 268,
+          "central": 268,
+          "local": 0,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "ゴートゥービッツン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 150,
+          "central": 150,
+          "local": 0,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "サザンマキシム",
+          "sex": "牡",
+          "localReg": false,
+          "total": 226,
+          "central": 226,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ジャヤ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 590,
+          "central": 590,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "シュネーバレン",
+          "sex": "牝",
+          "localReg": false,
+          "total": 608,
+          "central": 608,
+          "local": 0,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "シルフマスター",
+          "sex": "牝",
+          "localReg": true,
+          "total": 138,
+          "central": 0,
+          "local": 138,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "シンヒダカムーン",
+          "sex": "牡",
+          "localReg": false,
+          "total": 200,
+          "central": 200,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "スターマイン",
+          "sex": "牝",
+          "localReg": false,
+          "total": 509,
+          "central": 509,
+          "local": 0,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "セイウンリリーナ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 882.4,
+          "central": 882.4,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "セレクトルビー",
+          "sex": "牝",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ダノンコレクト",
+          "sex": "牡",
+          "localReg": false,
+          "total": 89,
+          "central": 89,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "タプティ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 988,
+          "central": 988,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "テーオージャスミン",
+          "sex": "牝",
+          "localReg": false,
+          "total": 240,
+          "central": 240,
+          "local": 0,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "トップドッグ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 200,
+          "central": 200,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ナムラメアリー",
+          "sex": "牝",
+          "localReg": false,
+          "total": 200,
+          "central": 200,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ナリタトップライト",
+          "sex": "牡",
+          "localReg": false,
+          "total": 830,
+          "central": 830,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ニシノイサリビ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 950,
+          "central": 950,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ノーブルクーガー",
+          "sex": "牡",
+          "localReg": true,
+          "total": 41,
+          "central": 0,
+          "local": 41,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "バニラビーンズ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 251,
+          "central": 0,
+          "local": 251,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ヒアウィーゴー",
+          "sex": "牡",
+          "localReg": true,
+          "total": 219,
+          "central": 0,
+          "local": 219,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ヒロサカエ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 75,
+          "central": 0,
+          "local": 75,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "ビーズスティンガー",
+          "sex": "牝",
+          "localReg": false,
+          "total": 59,
+          "central": 59,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ミエノヴィヴィッド",
+          "sex": "牡",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ヨルノカガヤキ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 41,
+          "central": 0,
+          "local": 41,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "ライヴユアドリーム",
+          "sex": "牡",
+          "localReg": true,
+          "total": 201.9,
+          "central": 0,
+          "local": 201.9,
+          "oversea": 0,
+          "races": 11
+        },
+        {
+          "name": "ラヴァンドローリエ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "リラノヴァ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ルベルグラン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 324,
+          "central": 0,
+          "local": 324,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "ロンググッドバイ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 63,
+          "central": 0,
+          "local": 63,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ロードメガロポリス",
+          "sex": "牡",
+          "localReg": false,
+          "total": 59,
+          "central": 59,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        }
+      ]
+    },
+    {
+      "name": "ナダル(USA)",
+      "id": "0001328857",
+      "rank": 19,
+      "official": 10460.5,
+      "belong1Self": 16960.5,
+      "delta": -6500,
+      "progenyAll": 64,
+      "earners": 17,
+      "centralSum": 10460.5,
+      "localSum": 6776.7,
+      "overseaSum": 0,
+      "underCount": 0,
+      "overCount": 6500,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "ウラノグラフィア",
+          "sex": "牡",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "エコロガルディア",
+          "sex": "牡",
+          "localReg": false,
+          "total": 270,
+          "central": 270,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "オーリエイト",
+          "sex": "牡",
+          "localReg": false,
+          "total": 4400,
+          "central": 900,
+          "local": 3500,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ガニメデサルーン",
+          "sex": "牡",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "チュウワアーチ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "テーオータイタン",
+          "sex": "牡",
+          "localReg": false,
+          "total": 240,
+          "central": 240,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "トゥザファイナル",
+          "sex": "牡",
+          "localReg": false,
+          "total": 790,
+          "central": 790,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "トラブルメーカー",
+          "sex": "牡",
+          "localReg": true,
+          "total": 84.7,
+          "central": 0,
+          "local": 84.7,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "ナンデアル",
+          "sex": "牡",
+          "localReg": true,
+          "total": 192,
+          "central": 0,
+          "local": 192,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ネージュドレーヴ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 900,
+          "central": 900,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ハメドスタイル",
+          "sex": "牡",
+          "localReg": false,
+          "total": 950,
+          "central": 950,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "バルチックアンバー",
+          "sex": "牡",
+          "localReg": false,
+          "total": 350,
+          "central": 350,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ピウモッソ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 590,
+          "central": 590,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ヘイヴァイタヒチ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ペプチドカトレア",
+          "sex": "牝",
+          "localReg": false,
+          "total": 310,
+          "central": 310,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ペプチドニンバス",
+          "sex": "牡",
+          "localReg": false,
+          "total": 89,
+          "central": 89,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ワンスフォーユー",
+          "sex": "牝",
+          "localReg": false,
+          "total": 4951.5,
+          "central": 1951.5,
+          "local": 3000,
+          "oversea": 0,
+          "races": 3
+        }
+      ]
+    },
+    {
+      "name": "ホットロッドチャーリー(USA)",
+      "id": "0001349317",
+      "rank": 21,
+      "official": 9580.6,
+      "belong1Self": 9460.6,
+      "delta": 120,
+      "progenyAll": 82,
+      "earners": 28,
+      "centralSum": 9580.6,
+      "localSum": 5735,
+      "overseaSum": 0,
+      "underCount": 120,
+      "overCount": 0,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "アペリティーヴォ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 2170,
+          "central": 0,
+          "local": 2170,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "アルファチェルシー",
+          "sex": "牝",
+          "localReg": true,
+          "total": 102.5,
+          "central": 0,
+          "local": 102.5,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ウィンターブリーズ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 2295.4,
+          "central": 2295.4,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ウインロッドブレス",
+          "sex": "牡",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "オラパ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 137,
+          "central": 137,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "オーケーエース",
+          "sex": "牡",
+          "localReg": false,
+          "total": 1189,
+          "central": 1189,
+          "local": 0,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "カナデ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 181.5,
+          "central": 120,
+          "local": 61.5,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "クールランナー",
+          "sex": "牝",
+          "localReg": false,
+          "total": 167,
+          "central": 167,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "コンセルノ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 590,
+          "central": 590,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "シャローオネスト",
+          "sex": "牡",
+          "localReg": false,
+          "total": 200,
+          "central": 200,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ジョワイエトワール",
+          "sex": "牝",
+          "localReg": false,
+          "total": 78,
+          "central": 78,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ソニックウェーブ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 78,
+          "central": 78,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ダノンチャンピオン",
+          "sex": "牡",
+          "localReg": false,
+          "total": 209,
+          "central": 209,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "タルガフローリオ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 874,
+          "central": 0,
+          "local": 874,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "チュラヒメ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 64,
+          "central": 0,
+          "local": 64,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "デレチョ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 447.5,
+          "central": 0,
+          "local": 447.5,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "ドッカンキャベツ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 342,
+          "central": 0,
+          "local": 342,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ナナノモエ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 102.5,
+          "central": 0,
+          "local": 102.5,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ヒメハッカ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ファイヤーパターン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 250,
+          "central": 0,
+          "local": 250,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ブリダイコーン",
+          "sex": "牡",
+          "localReg": true,
+          "total": 864,
+          "central": 0,
+          "local": 864,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ベイビーブラザー",
+          "sex": "牡",
+          "localReg": false,
+          "total": 118,
+          "central": 118,
+          "local": 0,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "ポアサムシュガー",
+          "sex": "牝",
+          "localReg": false,
+          "total": 550,
+          "central": 550,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ホットロッドハート",
+          "sex": "牡",
+          "localReg": false,
+          "total": 1929.2,
+          "central": 1929.2,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "マシュマロデイズ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 240,
+          "central": 240,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ラヴィクレール",
+          "sex": "牝",
+          "localReg": true,
+          "total": 186.5,
+          "central": 0,
+          "local": 186.5,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ルージュナイアス",
+          "sex": "牝",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ワンサックショート",
+          "sex": "牝",
+          "localReg": true,
+          "total": 270.5,
+          "central": 0,
+          "local": 270.5,
+          "oversea": 0,
+          "races": 4
+        }
+      ]
+    },
+    {
+      "name": "マインドユアビスケッツ(USA)",
+      "id": "0001302899",
+      "rank": 22,
+      "official": 9476.5,
+      "belong1Self": 10701.5,
+      "delta": -1225,
+      "progenyAll": 138,
+      "earners": 34,
+      "centralSum": 9476.5,
+      "localSum": 4606.3,
+      "overseaSum": 0,
+      "underCount": 0,
+      "overCount": 1225,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "アーキフェザー",
+          "sex": "牝",
+          "localReg": true,
+          "total": 350,
+          "central": 0,
+          "local": 350,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ウェイアヘッド",
+          "sex": "牡",
+          "localReg": true,
+          "total": 175,
+          "central": 0,
+          "local": 175,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ヴェリココ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 165,
+          "central": 0,
+          "local": 165,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ウンディーネ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 790,
+          "central": 790,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "エンジャムメント",
+          "sex": "牝",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "オーケーグラン",
+          "sex": "牡",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "カガノジュエル",
+          "sex": "牝",
+          "localReg": true,
+          "total": 173.2,
+          "central": 0,
+          "local": 173.2,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "クラリスマインド",
+          "sex": "牝",
+          "localReg": true,
+          "total": 113,
+          "central": 0,
+          "local": 113,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "グレートエスケープ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 380,
+          "central": 0,
+          "local": 380,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ココビスケット",
+          "sex": "牝",
+          "localReg": false,
+          "total": 89,
+          "central": 89,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "サイモンホライズン",
+          "sex": "牡",
+          "localReg": false,
+          "total": 200,
+          "central": 200,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "サラサシンシアズ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 209,
+          "central": 209,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "サルトヴェローチェ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 1148,
+          "central": 1148,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ジーティーフクジ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "セバスティアン",
+          "sex": "牡",
+          "localReg": true,
+          "total": 126.3,
+          "central": 0,
+          "local": 126.3,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "ソーラウィンド",
+          "sex": "牝",
+          "localReg": true,
+          "total": 205,
+          "central": 0,
+          "local": 205,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ツイストマインド",
+          "sex": "牡",
+          "localReg": false,
+          "total": 440,
+          "central": 440,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ディルイーヤ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 78,
+          "central": 78,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "デュランバローズ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "トレノ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 209,
+          "central": 0,
+          "local": 209,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "ドーリック",
+          "sex": "牡",
+          "localReg": false,
+          "total": 460,
+          "central": 460,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ビスケットサンド",
+          "sex": "牝",
+          "localReg": false,
+          "total": 1634.5,
+          "central": 1634.5,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "フィスカルス",
+          "sex": "牝",
+          "localReg": true,
+          "total": 105,
+          "central": 0,
+          "local": 105,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "フトウフクツ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 59.5,
+          "central": 0,
+          "local": 59.5,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "ブリウンバレット",
+          "sex": "牡",
+          "localReg": true,
+          "total": 410,
+          "central": 0,
+          "local": 410,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ベルグラース",
+          "sex": "牝",
+          "localReg": false,
+          "total": 390,
+          "central": 390,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "マルカルーカス",
+          "sex": "牡",
+          "localReg": false,
+          "total": 2005,
+          "central": 780,
+          "local": 1225,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "モンビスキュイ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 350,
+          "central": 0,
+          "local": 350,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ラッピングフィルム",
+          "sex": "牝",
+          "localReg": true,
+          "total": 81,
+          "central": 0,
+          "local": 81,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ラマントヴァーナ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 335,
+          "central": 0,
+          "local": 335,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "リヴァイアサン",
+          "sex": "牡",
+          "localReg": false,
+          "total": 668,
+          "central": 668,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "リコークックー",
+          "sex": "牝",
+          "localReg": true,
+          "total": 77.3,
+          "central": 0,
+          "local": 77.3,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "リメンバーマインド",
+          "sex": "牡",
+          "localReg": true,
+          "total": 67,
+          "central": 0,
+          "local": 67,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "ルージュミスティカ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 790,
+          "central": 790,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        }
+      ]
+    },
+    {
+      "name": "ドレフォン(USA)",
+      "id": "0001240055",
+      "rank": 26,
+      "official": 8117,
+      "belong1Self": 8517,
+      "delta": -400,
+      "progenyAll": 90,
+      "earners": 23,
+      "centralSum": 8117,
+      "localSum": 1268,
+      "overseaSum": 0,
+      "underCount": 0,
+      "overCount": 400,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "アフィーリア",
+          "sex": "牝",
+          "localReg": false,
+          "total": 449,
+          "central": 449,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "アンジュオレンジ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "エルピスノヴァ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "クリスタルシュガー",
+          "sex": "牝",
+          "localReg": false,
+          "total": 790,
+          "central": 790,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "コーズダンサー",
+          "sex": "牝",
+          "localReg": false,
+          "total": 200,
+          "central": 200,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "サルーミアモール",
+          "sex": "牝",
+          "localReg": false,
+          "total": 710,
+          "central": 710,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "シアンディオ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 378,
+          "central": 0,
+          "local": 378,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ジオフィージブル",
+          "sex": "牡",
+          "localReg": false,
+          "total": 200,
+          "central": 200,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ショウナンカノア",
+          "sex": "牝",
+          "localReg": false,
+          "total": 704,
+          "central": 704,
+          "local": 0,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "ソウルアンドソウル",
+          "sex": "牝",
+          "localReg": true,
+          "total": 383,
+          "central": 0,
+          "local": 383,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "テールエメール",
+          "sex": "牡",
+          "localReg": false,
+          "total": 590,
+          "central": 590,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ハルカカナタ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 300,
+          "central": 300,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "フクチャンヨシ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 137,
+          "central": 137,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "プリマグランドール",
+          "sex": "牝",
+          "localReg": true,
+          "total": 72,
+          "central": 0,
+          "local": 72,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "プリンシパルギフト",
+          "sex": "牡",
+          "localReg": false,
+          "total": 78,
+          "central": 78,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ホウオウマジカル",
+          "sex": "牡",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ポエジア",
+          "sex": "牝",
+          "localReg": false,
+          "total": 150,
+          "central": 150,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ミカミッチー",
+          "sex": "牝",
+          "localReg": false,
+          "total": 1180,
+          "central": 780,
+          "local": 400,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ミラージュスター",
+          "sex": "牝",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ユーフォナイト",
+          "sex": "牡",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "リコーシュターケン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 35,
+          "central": 0,
+          "local": 35,
+          "oversea": 0,
+          "races": 10
+        },
+        {
+          "name": "ルスデルカミーノ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 360,
+          "central": 360,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "レイデアルマス",
+          "sex": "牡",
+          "localReg": false,
+          "total": 89,
+          "central": 89,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        }
+      ]
+    },
+    {
+      "name": "スワーヴリチャード",
+      "id": "0001190059",
+      "rank": 41,
+      "official": 5798.9,
+      "belong1Self": 5739.9,
+      "delta": 59,
+      "progenyAll": 65,
+      "earners": 15,
+      "centralSum": 5798.9,
+      "localSum": 132,
+      "overseaSum": 0,
+      "underCount": 59,
+      "overCount": 0,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "アイルグラシュー",
+          "sex": "牡",
+          "localReg": true,
+          "total": 72,
+          "central": 0,
+          "local": 72,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "イーサンマリーン",
+          "sex": "牝",
+          "localReg": false,
+          "total": 228,
+          "central": 228,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ウンメイ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ツーハーツ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 209,
+          "central": 209,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "デュアルサイン",
+          "sex": "牡",
+          "localReg": false,
+          "total": 390,
+          "central": 390,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "トレヴァンクール",
+          "sex": "牡",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ファウナード",
+          "sex": "牡",
+          "localReg": false,
+          "total": 89,
+          "central": 89,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ベネヴェローチェ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "マイネルリシャール",
+          "sex": "牡",
+          "localReg": false,
+          "total": 239,
+          "central": 239,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "マーゴットマシェリ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 639,
+          "central": 639,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ミール",
+          "sex": "牝",
+          "localReg": false,
+          "total": 150,
+          "central": 150,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ムッチリスタイル",
+          "sex": "牡",
+          "localReg": false,
+          "total": 150,
+          "central": 150,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ルミナレーヌ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ワッザイカ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 119,
+          "central": 59,
+          "local": 60,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "ワールドエンジェル",
+          "sex": "牝",
+          "localReg": false,
+          "total": 2505.9,
+          "central": 2505.9,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        }
+      ]
+    },
+    {
+      "name": "シャンハイボビー(USA)",
+      "id": "0001162862",
+      "rank": 42,
+      "official": 5654.5,
+      "belong1Self": 6854.5,
+      "delta": -1200,
+      "progenyAll": 95,
+      "earners": 48,
+      "centralSum": 5654.5,
+      "localSum": 11486.9,
+      "overseaSum": 0,
+      "underCount": 0,
+      "overCount": 1200,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "アイビーオーズ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 448,
+          "central": 0,
+          "local": 448,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "アヤサンカンバック",
+          "sex": "牝",
+          "localReg": true,
+          "total": 45.5,
+          "central": 0,
+          "local": 45.5,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "アワジシマ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 150,
+          "central": 150,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "エイシンズームイン",
+          "sex": "牡",
+          "localReg": true,
+          "total": 350,
+          "central": 0,
+          "local": 350,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "エイトヒメ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 12,
+          "central": 0,
+          "local": 12,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "エランヴィータ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 3137.5,
+          "central": 1937.5,
+          "local": 1200,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "オリエンタルスカイ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 99,
+          "central": 0,
+          "local": 99,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "オリーブオイル",
+          "sex": "牝",
+          "localReg": true,
+          "total": 170,
+          "central": 0,
+          "local": 170,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "オーキッドティアラ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 680,
+          "central": 0,
+          "local": 680,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "カロンテソーロ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 100,
+          "central": 0,
+          "local": 100,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "カンサッリス",
+          "sex": "牝",
+          "localReg": true,
+          "total": 233,
+          "central": 0,
+          "local": 233,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "グランディオーソ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 155,
+          "central": 0,
+          "local": 155,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "グリットロード",
+          "sex": "牝",
+          "localReg": true,
+          "total": 128,
+          "central": 0,
+          "local": 128,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "クールボビー",
+          "sex": "牡",
+          "localReg": false,
+          "total": 177,
+          "central": 177,
+          "local": 0,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "サイモンオリエント",
+          "sex": "牡",
+          "localReg": false,
+          "total": 449,
+          "central": 449,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "サウンドアトレ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 328,
+          "central": 0,
+          "local": 328,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "シャンハイハニー",
+          "sex": "牝",
+          "localReg": true,
+          "total": 320.4,
+          "central": 0,
+          "local": 320.4,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "シャンハイヨシノ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 459,
+          "central": 0,
+          "local": 459,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "ショウガドマンナカ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 151,
+          "central": 0,
+          "local": 151,
+          "oversea": 0,
+          "races": 10
+        },
+        {
+          "name": "シンゼンアカギ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 298,
+          "central": 0,
+          "local": 298,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "チュラブロッサム",
+          "sex": "牝",
+          "localReg": true,
+          "total": 849.5,
+          "central": 0,
+          "local": 849.5,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "ティアラスピリット",
+          "sex": "牝",
+          "localReg": false,
+          "total": 357,
+          "central": 357,
+          "local": 0,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "トレンドワン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 157,
+          "central": 0,
+          "local": 157,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "トンスケ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 133,
+          "central": 0,
+          "local": 133,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "ナガノアリス",
+          "sex": "牝",
+          "localReg": true,
+          "total": 220,
+          "central": 0,
+          "local": 220,
+          "oversea": 0,
+          "races": 9
+        },
+        {
+          "name": "ニシキクイーン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 132.5,
+          "central": 0,
+          "local": 132.5,
+          "oversea": 0,
+          "races": 10
+        },
+        {
+          "name": "バッチリ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 912,
+          "central": 0,
+          "local": 912,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ビーザファースト",
+          "sex": "牝",
+          "localReg": true,
+          "total": 166,
+          "central": 0,
+          "local": 166,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ヒールリフト",
+          "sex": "牝",
+          "localReg": true,
+          "total": 157,
+          "central": 0,
+          "local": 157,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "フェイマスウルフ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 89,
+          "central": 89,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ブルーオンピンク",
+          "sex": "牡",
+          "localReg": true,
+          "total": 422.5,
+          "central": 0,
+          "local": 422.5,
+          "oversea": 0,
+          "races": 10
+        },
+        {
+          "name": "プロテウステソーロ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 535,
+          "central": 0,
+          "local": 535,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "ブロンクス",
+          "sex": "牡",
+          "localReg": false,
+          "total": 59,
+          "central": 59,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ベラジオエイチャン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 199,
+          "central": 0,
+          "local": 199,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "ベラジオパッション",
+          "sex": "牡",
+          "localReg": true,
+          "total": 233.4,
+          "central": 0,
+          "local": 233.4,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "ボビーザグレート",
+          "sex": "牡",
+          "localReg": false,
+          "total": 467,
+          "central": 467,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "マナマヒナ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 250,
+          "central": 0,
+          "local": 250,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ミヤノグッドリー",
+          "sex": "牝",
+          "localReg": true,
+          "total": 212.5,
+          "central": 0,
+          "local": 212.5,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "ムソルグスキー",
+          "sex": "牡",
+          "localReg": true,
+          "total": 480,
+          "central": 0,
+          "local": 480,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "モンサンラパージュ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 590,
+          "central": 590,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ヤマメセイリュウ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 152,
+          "central": 0,
+          "local": 152,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ラウロカンピオーネ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 643,
+          "central": 0,
+          "local": 643,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ランスオブナイト",
+          "sex": "牡",
+          "localReg": false,
+          "total": 289,
+          "central": 289,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "リアルクウカイ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 310,
+          "central": 310,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "リアンレガリア",
+          "sex": "牡",
+          "localReg": true,
+          "total": 92,
+          "central": 0,
+          "local": 92,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "リュウノファイアー",
+          "sex": "牡",
+          "localReg": true,
+          "total": 18.6,
+          "central": 0,
+          "local": 18.6,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ルジュエ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 345,
+          "central": 0,
+          "local": 345,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "ワイワイシャイニー",
+          "sex": "牝",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        }
+      ]
+    },
+    {
+      "name": "ミスチヴィアスアレックス(USA)",
+      "id": "0001350527",
+      "rank": 50,
+      "official": 4368,
+      "belong1Self": 4290,
+      "delta": 78,
+      "progenyAll": 53,
+      "earners": 25,
+      "centralSum": 4368,
+      "localSum": 8136.9,
+      "overseaSum": 0,
+      "underCount": 78,
+      "overCount": 0,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "アレックスケー",
+          "sex": "牡",
+          "localReg": false,
+          "total": 879,
+          "central": 879,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "アンバーバレット",
+          "sex": "牡",
+          "localReg": false,
+          "total": 529,
+          "central": 529,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "イニシエーション",
+          "sex": "牡",
+          "localReg": true,
+          "total": 544,
+          "central": 0,
+          "local": 544,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ヴィヴィカメリア",
+          "sex": "牝",
+          "localReg": true,
+          "total": 116.5,
+          "central": 0,
+          "local": 116.5,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "ウノキボンバイエ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 2400,
+          "central": 0,
+          "local": 2400,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "エコロブラン",
+          "sex": "牝",
+          "localReg": false,
+          "total": 468,
+          "central": 468,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "オーウェン",
+          "sex": "牡",
+          "localReg": false,
+          "total": 310,
+          "central": 310,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "グランモンターナ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 539,
+          "central": 539,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ゴールドマスター",
+          "sex": "牡",
+          "localReg": true,
+          "total": 235,
+          "central": 0,
+          "local": 235,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "スターズオブサワー",
+          "sex": "牡",
+          "localReg": true,
+          "total": 630,
+          "central": 0,
+          "local": 630,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "ダイメイサンシ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 148,
+          "central": 0,
+          "local": 148,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "タガノゲイル",
+          "sex": "牡",
+          "localReg": false,
+          "total": 900,
+          "central": 900,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "タカマキナイン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 532.5,
+          "central": 0,
+          "local": 532.5,
+          "oversea": 0,
+          "races": 11
+        },
+        {
+          "name": "テラノマティアス",
+          "sex": "牡",
+          "localReg": true,
+          "total": 72,
+          "central": 0,
+          "local": 72,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ナニワノベンケイ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 702.5,
+          "central": 0,
+          "local": 702.5,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ハクアイレーヴ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 238,
+          "central": 0,
+          "local": 238,
+          "oversea": 0,
+          "races": 12
+        },
+        {
+          "name": "ピカンチチェリー",
+          "sex": "牝",
+          "localReg": true,
+          "total": 29.4,
+          "central": 0,
+          "local": 29.4,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "フユノライ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 172,
+          "central": 0,
+          "local": 172,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ブルームスター",
+          "sex": "牝",
+          "localReg": true,
+          "total": 87.5,
+          "central": 0,
+          "local": 87.5,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "ベアアミーチ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 256,
+          "central": 256,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ミスターキリシマ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ミンコフスキー",
+          "sex": "牡",
+          "localReg": false,
+          "total": 289,
+          "central": 289,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ライトビーンズ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 333.5,
+          "central": 0,
+          "local": 333.5,
+          "oversea": 0,
+          "races": 11
+        },
+        {
+          "name": "リケアボレロ",
+          "sex": "セ",
+          "localReg": true,
+          "total": 1896,
+          "central": 0,
+          "local": 1896,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "ロゼハイスクール",
+          "sex": "牝",
+          "localReg": true,
+          "total": 78,
+          "central": 78,
+          "local": 0,
+          "oversea": 0,
+          "races": 7
+        }
+      ]
+    },
+    {
+      "name": "ウィルテイクチャージ(USA)",
+      "id": "0001177347",
+      "rank": 51,
+      "official": 4231,
+      "belong1Self": 3971,
+      "delta": 260,
+      "progenyAll": 89,
+      "earners": 36,
+      "centralSum": 4231,
+      "localSum": 8848.5,
+      "overseaSum": 0,
+      "underCount": 260,
+      "overCount": 0,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "アクチュエル",
+          "sex": "牡",
+          "localReg": true,
+          "total": 1001,
+          "central": 0,
+          "local": 1001,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "アボーイ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 290,
+          "central": 0,
+          "local": 290,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "インバラトゥーラ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 32,
+          "central": 0,
+          "local": 32,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ウィルオンザムーヴ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 422,
+          "central": 0,
+          "local": 422,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "ウィルスパングル",
+          "sex": "牝",
+          "localReg": true,
+          "total": 14,
+          "central": 0,
+          "local": 14,
+          "oversea": 0,
+          "races": 10
+        },
+        {
+          "name": "ヴェリタレガーメ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 292.5,
+          "central": 0,
+          "local": 292.5,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ウルスチャージ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 440,
+          "central": 440,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "オペラリリカ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "カワテンジャッキー",
+          "sex": "牡",
+          "localReg": true,
+          "total": 360,
+          "central": 0,
+          "local": 360,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "キャトルブランシュ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 1904,
+          "central": 260,
+          "local": 1644,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "キーントゥウィン",
+          "sex": "牡",
+          "localReg": true,
+          "total": 227.2,
+          "central": 0,
+          "local": 227.2,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "コウユーキミガイテ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 59,
+          "central": 59,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "サウンドジーク",
+          "sex": "牡",
+          "localReg": true,
+          "total": 52.5,
+          "central": 0,
+          "local": 52.5,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "サザンフラワー",
+          "sex": "牝",
+          "localReg": true,
+          "total": 250,
+          "central": 0,
+          "local": 250,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "シムサラビン",
+          "sex": "牡",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "スターオブチャージ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 114,
+          "central": 0,
+          "local": 114,
+          "oversea": 0,
+          "races": 9
+        },
+        {
+          "name": "タイヴァス",
+          "sex": "牡",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ダバイクリスタル",
+          "sex": "牝",
+          "localReg": true,
+          "total": 745,
+          "central": 0,
+          "local": 745,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "ダバイスピーディ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 141,
+          "central": 0,
+          "local": 141,
+          "oversea": 0,
+          "races": 10
+        },
+        {
+          "name": "ツトム",
+          "sex": "牡",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ディアウェンディ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 510,
+          "central": 0,
+          "local": 510,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "テイクユアタイム",
+          "sex": "牡",
+          "localReg": false,
+          "total": 118,
+          "central": 118,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ドナチャージ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 78,
+          "central": 78,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ニシケンタヅ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 264,
+          "central": 0,
+          "local": 264,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ハイビスカス",
+          "sex": "牝",
+          "localReg": false,
+          "total": 997,
+          "central": 997,
+          "local": 0,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "ヒステリア",
+          "sex": "牝",
+          "localReg": true,
+          "total": 70,
+          "central": 0,
+          "local": 70,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "フィールザウィル",
+          "sex": "牝",
+          "localReg": false,
+          "total": 639,
+          "central": 639,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ブエラグランデ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 418,
+          "central": 0,
+          "local": 418,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ブラックリザード",
+          "sex": "牡",
+          "localReg": true,
+          "total": 1205,
+          "central": 0,
+          "local": 1205,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "フラッテルン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 116.3,
+          "central": 0,
+          "local": 116.3,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "フルーツポンチ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 86,
+          "central": 0,
+          "local": 86,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "ベルホークザンダー",
+          "sex": "牡",
+          "localReg": true,
+          "total": 164,
+          "central": 0,
+          "local": 164,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ユラカイドウ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 48,
+          "central": 0,
+          "local": 48,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ランメルト",
+          "sex": "牡",
+          "localReg": true,
+          "total": 105,
+          "central": 0,
+          "local": 105,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ルージュロマーナ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 500,
+          "central": 500,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ロアンヌ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 277,
+          "central": 0,
+          "local": 277,
+          "oversea": 0,
+          "races": 2
+        }
+      ]
+    },
+    {
+      "name": "マテラスカイ(USA)",
+      "id": "0001222285",
+      "rank": 52,
+      "official": 4153,
+      "belong1Self": 4490.5,
+      "delta": -337.5,
+      "progenyAll": 94,
+      "earners": 44,
+      "centralSum": 4153,
+      "localSum": 10693.4,
+      "overseaSum": 0,
+      "underCount": 150,
+      "overCount": 487.5,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "アイスエイジ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 48,
+          "central": 0,
+          "local": 48,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "アイノスカイライン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 400,
+          "central": 0,
+          "local": 400,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "アカネノソラ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 342,
+          "central": 0,
+          "local": 342,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "エイシズハイ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 206.7,
+          "central": 0,
+          "local": 206.7,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "エヴァルト",
+          "sex": "牡",
+          "localReg": true,
+          "total": 738,
+          "central": 0,
+          "local": 738,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "エスワンモコチャン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 282,
+          "central": 0,
+          "local": 282,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "オルッス",
+          "sex": "牡",
+          "localReg": true,
+          "total": 76.8,
+          "central": 0,
+          "local": 76.8,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "オンベイト",
+          "sex": "牝",
+          "localReg": true,
+          "total": 492.5,
+          "central": 0,
+          "local": 492.5,
+          "oversea": 0,
+          "races": 9
+        },
+        {
+          "name": "オーシンソラ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 1012,
+          "central": 0,
+          "local": 1012,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "カクシンゴールド",
+          "sex": "牡",
+          "localReg": false,
+          "total": 37.5,
+          "central": 0,
+          "local": 37.5,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "ギムナシオン",
+          "sex": "牡",
+          "localReg": false,
+          "total": 318,
+          "central": 318,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "キングビー",
+          "sex": "牡",
+          "localReg": true,
+          "total": 873,
+          "central": 0,
+          "local": 873,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "クールスカイ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 785,
+          "central": 0,
+          "local": 785,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "ゴールドシュミット",
+          "sex": "牡",
+          "localReg": true,
+          "total": 700,
+          "central": 0,
+          "local": 700,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "ゴールドタッチ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 105,
+          "central": 0,
+          "local": 105,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "サージェントペパー",
+          "sex": "牡",
+          "localReg": true,
+          "total": 76.6,
+          "central": 0,
+          "local": 76.6,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "シガレス",
+          "sex": "牝",
+          "localReg": true,
+          "total": 150,
+          "central": 150,
+          "local": 0,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "シャークリング",
+          "sex": "牝",
+          "localReg": true,
+          "total": 1045,
+          "central": 0,
+          "local": 1045,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "ジョウショーアレー",
+          "sex": "牡",
+          "localReg": true,
+          "total": 88,
+          "central": 0,
+          "local": 88,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ショートフィルム",
+          "sex": "牝",
+          "localReg": true,
+          "total": 56,
+          "central": 0,
+          "local": 56,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ジンジャーホープ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 302,
+          "central": 0,
+          "local": 302,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "シンメウィル",
+          "sex": "牝",
+          "localReg": true,
+          "total": 243,
+          "central": 0,
+          "local": 243,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "スイートモンブラン",
+          "sex": "牝",
+          "localReg": false,
+          "total": 78,
+          "central": 78,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "スヴァラ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 60,
+          "central": 0,
+          "local": 60,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "スカイメテオ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 2511,
+          "central": 2061,
+          "local": 450,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "スカイランデヴー",
+          "sex": "牝",
+          "localReg": false,
+          "total": 89,
+          "central": 89,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "スパイスタウン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 226,
+          "central": 0,
+          "local": 226,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "ダンストンフォルテ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 66.5,
+          "central": 0,
+          "local": 66.5,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "チェロミフォルス",
+          "sex": "牡",
+          "localReg": true,
+          "total": 250,
+          "central": 0,
+          "local": 250,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "デルピエロ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 465.2,
+          "central": 0,
+          "local": 465.2,
+          "oversea": 0,
+          "races": 9
+        },
+        {
+          "name": "デーレーハヤテ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 280,
+          "central": 0,
+          "local": 280,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "トリオハピネス",
+          "sex": "牡",
+          "localReg": false,
+          "total": 179,
+          "central": 179,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "トーケンジンバック",
+          "sex": "牡",
+          "localReg": true,
+          "total": 123.5,
+          "central": 0,
+          "local": 123.5,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ナチュラルグロウ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 61.5,
+          "central": 0,
+          "local": 61.5,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ナムラアラバイ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 329,
+          "central": 329,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ヌメロドス",
+          "sex": "牝",
+          "localReg": true,
+          "total": 31.5,
+          "central": 0,
+          "local": 31.5,
+          "oversea": 0,
+          "races": 10
+        },
+        {
+          "name": "ネコネコロガール",
+          "sex": "牝",
+          "localReg": true,
+          "total": 120,
+          "central": 0,
+          "local": 120,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ヘルエッジロード",
+          "sex": "牡",
+          "localReg": true,
+          "total": 14,
+          "central": 0,
+          "local": 14,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "マイマホウジン",
+          "sex": "牡",
+          "localReg": true,
+          "total": 106.1,
+          "central": 0,
+          "local": 106.1,
+          "oversea": 0,
+          "races": 11
+        },
+        {
+          "name": "マリノエスプレッソ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 860,
+          "central": 860,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "マルサンシクスティ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 60,
+          "central": 0,
+          "local": 60,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ヤマトデュノール",
+          "sex": "牡",
+          "localReg": false,
+          "total": 89,
+          "central": 89,
+          "local": 0,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "ユズノソラ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 120,
+          "central": 0,
+          "local": 120,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ワンノエル",
+          "sex": "牝",
+          "localReg": true,
+          "total": 350,
+          "central": 0,
+          "local": 350,
+          "oversea": 0,
+          "races": 2
+        }
+      ]
+    },
+    {
+      "name": "ミスターメロディ(USA)",
+      "id": "0001241663",
+      "rank": 58,
+      "official": 3535,
+      "belong1Self": 3685,
+      "delta": -150,
+      "progenyAll": 66,
+      "earners": 32,
+      "centralSum": 3535,
+      "localSum": 8394.7,
+      "overseaSum": 0,
+      "underCount": 0,
+      "overCount": 150,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "ウィルメイクイット",
+          "sex": "牝",
+          "localReg": true,
+          "total": 410,
+          "central": 0,
+          "local": 410,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ウノハナ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 164,
+          "central": 0,
+          "local": 164,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "エイシンフンボルト",
+          "sex": "牝",
+          "localReg": true,
+          "total": 7,
+          "central": 0,
+          "local": 7,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "ガヤーズランボー",
+          "sex": "牡",
+          "localReg": false,
+          "total": 350,
+          "central": 350,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "キャナルタウン",
+          "sex": "牡",
+          "localReg": false,
+          "total": 200,
+          "central": 200,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ケテンパッション",
+          "sex": "牡",
+          "localReg": true,
+          "total": 4696,
+          "central": 0,
+          "local": 4696,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "コウジュンニコシン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 379.5,
+          "central": 0,
+          "local": 379.5,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "コーズフォルテ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 157,
+          "central": 0,
+          "local": 157,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "サンエイフローラ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 469.8,
+          "central": 0,
+          "local": 469.8,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "ジゼルアリーナ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 150,
+          "central": 0,
+          "local": 150,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "シャローフォレスト",
+          "sex": "牝",
+          "localReg": false,
+          "total": 289,
+          "central": 289,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ジーティーエナジー",
+          "sex": "牝",
+          "localReg": true,
+          "total": 235.2,
+          "central": 0,
+          "local": 235.2,
+          "oversea": 0,
+          "races": 11
+        },
+        {
+          "name": "スクレイプバイ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 240,
+          "central": 240,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "セプタードアイル",
+          "sex": "牝",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "タイセイアレグロ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 310,
+          "central": 310,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "タノムデツヨシ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 347.5,
+          "central": 0,
+          "local": 347.5,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "タントスペランツァ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 78,
+          "central": 78,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ツガノヤマト",
+          "sex": "牡",
+          "localReg": true,
+          "total": 183.5,
+          "central": 0,
+          "local": 183.5,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ナインシンフォニー",
+          "sex": "牡",
+          "localReg": true,
+          "total": 263.8,
+          "central": 0,
+          "local": 263.8,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "パロディ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 649,
+          "central": 649,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "フェルテイロハ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 260,
+          "central": 0,
+          "local": 260,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ブラックミューズ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 460,
+          "central": 460,
+          "local": 0,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "ポプリノカオリ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 118.2,
+          "central": 0,
+          "local": 118.2,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ボンジュールパリ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 59,
+          "central": 59,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "マルケイライズ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 40,
+          "central": 0,
+          "local": 40,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ミスサブリナ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 140,
+          "central": 0,
+          "local": 140,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ミスメロディ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 165.5,
+          "central": 0,
+          "local": 165.5,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "メロディスカイ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 14,
+          "central": 0,
+          "local": 14,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "メロディレイ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 48,
+          "central": 0,
+          "local": 48,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "モウエエワ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 30,
+          "central": 0,
+          "local": 30,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ヤソタケル",
+          "sex": "牡",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ルビーグラス",
+          "sex": "牝",
+          "localReg": true,
+          "total": 115.7,
+          "central": 0,
+          "local": 115.7,
+          "oversea": 0,
+          "races": 7
+        }
+      ]
+    },
+    {
+      "name": "ジャスタウェイ",
+      "id": "0001106251",
+      "rank": 72,
+      "official": 2768,
+      "belong1Self": 2972,
+      "delta": -204,
+      "progenyAll": 52,
+      "earners": 16,
+      "centralSum": 2768,
+      "localSum": 625.6,
+      "overseaSum": 0,
+      "underCount": 0,
+      "overCount": 204,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "アヴナント",
+          "sex": "牝",
+          "localReg": false,
+          "total": 204,
+          "central": 0,
+          "local": 204,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "アヴレディール",
+          "sex": "牝",
+          "localReg": false,
+          "total": 1178,
+          "central": 1178,
+          "local": 0,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "アテナプロマコス",
+          "sex": "牝",
+          "localReg": false,
+          "total": 59,
+          "central": 59,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "イロジャスコ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 39,
+          "central": 0,
+          "local": 39,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ヴィクトリアパス",
+          "sex": "牝",
+          "localReg": true,
+          "total": 72,
+          "central": 0,
+          "local": 72,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ウエルリッチ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 10.5,
+          "central": 0,
+          "local": 10.5,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ゴシップコラム",
+          "sex": "牝",
+          "localReg": true,
+          "total": 138,
+          "central": 0,
+          "local": 138,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "サンヨウゴージャス",
+          "sex": "牡",
+          "localReg": true,
+          "total": 60.1,
+          "central": 0,
+          "local": 60.1,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "ジャストザクイーン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 42,
+          "central": 0,
+          "local": 42,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ジュンヴァグネル",
+          "sex": "牡",
+          "localReg": false,
+          "total": 418,
+          "central": 418,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ダイユウエゾフジ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 118,
+          "central": 118,
+          "local": 0,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "デラスゴイガン",
+          "sex": "牡",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ピーエムザスカイ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 60,
+          "central": 0,
+          "local": 60,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "マルターズゴラッソ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 78,
+          "central": 78,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ライヴテキーラ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 78,
+          "central": 78,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ルシオラ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 59,
+          "central": 59,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        }
+      ]
+    },
+    {
+      "name": "リアルインパクト",
+      "id": "0001088812",
+      "rank": 76,
+      "official": 2622.8,
+      "belong1Self": 2772.8,
+      "delta": -150,
+      "progenyAll": 19,
+      "earners": 9,
+      "centralSum": 2622.8,
+      "localSum": 781.8,
+      "overseaSum": 0,
+      "underCount": 0,
+      "overCount": 150,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "カローナ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 239,
+          "central": 89,
+          "local": 150,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "キタノエフロレス",
+          "sex": "牝",
+          "localReg": true,
+          "total": 11.3,
+          "central": 0,
+          "local": 11.3,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ジャスコヒラリアス",
+          "sex": "牡",
+          "localReg": false,
+          "total": 329,
+          "central": 329,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "トサノシュンライ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 240,
+          "central": 0,
+          "local": 240,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ミナスフレイバー",
+          "sex": "牝",
+          "localReg": true,
+          "total": 120,
+          "central": 0,
+          "local": 120,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ユウヤケノソラ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 194.5,
+          "central": 0,
+          "local": 194.5,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ラムラベイ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 1936.8,
+          "central": 1936.8,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "リアルメッセージ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 268,
+          "central": 268,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "リンゴヒメ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 66,
+          "central": 0,
+          "local": 66,
+          "oversea": 0,
+          "races": 3
+        }
+      ]
+    },
+    {
+      "name": "サトノアラジン",
+      "id": "0001137571",
+      "rank": 84,
+      "official": 1979,
+      "belong1Self": 1859,
+      "delta": 120,
+      "progenyAll": 27,
+      "earners": 13,
+      "centralSum": 1979,
+      "localSum": 1186.5,
+      "overseaSum": 0,
+      "underCount": 120,
+      "overCount": 0,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "アンナロード",
+          "sex": "牝",
+          "localReg": true,
+          "total": 152.5,
+          "central": 0,
+          "local": 152.5,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "オケアニディマーレ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 17.5,
+          "central": 0,
+          "local": 17.5,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "オザンナ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 38.5,
+          "central": 0,
+          "local": 38.5,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "カシノヴィタ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 132,
+          "central": 120,
+          "local": 12,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "サンセットラッキー",
+          "sex": "牝",
+          "localReg": true,
+          "total": 100,
+          "central": 0,
+          "local": 100,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "シャイニーヒーロー",
+          "sex": "牡",
+          "localReg": false,
+          "total": 59,
+          "central": 59,
+          "local": 0,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "セイウンシャラ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 780,
+          "central": 780,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "デストロイヤー",
+          "sex": "牡",
+          "localReg": true,
+          "total": 187,
+          "central": 0,
+          "local": 187,
+          "oversea": 0,
+          "races": 10
+        },
+        {
+          "name": "ノーブルミューズ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 106,
+          "central": 0,
+          "local": 106,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "プリンキパトゥス",
+          "sex": "牡",
+          "localReg": false,
+          "total": 900,
+          "central": 900,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "メガエラ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 120,
+          "central": 120,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "モンロワ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 120,
+          "central": 0,
+          "local": 120,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "リュウノマッスル",
+          "sex": "牡",
+          "localReg": true,
+          "total": 453,
+          "central": 0,
+          "local": 453,
+          "oversea": 0,
+          "races": 14
+        }
+      ]
+    },
+    {
+      "name": "ヘンリーバローズ",
+      "id": "0001208483",
+      "rank": 86,
+      "official": 1944.7,
+      "belong1Self": 1511,
+      "delta": 433.7,
+      "progenyAll": 30,
+      "earners": 15,
+      "centralSum": 1944.7,
+      "localSum": 1197.8,
+      "overseaSum": 0,
+      "underCount": 433.7,
+      "overCount": 0,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "エムティイロハ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 12,
+          "central": 0,
+          "local": 12,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "キララハピネス",
+          "sex": "牝",
+          "localReg": false,
+          "total": 167,
+          "central": 167,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "クラリスバローズ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 420,
+          "central": 420,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "クロスヘンリー",
+          "sex": "牡",
+          "localReg": true,
+          "total": 35.8,
+          "central": 0,
+          "local": 35.8,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "コスモティタノ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 477,
+          "central": 477,
+          "local": 0,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "コンドコソ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 78,
+          "central": 0,
+          "local": 78,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "サンヴァンガード",
+          "sex": "牡",
+          "localReg": false,
+          "total": 310,
+          "central": 310,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ソルシート",
+          "sex": "牝",
+          "localReg": true,
+          "total": 121,
+          "central": 0,
+          "local": 121,
+          "oversea": 0,
+          "races": 10
+        },
+        {
+          "name": "トライオン",
+          "sex": "牡",
+          "localReg": true,
+          "total": 153,
+          "central": 0,
+          "local": 153,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "トルネードサンダー",
+          "sex": "牝",
+          "localReg": false,
+          "total": 78,
+          "central": 78,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ピンクゴールド",
+          "sex": "牝",
+          "localReg": true,
+          "total": 838.7,
+          "central": 433.7,
+          "local": 405,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "プレアボンド",
+          "sex": "牡",
+          "localReg": true,
+          "total": 125,
+          "central": 0,
+          "local": 125,
+          "oversea": 0,
+          "races": 11
+        },
+        {
+          "name": "ベラジオホームラン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 226,
+          "central": 0,
+          "local": 226,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "ミヤフィデース",
+          "sex": "牝",
+          "localReg": true,
+          "total": 42,
+          "central": 0,
+          "local": 42,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "ランドジャイアンツ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 59,
+          "central": 59,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        }
+      ]
+    },
+    {
+      "name": "エスポワールシチー",
+      "id": "0000888832",
+      "rank": 94,
+      "official": 1716,
+      "belong1Self": 2416,
+      "delta": -700,
+      "progenyAll": 48,
+      "earners": 20,
+      "centralSum": 1716,
+      "localSum": 3552,
+      "overseaSum": 0,
+      "underCount": 0,
+      "overCount": 700,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "アラパリパリョー",
+          "sex": "牡",
+          "localReg": false,
+          "total": 59,
+          "central": 59,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "アンジュメルシー",
+          "sex": "牝",
+          "localReg": true,
+          "total": 148,
+          "central": 0,
+          "local": 148,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "エンジェルボヌール",
+          "sex": "牝",
+          "localReg": true,
+          "total": 392,
+          "central": 0,
+          "local": 392,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "カツノチャンス",
+          "sex": "牝",
+          "localReg": true,
+          "total": 137.5,
+          "central": 0,
+          "local": 137.5,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "キミチャン",
+          "sex": "牝",
+          "localReg": false,
+          "total": 148,
+          "central": 148,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "クインテットホープ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 152,
+          "central": 0,
+          "local": 152,
+          "oversea": 0,
+          "races": 10
+        },
+        {
+          "name": "ケンラパイド",
+          "sex": "牡",
+          "localReg": true,
+          "total": 515.5,
+          "central": 0,
+          "local": 515.5,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "スウィートベノム",
+          "sex": "牝",
+          "localReg": true,
+          "total": 26,
+          "central": 0,
+          "local": 26,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "スマイルブロック",
+          "sex": "牝",
+          "localReg": true,
+          "total": 350,
+          "central": 0,
+          "local": 350,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "タマモキャスケット",
+          "sex": "牡",
+          "localReg": false,
+          "total": 710,
+          "central": 710,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ダランダダーン",
+          "sex": "牡",
+          "localReg": true,
+          "total": 150,
+          "central": 0,
+          "local": 150,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "ツーエムマドンナ",
+          "sex": "牝",
+          "localReg": false,
+          "total": 89,
+          "central": 89,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ナットワン",
+          "sex": "牡",
+          "localReg": true,
+          "total": 168,
+          "central": 0,
+          "local": 168,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ビゼンカゲミツ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 96,
+          "central": 0,
+          "local": 96,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ヒロシゲワンダー",
+          "sex": "牡",
+          "localReg": true,
+          "total": 231.5,
+          "central": 0,
+          "local": 231.5,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "プリンセスミオ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 30,
+          "central": 0,
+          "local": 30,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "ベストスカイ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 93,
+          "central": 0,
+          "local": 93,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "マンデラエフェクト",
+          "sex": "牡",
+          "localReg": true,
+          "total": 312.5,
+          "central": 0,
+          "local": 312.5,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ランシュネル",
+          "sex": "牡",
+          "localReg": true,
+          "total": 50,
+          "central": 0,
+          "local": 50,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ワンダーマーベル",
+          "sex": "牡",
+          "localReg": false,
+          "total": 1410,
+          "central": 710,
+          "local": 700,
+          "oversea": 0,
+          "races": 3
+        }
+      ]
+    },
+    {
+      "name": "カレンブラックヒル",
+      "id": "0001110454",
+      "rank": 99,
+      "official": 1560,
+      "belong1Self": 1590,
+      "delta": -30,
+      "progenyAll": 40,
+      "earners": 25,
+      "centralSum": 1560,
+      "localSum": 4878.6,
+      "overseaSum": 0,
+      "underCount": 0,
+      "overCount": 30,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "アイラニフラワー",
+          "sex": "牝",
+          "localReg": true,
+          "total": 48,
+          "central": 0,
+          "local": 48,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "イノセントブルー",
+          "sex": "牝",
+          "localReg": true,
+          "total": 48,
+          "central": 0,
+          "local": 48,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ウィッチズレター",
+          "sex": "牝",
+          "localReg": false,
+          "total": 78,
+          "central": 78,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "エアフルト",
+          "sex": "牡",
+          "localReg": true,
+          "total": 455,
+          "central": 0,
+          "local": 455,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "カクシンパーティー",
+          "sex": "牝",
+          "localReg": true,
+          "total": 44.4,
+          "central": 0,
+          "local": 44.4,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "カラフルベリー",
+          "sex": "牝",
+          "localReg": true,
+          "total": 63,
+          "central": 0,
+          "local": 63,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "クリスタルシー",
+          "sex": "牝",
+          "localReg": true,
+          "total": 238,
+          "central": 0,
+          "local": 238,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "コルサロ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 757,
+          "central": 757,
+          "local": 0,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "ザラストチャダル",
+          "sex": "牝",
+          "localReg": true,
+          "total": 420,
+          "central": 0,
+          "local": 420,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "サンカレンデュラ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 240,
+          "central": 0,
+          "local": 240,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "セイカタカキヤチク",
+          "sex": "牡",
+          "localReg": false,
+          "total": 89,
+          "central": 89,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ソウニョウ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 51,
+          "central": 0,
+          "local": 51,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "ダイワカレンシチー",
+          "sex": "牝",
+          "localReg": true,
+          "total": 480,
+          "central": 0,
+          "local": 480,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ナナイロ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 127,
+          "central": 0,
+          "local": 127,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "ネオゼウス",
+          "sex": "牡",
+          "localReg": true,
+          "total": 205,
+          "central": 0,
+          "local": 205,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ノーブルウィナー",
+          "sex": "牝",
+          "localReg": false,
+          "total": 399,
+          "central": 399,
+          "local": 0,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "バトゥル",
+          "sex": "牡",
+          "localReg": false,
+          "total": 89,
+          "central": 89,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "パーフェクトナイト",
+          "sex": "牝",
+          "localReg": true,
+          "total": 181.5,
+          "central": 0,
+          "local": 181.5,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "フリートブラック",
+          "sex": "牡",
+          "localReg": true,
+          "total": 480,
+          "central": 0,
+          "local": 480,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "マルサンダー",
+          "sex": "牡",
+          "localReg": true,
+          "total": 530,
+          "central": 0,
+          "local": 530,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ライダースーツ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 335.6,
+          "central": 0,
+          "local": 335.6,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ラインホープ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 788,
+          "central": 0,
+          "local": 788,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "レディーショコラ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 81.1,
+          "central": 0,
+          "local": 81.1,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "レディーハルハル",
+          "sex": "牝",
+          "localReg": true,
+          "total": 33,
+          "central": 0,
+          "local": 33,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "ロンリーマン",
+          "sex": "牡",
+          "localReg": false,
+          "total": 178,
+          "central": 148,
+          "local": 30,
+          "oversea": 0,
+          "races": 4
+        }
+      ]
+    },
+    {
+      "name": "タニノフランケル(IRE)",
+      "id": "0001228783",
+      "rank": 104,
+      "official": 1334,
+      "belong1Self": 1074,
+      "delta": 260,
+      "progenyAll": 22,
+      "earners": 10,
+      "centralSum": 1334,
+      "localSum": 2350.1,
+      "overseaSum": 0,
+      "underCount": 260,
+      "overCount": 0,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "アントルシャ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 308,
+          "central": 0,
+          "local": 308,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "エムワンハールマキ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 40,
+          "central": 0,
+          "local": 40,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ケープポイント",
+          "sex": "牡",
+          "localReg": true,
+          "total": 92,
+          "central": 0,
+          "local": 92,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "コパノエドシリーズ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 738.5,
+          "central": 0,
+          "local": 738.5,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "コパノベルド",
+          "sex": "セ",
+          "localReg": true,
+          "total": 120,
+          "central": 0,
+          "local": 120,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "スハッチェ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 510,
+          "central": 260,
+          "local": 250,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "デンデンデングリ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 485,
+          "central": 0,
+          "local": 485,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ニシノフランケン",
+          "sex": "牡",
+          "localReg": false,
+          "total": 1074,
+          "central": 1074,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ブラックタイクーン",
+          "sex": "牡",
+          "localReg": true,
+          "total": 286.6,
+          "central": 0,
+          "local": 286.6,
+          "oversea": 0,
+          "races": 9
+        },
+        {
+          "name": "ミザリー",
+          "sex": "牝",
+          "localReg": true,
+          "total": 30,
+          "central": 0,
+          "local": 30,
+          "oversea": 0,
+          "races": 5
+        }
+      ]
+    },
+    {
+      "name": "Charlatan(USA)",
+      "id": "0001364713",
+      "rank": 106,
+      "official": 1229,
+      "belong1Self": 1244,
+      "delta": -15,
+      "progenyAll": 10,
+      "earners": 5,
+      "centralSum": 1229,
+      "localSum": 3785,
+      "overseaSum": 0,
+      "underCount": 0,
+      "overCount": 15,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "カンソウシタイナ(USA)",
+          "sex": "牡",
+          "localReg": false,
+          "total": 15,
+          "central": 0,
+          "local": 15,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "ジャスパーレビン(USA)",
+          "sex": "牡",
+          "localReg": false,
+          "total": 200,
+          "central": 200,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "バクソウシャチョウ(USA)",
+          "sex": "牡",
+          "localReg": false,
+          "total": 719,
+          "central": 719,
+          "local": 0,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "モンテカルロ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 310,
+          "central": 310,
+          "local": 0,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ルースアグレッシブ(USA)",
+          "sex": "牡",
+          "localReg": true,
+          "total": 3770,
+          "central": 0,
+          "local": 3770,
+          "oversea": 0,
+          "races": 6
+        }
+      ]
+    },
+    {
+      "name": "トーセンレーヴ",
+      "id": "0001088332",
+      "rank": 107,
+      "official": 1209,
+      "belong1Self": 1120,
+      "delta": 89,
+      "progenyAll": 6,
+      "earners": 4,
+      "centralSum": 1209,
+      "localSum": 392.5,
+      "overseaSum": 0,
+      "underCount": 89,
+      "overCount": 0,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "アルレーヴ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 164,
+          "central": 0,
+          "local": 164,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ウィルレーヴィア",
+          "sex": "牡",
+          "localReg": true,
+          "total": 154,
+          "central": 89,
+          "local": 65,
+          "oversea": 0,
+          "races": 5
+        },
+        {
+          "name": "ズットオレノターン",
+          "sex": "牡",
+          "localReg": true,
+          "total": 163.5,
+          "central": 0,
+          "local": 163.5,
+          "oversea": 0,
+          "races": 9
+        },
+        {
+          "name": "テンカタイヘイ",
+          "sex": "牡",
+          "localReg": false,
+          "total": 1120,
+          "central": 1120,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        }
+      ]
+    },
+    {
+      "name": "ネロ",
+      "id": "0001139796",
+      "rank": 116,
+      "official": 798.8,
+      "belong1Self": 150,
+      "delta": 648.8,
+      "progenyAll": 11,
+      "earners": 5,
+      "centralSum": 798.8,
+      "localSum": 1409,
+      "overseaSum": 0,
+      "underCount": 648.8,
+      "overCount": 0,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "カシノフッドスター",
+          "sex": "牡",
+          "localReg": true,
+          "total": 213,
+          "central": 0,
+          "local": 213,
+          "oversea": 0,
+          "races": 9
+        },
+        {
+          "name": "タカヨシ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 1700.8,
+          "central": 570.8,
+          "local": 1130,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "ニシノアトール",
+          "sex": "牡",
+          "localReg": false,
+          "total": 150,
+          "central": 150,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ニシノマティーニ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 93,
+          "central": 78,
+          "local": 15,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "メロディーアイアイ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 51,
+          "central": 0,
+          "local": 51,
+          "oversea": 0,
+          "races": 5
+        }
+      ]
+    },
+    {
+      "name": "トランセンド",
+      "id": "0000989072",
+      "rank": 137,
+      "official": 434.3,
+      "belong1Self": 0,
+      "delta": 434.3,
+      "progenyAll": 10,
+      "earners": 6,
+      "centralSum": 434.3,
+      "localSum": 1312.1,
+      "overseaSum": 0,
+      "underCount": 434.3,
+      "overCount": 0,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "アイジャッジ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 17.5,
+          "central": 0,
+          "local": 17.5,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "アルバイトボシュウ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 111.3,
+          "central": 0,
+          "local": 111.3,
+          "oversea": 0,
+          "races": 9
+        },
+        {
+          "name": "ヴィペチカ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 134,
+          "central": 0,
+          "local": 134,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "エイシンウルトラン",
+          "sex": "牡",
+          "localReg": true,
+          "total": 1036.3,
+          "central": 434.3,
+          "local": 602,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "デナリ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 235,
+          "central": 0,
+          "local": 235,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ラウト",
+          "sex": "牡",
+          "localReg": true,
+          "total": 212.3,
+          "central": 0,
+          "local": 212.3,
+          "oversea": 0,
+          "races": 2
+        }
+      ]
+    },
+    {
+      "name": "St Mark&#39;s Basilica(FR)",
+      "id": "0001349309",
+      "rank": 142,
+      "official": 378,
+      "belong1Self": 228,
+      "delta": 150,
+      "progenyAll": 6,
+      "earners": 2,
+      "centralSum": 378,
+      "localSum": 0,
+      "overseaSum": 0,
+      "underCount": 150,
+      "overCount": 0,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "アイレバルバドス",
+          "sex": "牡",
+          "localReg": true,
+          "total": 150,
+          "central": 150,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "エコロナイン",
+          "sex": "牡",
+          "localReg": false,
+          "total": 228,
+          "central": 228,
+          "local": 0,
+          "oversea": 0,
+          "races": 3
+        }
+      ]
+    },
+    {
+      "name": "セイウンコウセイ",
+      "id": "0001171762",
+      "rank": 154,
+      "official": 228,
+      "belong1Self": 78,
+      "delta": 150,
+      "progenyAll": 10,
+      "earners": 3,
+      "centralSum": 228,
+      "localSum": 54,
+      "overseaSum": 0,
+      "underCount": 150,
+      "overCount": 0,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "セイウンガジュマル",
+          "sex": "牡",
+          "localReg": false,
+          "total": 78,
+          "central": 78,
+          "local": 0,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ニシノキヅイタラ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 156,
+          "central": 150,
+          "local": 6,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "ミナノホーラン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 48,
+          "central": 0,
+          "local": 48,
+          "oversea": 0,
+          "races": 3
+        }
+      ]
+    },
+    {
+      "name": "サブノジュニア",
+      "id": "0001188664",
+      "rank": 166,
+      "official": 170,
+      "belong1Self": 0,
+      "delta": 170,
+      "progenyAll": 7,
+      "earners": 4,
+      "centralSum": 170,
+      "localSum": 1162.5,
+      "overseaSum": 0,
+      "underCount": 170,
+      "overCount": 0,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "ケンヴィント",
+          "sex": "牝",
+          "localReg": true,
+          "total": 51,
+          "central": 0,
+          "local": 51,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "サブノグランソン",
+          "sex": "牡",
+          "localReg": true,
+          "total": 34,
+          "central": 0,
+          "local": 34,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ドヤコンガ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 120,
+          "central": 0,
+          "local": 120,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ラビリンスティアラ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 1127.5,
+          "central": 170,
+          "local": 957.5,
+          "oversea": 0,
+          "races": 11
+        }
+      ]
+    },
+    {
+      "name": "ブラックタイド",
+      "id": "0000722797",
+      "rank": 179,
+      "official": 89,
+      "belong1Self": 0,
+      "delta": 89,
+      "progenyAll": 4,
+      "earners": 1,
+      "centralSum": 89,
+      "localSum": 0,
+      "overseaSum": 0,
+      "underCount": 89,
+      "overCount": 0,
+      "residual": 0,
+      "residualRate": 0,
+      "detail": [
+        {
+          "name": "イザベル",
+          "sex": "牝",
+          "localReg": true,
+          "total": 89,
+          "central": 89,
+          "local": 0,
+          "oversea": 0,
+          "races": 6
+        }
+      ]
+    },
+    {
+      "name": "インティ",
+      "id": "0001189892",
+      "rank": 192,
+      "official": 0,
+      "belong1Self": 22.5,
+      "delta": -22.5,
+      "progenyAll": 42,
+      "earners": 27,
+      "centralSum": 0,
+      "localSum": 7383,
+      "overseaSum": 0,
+      "underCount": 0,
+      "overCount": 22.5,
+      "residual": 0,
+      "residualRate": null,
+      "detail": [
+        {
+          "name": "イケノミセスグリン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 43.5,
+          "central": 0,
+          "local": 43.5,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "ヴィルミーチャン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 58.4,
+          "central": 0,
+          "local": 58.4,
+          "oversea": 0,
+          "races": 9
+        },
+        {
+          "name": "ウエスウィン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 96,
+          "central": 0,
+          "local": 96,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "ヴェネラブルサマー",
+          "sex": "牝",
+          "localReg": true,
+          "total": 584,
+          "central": 0,
+          "local": 584,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "オレンジルシファー",
+          "sex": "牡",
+          "localReg": true,
+          "total": 581,
+          "central": 0,
+          "local": 581,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "オーシンホエール",
+          "sex": "牡",
+          "localReg": true,
+          "total": 134,
+          "central": 0,
+          "local": 134,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "カネトシエルド",
+          "sex": "牝",
+          "localReg": true,
+          "total": 591.4,
+          "central": 0,
+          "local": 591.4,
+          "oversea": 0,
+          "races": 10
+        },
+        {
+          "name": "カミコ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 167,
+          "central": 0,
+          "local": 167,
+          "oversea": 0,
+          "races": 9
+        },
+        {
+          "name": "キョウエイアカギ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 1092,
+          "central": 0,
+          "local": 1092,
+          "oversea": 0,
+          "races": 7
+        },
+        {
+          "name": "シリントーン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 924.2,
+          "central": 0,
+          "local": 924.2,
+          "oversea": 0,
+          "races": 10
+        },
+        {
+          "name": "ソブレディエンテ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 115,
+          "central": 0,
+          "local": 115,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ソルフィオラ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 234,
+          "central": 0,
+          "local": 234,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "タイムリミット",
+          "sex": "牝",
+          "localReg": true,
+          "total": 292.5,
+          "central": 0,
+          "local": 292.5,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "タパクヤウリ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 51,
+          "central": 0,
+          "local": 51,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "チョトツモウシン",
+          "sex": "牡",
+          "localReg": false,
+          "total": 22.5,
+          "central": 0,
+          "local": 22.5,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "ツイテユキタイ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 491.5,
+          "central": 0,
+          "local": 491.5,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ツクバヴィヴァン",
+          "sex": "牡",
+          "localReg": true,
+          "total": 102.5,
+          "central": 0,
+          "local": 102.5,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "トワイライトレイ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 40,
+          "central": 0,
+          "local": 40,
+          "oversea": 0,
+          "races": 1
+        },
+        {
+          "name": "ベラジオマルティン",
+          "sex": "牡",
+          "localReg": true,
+          "total": 88.5,
+          "central": 0,
+          "local": 88.5,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "ベラドンナ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 56,
+          "central": 0,
+          "local": 56,
+          "oversea": 0,
+          "races": 4
+        },
+        {
+          "name": "ベーネグラツィエ",
+          "sex": "牡",
+          "localReg": true,
+          "total": 35,
+          "central": 0,
+          "local": 35,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "マインドエンジェル",
+          "sex": "牝",
+          "localReg": true,
+          "total": 232,
+          "central": 0,
+          "local": 232,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "マッドシークレット",
+          "sex": "牡",
+          "localReg": true,
+          "total": 964.5,
+          "central": 0,
+          "local": 964.5,
+          "oversea": 0,
+          "races": 8
+        },
+        {
+          "name": "マミチャン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 102.5,
+          "central": 0,
+          "local": 102.5,
+          "oversea": 0,
+          "races": 2
+        },
+        {
+          "name": "モーモールーツ",
+          "sex": "牝",
+          "localReg": true,
+          "total": 136,
+          "central": 0,
+          "local": 136,
+          "oversea": 0,
+          "races": 6
+        },
+        {
+          "name": "リザードキング",
+          "sex": "セ",
+          "localReg": true,
+          "total": 108,
+          "central": 0,
+          "local": 108,
+          "oversea": 0,
+          "races": 3
+        },
+        {
+          "name": "レンザン",
+          "sex": "牝",
+          "localReg": true,
+          "total": 40,
+          "central": 0,
+          "local": 40,
+          "oversea": 0,
+          "races": 2
+        }
+      ]
+    }
+  ]
+}
