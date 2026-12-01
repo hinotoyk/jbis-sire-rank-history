@@ -599,6 +599,20 @@ node src/self/collect.js --year 2026  # 指定集計年度（出生年 = 年度 
 产物：`data-self/{年}/{日期}.json`（schema `jbis.sire.self/v1`）、`data-self/logs/{日期}.jsonl`（逐条请求流水）、
 `data-self/.run/progress.json`（进度）。与主采集的 `data/` 完全隔离。
 
+### 14.7 前端入口（2026-12-01）
+
+自算数据不是 JBIS 官方榜，故不进 `derived/index.json` 的 `types`，而是单独一块：
+
+- 构建：`src/build-site.js` 取 `data-self/` 最新快照 → 压成 `derived/self.json`（schema `jbis.sire.self.board/v1`，
+  只留前端要用的字段），并在 `derived/index.json` 写 `self: { available, id, date, status, sires }`。
+  **没有 `data-self/` 时 `available=false`，前端自算 tab 整项不出现**（CI 未跑自算管道即为此状态，不影响官方榜）。
+- 视图：L1 末尾追加「中央 サラ系 2歳（自算：芝/ダ × 牡/牝）」tab，深链 `?type=self-2yo-central`。
+  切换靠 `body[data-view] = rank | self`，两套区块靠 CSS 互斥显隐（`.rank-only`）。
+- 内容：汇总条（官方合计 / 自算合计 / 差 / 障害残差 / 逐匹 0 误差）+ 两张堆叠柱（芝・ダ、牡・牝）
+  + 明细（PC 表格 / MB 卡片，与官方榜同一套 device.js 双路径）。
+- 自算榜**没有** 年度/場/区分 三个维度，进入视图时三行导航收起；也没有日序列（曲线的 x 轴分桶不适用）。
+- 「障害残差」= 自算合计 − 芝 − ダ，即跳栏赛赏金，不是误差（见 §14.3 第 2 条）。
+
 ---
 
 ## 附录 A：实测快照样本（真实数据，2026-10-10）

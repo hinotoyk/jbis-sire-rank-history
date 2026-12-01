@@ -23,3 +23,6 @@ data-self/logs/
 
 # probe 逐条请求流水（体积大、可重放；结论见 probe/RESULTS-2yo.md）
 probe/*.jsonl
+
+# 构建预览目录（OUT_DIR 覆盖时的非正式产物）
+_preview/

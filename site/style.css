@@ -337,6 +337,19 @@ td.gap, .mb-gap { color: var(--muted); font-variant-numeric: tabular-nums; }
   animation: row-in .3s cubic-bezier(.22, .61, .36, 1) both;
 }
 
+/* ---------- 自算视图（2歳 × 芝/ダート × 牡/牝；非 JBIS 官方维度） ---------- */
+/* 视图切换：app.js 在 body 上设 data-view = rank | self，两套区块互斥显示 */
+#self-view { display: none; flex-direction: column; gap: 16px; }
+body[data-view="self"] #self-view { display: flex; }
+body[data-view="self"] .rank-only { display: none !important; }
+
+.self-note { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.self-note b { color: var(--ink); font-weight: 600; letter-spacing: .02em; }
+.self-sum { margin: 0; }
+.self-sum > div { border-left: 0; padding-left: 0; padding-right: 26px; }
+.self-sum dt { font-size: 10px; }
+.self-sum dd { font-size: 18px; }
+
 /* ---------- footer ---------- */
 /* 排布对齐 racing-calendar：flex 横排 + wrap + 居中，宽度够时整排一行（不换行），
    窄屏才自然折行；版本徽章是同行末尾的 flex item，不单独占行。 */
@@ -448,4 +461,9 @@ footer {
   }
   .mb-stat { white-space: nowrap; }
   .mb-rep { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* 自算视图：汇总条收紧；明细在 MB 走卡片，次要列（障害/頭数/自算−官方）不占位 */
+  .self-sum > div { padding-right: 14px; }
+  .self-sum dd { font-size: 16px; }
+  .c-hide-mb { display: none; }
 }

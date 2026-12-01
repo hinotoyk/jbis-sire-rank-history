@@ -6,7 +6,8 @@ JBIS 种马排名（リーディングサイアー）每日历史记录。
 
 - **设计方案**：[docs/DESIGN.md](docs/DESIGN.md)（类型定义、数据契约、采集流程、GitHub Actions 调度与部署、图表方案）
 - **数据**：`data/`（每日快照，随采集自动更新）
-- **自算数据**：`data-self/`（中央 2歳 的芝/ダート × 牡/牝 拆分，由 `src/self/` 独立管道产出，见 DESIGN §14）
+- **自算数据**：`data-self/`（中央 2歳 的芝/ダート × 牡/牝 拆分，由 `src/self/` 独立管道产出，见 DESIGN §14）；
+  站点上以 L1 末尾的「2歳 自算」tab 展示（无自算快照时该 tab 不出现）
 - **图表**：`site/vendor/echarts.min.js`（ECharts 5.6.1，本地自托管，Apache-2.0）
 - **实现语言**：Node.js（零依赖，内置 `fetch`）
 

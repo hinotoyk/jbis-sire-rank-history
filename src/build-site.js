@@ -7,7 +7,8 @@ import { TYPES, PERIODS } from "./config.js";
 
 const DATA_DIR = path.resolve("data");
 const SITE_DIR = path.resolve("site");
-const OUT_DIR = path.resolve("_site");
+// 输出目录可用 OUT_DIR 覆盖（默认 _site）：便于在不清理正式产物的情况下另建一份预览
+const OUT_DIR = path.resolve(process.env.OUT_DIR || "_site");
 
 function listDates(dir) {
   if (!fs.existsSync(dir)) return [];
@@ -176,10 +177,72 @@ for (const b of boards) {
   console.log(`[build] ${b.boardId}: date=${latest.date} rows=${latest.rows.length}`);
 }
 
+// ---- 自算板（data-self/）：2歳 × 芝/ダート × 牡/牝，JBIS 官方未提供的维度 ----
+// 与 data/ 完全独立（docs/DESIGN.md §14）；没有跑过自算管道时跳过，前端入口按 index.self 决定
+const SELF_DIR = path.resolve("data-self");
+const selfDates = [];
+if (fs.existsSync(SELF_DIR)) {
+  for (const y of fs.readdirSync(SELF_DIR).filter((n) => /^\d{4}$/.test(n)).sort()) {
+    for (const d of listDates(path.join(SELF_DIR, y))) selfDates.push(path.join(SELF_DIR, y, `${d}.json`));
+  }
+}
+let selfMeta = { available: false };
+if (selfDates.length) {
+  const snap = JSON.parse(fs.readFileSync(selfDates[selfDates.length - 1], "utf8"));
+  const selfOut = {
+    schema: "jbis.sire.self.board/v1",
+    id: snap.id,
+    name: snap.name,
+    date: snap.date,
+    boardYear: snap.boardYear,
+    birthYear: snap.birthYear,
+    status: snap.status,
+    method: snap.method,
+    caveats: snap.caveats,
+    source: snap.source,
+    totals: snap.totals,
+    bySex: snap.bySex,
+    dates: selfDates.map((p) => path.basename(p, ".json")), // 预留：将来做自算榜的时间序列
+    rows: snap.rows
+      .map((r) => ({
+        rank: r.official.rank,
+        selfRank: r.selfRank,
+        sire: r.sire,
+        official: {
+          prizeOverall: r.official.prizeOverall,
+          starts: r.official.starts, runners: r.official.runners,
+          wins: r.official.wins, winners: r.official.winners,
+        },
+        self: {
+          prizeCentral: r.self.prizeCentral,
+          prizeTurf: r.self.prizeTurf,
+          prizeDirt: r.self.prizeDirt,
+          runs: r.self.runs, wins: r.self.wins, gradedWins: r.self.gradedWins,
+          earners: r.self.earners,
+        },
+        bySex: r.bySex, // { 牡/牝/セ: { prizeCentral, prizeTurf, prizeDirt, earners, runs, wins } }
+        progeny: r.progeny, // { total, earners, bySexCount }
+        diff: r.diff, // { prize, exact }
+      }))
+      .sort((a, b) => (a.selfRank ?? a.rank) - (b.selfRank ?? b.rank)),
+  };
+  fs.writeFileSync(path.join(derivedRoot, "self.json"), JSON.stringify(selfOut));
+  selfMeta = {
+    available: true,
+    id: selfOut.id,
+    name: selfOut.name,
+    date: selfOut.date,
+    status: selfOut.status,
+    sires: selfOut.rows.length,
+  };
+  console.log(`[build] self: date=${selfOut.date} sire=${selfOut.rows.length} status=${selfOut.status}`);
+}
+
 // ---- 板索引（UI 的 tabs / 场地 / 年份切换依据） ----
 const index = {
   schema: "jbis.sire.rank.index/v1",
   generatedAt: new Date().toISOString(),
+  self: selfMeta, // 自算入口：available=false 时前端不显示该 tab
   types: TYPES.map((t) => {
     const ys = boards
       .filter((b) => b.t.id === t.id && b.y1)

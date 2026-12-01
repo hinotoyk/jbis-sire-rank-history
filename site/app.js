@@ -2,7 +2,7 @@
 // 简约清爽版：4 套低彩主题（?theme=mint|mist|ink|sand），默认 mint 薄荷
 const $ = (s) => document.querySelector(s);
 const MB_PAGE = 30; // MB 端明细分页：默认 30 条，「查看更多」每次增量 +30 追加（PC 保持「展开全部」现状）
-const state = { type: null, year: null, surface: "overall", index: null, latest: null, period: "daily", expanded: false, limit: 50, mbShown: MB_PAGE, mbPrev: 0, chartTab: "bar" };
+const state = { view: "rank", type: null, year: null, surface: "overall", index: null, latest: null, self: null, selfShown: MB_PAGE, selfPrev: 0, selfExpanded: false, period: "daily", expanded: false, limit: 50, mbShown: MB_PAGE, mbPrev: 0, chartTab: "bar" };
 const TYPE_ORDER = ["t1-2yo-central", "t2-annual-central", "t3-annual-overall", "t4-gen-central", "t5-gen-overall"];
 // 馬場维度（L4）：仅「年度別サイアー」有——JBIS 的 2歳榜/世代別榜带 racetype1=芝/ダート 会返回空
 const SURFACE_ORDER = ["overall", "turf", "dirt"];
@@ -91,7 +91,16 @@ function resizeAll() {
 // 跨断点翻转：用已缓存数据重渲染，覆盖「桌面宽度先渲染出 PC 表格，再切到手机」的场景；
 // 曲线不重建（x 轴/数据与设备无关，尺寸由 resize 兜底），resize 事件只负责 ECharts 尺寸
 JB.device.onChange(() => {
-  if (!state.latest) return;
+  // 自算视图不依赖官方榜数据（state.latest），单独兜底，否则「先自算、再缩到手机」不会重渲染
+  if (!state.latest && state.view !== "self") return;
+  if (state.view === "self") {
+    // 自算视图：只重建 L1（自算 tab 文案随设备）与自身图表，排名区不参与
+    state.selfShown = MB_PAGE;
+    state.selfPrev = 0;
+    renderTabs();
+    if (state.self) renderSelf(state.self);
+    return;
+  }
   state.expanded = false;
   state.mbShown = MB_PAGE;
   state.mbPrev = 0;
@@ -125,6 +134,11 @@ async function main() {
   // 深链 type 可以是场地变体（如 t2-annual-central-dirt），所以按全部 id 校验
   const ids = index.types.filter((t) => TYPE_ORDER.includes(t.base)).map((t) => t.id);
   renderTabs();
+  // 深链直达自算视图（?type=self-2yo-central）
+  if (index.self?.available && qsType === index.self.id) {
+    renderHint();
+    return selectSelf();
+  }
   const defType = ids.includes(qsType)
     ? qsType
     : ids.includes("t2-annual-central")
@@ -164,6 +178,15 @@ function renderTabs() {
       tabs.appendChild(b);
     }
   }
+  // 末尾追加「自算」入口（数据源 data-self/，非 JBIS 官方维度；无自算快照时整项不出现）
+  if (state.index.self?.available) {
+    const b = document.createElement("button");
+    b.textContent = JB.device.isMb() ? "2歳 自算" : "中央 サラ系 2歳（自算：芝/ダ × 牡/牝）";
+    b.dataset.self = "1";
+    b.title = "自算榜：JBIS 2歳榜未提供的 芝/ダート × 牡/牝 拆分，由产驹成绩聚合";
+    b.onclick = () => selectSelf();
+    tabs.appendChild(b);
+  }
   syncTabsOn();
 }
 
@@ -174,6 +197,9 @@ function syncTabsOn() {
   document.querySelectorAll("#type-tabs button").forEach((b) =>
     b.classList.toggle("on", mb ? b.dataset.group === g?.id : b.dataset.id === base)
   );
+  // 自算 tab 的选中态独立于官方榜（两个视图互斥）
+  const selfBtn = document.querySelector('#type-tabs button[data-self]');
+  if (selfBtn) selfBtn.classList.toggle("on", state.view === "self");
 }
 
 // L1（仅 MB 三层导航生效）：切换类别——保持区内当前选择、并尽量保留当前场地
@@ -193,6 +219,8 @@ function selectGroup(gid) {
 async function selectType(id, year, surface) {
   const t = typeOf(id) || state.index.types.find((x) => TYPE_ORDER.includes(x.base));
   id = t.id;
+  state.view = "rank";
+  document.body.dataset.view = "rank";
   state.type = id;
   state.surface = t.surface || "overall";
   syncTabsOn();
@@ -313,6 +341,221 @@ function renderSurfaceSwitch(t) {
   nav.querySelectorAll("button").forEach((b) => {
     b.onclick = () => selectType(b.dataset.b, state.year);
   });
+}
+
+// ============================================================
+// 自算视图：2歳 × 芝/ダート × 牡/牝（JBIS 2歳榜不提供这两个维度）
+// 数据源 derived/self.json（由 src/self/ 产出，口径见 docs/DESIGN.md §14）
+// 与官方榜视图互斥：body[data-view] 切换，CSS 控制两套区块显隐
+// ============================================================
+async function selectSelf() {
+  state.view = "self";
+  document.body.dataset.view = "self";
+  // 自算榜没有 年度/場/区分 三个维度，三行统一收掉
+  renderDivSwitch(null);
+  for (const sel of ["#year-switch", "#surface-switch"]) {
+    const el = $(sel);
+    el.classList.remove("show");
+    el.innerHTML = "";
+  }
+  syncTabsOn();
+  const usp = new URLSearchParams(location.search);
+  usp.set("type", state.index?.self?.id || "self-2yo-central");
+  usp.delete("year");
+  history.replaceState(null, "", `?${usp.toString()}`);
+  try {
+    if (!state.self) state.self = await json("derived/self.json");
+  } catch (e) {
+    $("#meta").textContent = "自算数据未生成：" + e.message;
+    return;
+  }
+  renderSelf(state.self);
+}
+
+function renderSelf(s) {
+  state.selfShown = MB_PAGE;
+  state.selfPrev = 0;
+  $("#meta").textContent = `自算 · ${s.date} 更新 ｜ JBIS 2歳榜（中央）${fmt(s.totals?.sires)} 頭`;
+  $("#self-note-text").textContent = `${s.name} · 出生年 ${s.birthYear} · ${s.status === "complete" ? "全量完成" : "部分完成（" + s.status + "）"}`;
+  $("#self-range").textContent = `全 ${s.rows.length} 頭 · 赏金只计中央 10 場（与官方中央榜同口径）`;
+
+  // 汇总：官方合计 / 自算合计 / 差额 / 障害残差 / 逐匹 0 误差
+  const rows = s.rows;
+  const sum = (f) => rows.reduce((a, r) => a + (f(r) || 0), 0);
+  const central = sum((r) => r.self.prizeCentral);
+  const turf = sum((r) => r.self.prizeTurf);
+  const dirt = sum((r) => r.self.prizeDirt);
+  const jump = central - turf - dirt; // 障害（跳栏）：既非芝也非ダ，非误差
+  const off = s.totals?.officialPrize ?? sum((r) => r.official.prizeOverall);
+  const exact = s.totals?.exactSires ?? rows.filter((r) => r.diff?.exact).length;
+  const stats = [
+    { label: "官方中央合计", value: fmt(off, 1), unit: "万円" },
+    { label: "自算合计", value: fmt(central, 1), unit: "万円" },
+    { label: "差", value: fmt(central - off, 1), unit: "万円" },
+    { label: "障害残差", value: fmt(jump, 1), unit: "万円" },
+    { label: "逐匹 0 误差", value: `${exact} / ${rows.length}`, unit: "" },
+  ];
+  $("#self-sum").innerHTML = stats
+    .map((x) => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.value)}${x.unit ? `<small>${esc(x.unit)}</small>` : ""}</dd></div>`)
+    .join("");
+  $("#self-caveats").textContent = (s.caveats || []).join("；");
+
+  renderSelfBar(s);
+  renderSelfSex(s);
+  renderSelfTable(s);
+}
+
+// 自算视图的两张图：同一批 top N，左=芝/ダ堆叠，右=牡/牝堆叠
+function selfTop(s) {
+  return s.rows.slice(0, isNarrow() ? 10 : 20);
+}
+
+function selfBarOption(top, narrow, series, sub) {
+  return {
+    animation: !REDUCE_MOTION,
+    tooltip: {
+      trigger: "axis",
+      axisPointer: { type: "shadow" },
+      backgroundColor: T.tipBg,
+      borderColor: T.tipLine,
+      textStyle: { color: T.ink, fontSize: 12 },
+      formatter: (ps) => {
+        const r = top[ps[0].dataIndex];
+        const line = (label, v) => `${label}：${fmt(v, 1)} 万円`;
+        return `${esc(r.sire.name)}（#${r.selfRank}）<br/>` +
+          line("合計", r.self.prizeCentral) + "<br/>" +
+          series.map((x, i) => line(x.label, x.raw(r))).join("<br/>") +
+          `<br/>官方：${fmt(r.official.prizeOverall, 1)} 万円`;
+      },
+    },
+    grid: { left: narrow ? 112 : 156, right: narrow ? 52 : 56, top: 10, bottom: 30 },
+    xAxis: {
+      type: "value",
+      name: "万円",
+      splitNumber: narrow ? 4 : 5,
+      nameTextStyle: { color: T.muted, fontSize: 10 },
+      axisLabel: { color: T.muted, fontSize: narrow ? 9 : 10 },
+      axisLine: { show: false },
+      splitLine: { lineStyle: { color: T.split } },
+    },
+    yAxis: {
+      type: "category",
+      data: top.map((r) => r.sire.name),
+      inverse: true,
+      axisLabel: { fontSize: 11.5, color: T.ink, fontFamily: FONT_BODY, width: narrow ? 100 : 148, overflow: "truncate" },
+      axisLine: { lineStyle: { color: T.axis } },
+      axisTick: { show: false },
+    },
+    series: series.map((x, i) => ({
+      name: x.label,
+      type: "bar",
+      stack: "p",
+      data: top.map(x.raw),
+      barMaxWidth: 15,
+      itemStyle: { color: x.color, borderRadius: i === series.length - 1 ? [0, 2, 2, 0] : 0 },
+      label: i === series.length - 1
+        ? { show: true, position: "right", fontSize: 10, color: T.muted, formatter: (p) => fmt(top[p.dataIndex].self.prizeCentral, narrow ? 0 : 1) }
+        : undefined,
+    })),
+  };
+}
+
+function renderSelfBar(s) {
+  const top = selfTop(s);
+  const narrow = isNarrow();
+  $("#self-bar-sub").textContent = `Top-${top.length} · 万円 · 障害不计入`;
+  const series = [
+    { label: "芝", raw: (r) => r.self.prizeTurf, color: T.accent },
+    { label: "ダート", raw: (r) => r.self.prizeDirt, color: T.bar2 },
+  ];
+  chart("chart-self-bar").setOption(selfBarOption(top, narrow, series), true);
+}
+
+function renderSelfSex(s) {
+  const top = selfTop(s);
+  const narrow = isNarrow();
+  $("#self-sex-sub").textContent = `Top-${top.length} · 万円 · 中央赏金`;
+  const series = [
+    { label: "牡", raw: (r) => r.bySex?.牡?.prizeCentral, color: T.accent },
+    { label: "牝", raw: (r) => r.bySex?.牝?.prizeCentral, color: T.bar },
+  ];
+  chart("chart-self-sex").setOption(selfBarOption(top, narrow, series), true);
+}
+
+// 明细双路径：PC 表格 / MB 卡片（与官方榜同一套设备判定与样式家族）
+function renderSelfTable(s) {
+  const mb = JB.device.isMb();
+  $("#self-table").hidden = mb;
+  $("#self-cards").hidden = !mb;
+  if (mb) {
+    const shown = Math.min(state.selfShown, s.rows.length);
+    $("#self-cards").innerHTML = s.rows.slice(0, shown).map(selfCardHTML).join("");
+    state.selfPrev = shown;
+  } else {
+    const rows = state.selfExpanded ? s.rows : s.rows.slice(0, state.limit);
+    $("#self-table tbody").innerHTML = rows.map(selfRowHTML).join("");
+  }
+  renderSelfMore(s);
+}
+
+const jumpOf = (r) => (r.self.prizeCentral || 0) - (r.self.prizeTurf || 0) - (r.self.prizeDirt || 0);
+
+function selfRowHTML(r) {
+  const sireLink = r.sire.id
+    ? `<a class="sire-link" href="${jbisUrl(r.sire.id)}" target="_blank" rel="noopener">${esc(r.sire.name)}</a>`
+    : esc(r.sire.name);
+  const d = r.diff || {};
+  const dTxt = d.prize == null ? "—" : d.exact ? "0" : fmt(d.prize, 1);
+  return `
+    <tr${(r.selfRank ?? r.rank) <= 3 ? ' class="top3"' : ""}>
+      <td class="rank">${r.selfRank ?? r.rank}</td>
+      <td class="name">${sireLink}</td>
+      <td>${fmt(r.self.prizeCentral, 1)}</td>
+      <td>${fmt(r.self.prizeTurf, 1)}</td>
+      <td>${fmt(r.self.prizeDirt, 1)}</td>
+      <td class="c-hide-mb">${fmt(jumpOf(r), 1)}</td>
+      <td>${fmt(r.bySex?.牡?.prizeCentral, 1)}</td>
+      <td>${fmt(r.bySex?.牝?.prizeCentral, 1)}</td>
+      <td class="c-hide-mb">${fmt(r.self.earners)}</td>
+      <td class="c-hide-mb">${fmt(r.progeny?.total)}</td>
+      <td class="c-hide-mb" title="自算中央赏金 − 官方中央赏金">${dTxt}</td>
+    </tr>`;
+}
+
+function selfCardHTML(r) {
+  const sireLink = r.sire.id
+    ? `<a class="sire-link" href="${jbisUrl(r.sire.id)}" target="_blank" rel="noopener">${esc(r.sire.name)}</a>`
+    : esc(r.sire.name);
+  return `
+    <div class="mb-card${(r.selfRank ?? r.rank) <= 3 ? " top3" : ""}">
+      <div class="mb-row1">
+        <span class="mb-rank">${r.selfRank ?? r.rank}</span>
+        <span class="mb-name">${sireLink}</span>
+        <span class="mb-prize-col">
+          <span class="mb-prize">${fmt(r.self.prizeCentral, 0)}<small>万円</small></span>
+          <span class="mb-gap">芝 ${fmt(r.self.prizeTurf, 0)} / ダ ${fmt(r.self.prizeDirt, 0)}</span>
+        </span>
+      </div>
+      <div class="mb-row2">
+        <span class="mb-stat">牡 ${fmt(r.bySex?.牡?.prizeCentral, 0)}</span>
+        <span class="mb-stat">牝 ${fmt(r.bySex?.牝?.prizeCentral, 0)}</span>
+        <span class="mb-rep">有賞金 ${fmt(r.self.earners)} / 産駒 ${fmt(r.progeny?.total)}</span>
+      </div>
+    </div>`;
+}
+
+function renderSelfMore(s) {
+  const el = $("#self-more");
+  const mb = JB.device.isMb();
+  const shown = mb ? Math.min(state.selfShown, s.rows.length) : (state.selfExpanded ? s.rows.length : state.limit);
+  if (shown >= s.rows.length) {
+    const collapsible = mb ? s.rows.length > MB_PAGE : state.selfExpanded;
+    el.innerHTML = collapsible ? `<button id="self-collapse">收起（显示前 ${mb ? MB_PAGE : state.limit} 名）</button>` : "";
+    return;
+  }
+  el.innerHTML = mb
+    ? `<button id="self-expand">更多（${shown}/${s.rows.length}）</button>`
+    : `<button id="self-expand">展开全部（共 ${s.rows.length} 名）</button>`;
 }
 
 // 轻量 No.1 条
@@ -770,6 +1013,31 @@ $("#chart-tabs").addEventListener("click", (e) => {
   if (!b || b.dataset.c === state.chartTab) return;
   state.chartTab = b.dataset.c;
   applyChartTab();
+});
+
+// 自算明细：同官方榜的「查看更多 / 收起」语义（MB 增量追加，PC 展开全部）
+$("#self-more").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b || !state.self) return;
+  const s = state.self;
+  const wrap = $("#self-view .table-wrap");
+  if (JB.device.isMb()) {
+    if (b.id === "self-expand") {
+      state.selfShown = Math.min(state.selfShown + MB_PAGE, s.rows.length);
+      const shown = Math.min(state.selfShown, s.rows.length);
+      $("#self-cards").insertAdjacentHTML("beforeend", s.rows.slice(state.selfPrev, shown).map(selfCardHTML).join(""));
+      state.selfPrev = shown;
+      renderSelfMore(s);
+    } else {
+      state.selfShown = MB_PAGE;
+      renderSelfTable(s);
+      wrap.scrollTop = 0;
+    }
+  } else {
+    state.selfExpanded = b.id === "self-expand";
+    renderSelfTable(s);
+    if (!state.selfExpanded) wrap.scrollTop = 0;
+  }
 });
 
 main().catch((e) => {
