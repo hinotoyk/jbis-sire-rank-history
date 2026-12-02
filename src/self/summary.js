@@ -2,14 +2,16 @@
 // 用法：node src/self/summary.js [YYYY-MM-DD]
 import fs from "node:fs";
 import path from "node:path";
+import { readSnapshotFile, snapshotPath } from "./lib/snapshot.js";
 
 const date = process.argv[2] || new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-const file = path.resolve(`data-self/${date.slice(0, 4)}/${date}.json`);
-if (!fs.existsSync(file)) {
-  console.error("找不到快照:", file);
+const dir = path.resolve(`data-self/${date.slice(0, 4)}`);
+const file = snapshotPath(dir, date); // .json 优先，其次 .json.gz
+if (!file) {
+  console.error("找不到快照:", `${dir}/${date}.json(.gz)`);
   process.exit(1);
 }
-const S = JSON.parse(fs.readFileSync(file, "utf8"));
+const S = readSnapshotFile(file);
 const n = (v, d = 1) => (v == null ? "—" : Number(v).toLocaleString("en-US", { maximumFractionDigits: d }));
 const pct = (v) => (v == null ? "—" : (v * 100).toFixed(2) + "%");
 

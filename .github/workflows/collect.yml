@@ -24,6 +24,9 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
+    # 官方采集约 2 分钟；自算缓存冷启动可能 2 小时上下（4000+ 次请求，1.5s 间隔单流），
+    # 缓存热了之后约 15～25 分钟。给 180 分钟上限，避免异常挂死占满 6 小时配额。
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
 
@@ -35,6 +38,23 @@ jobs:
         run: node src/collect.js
         continue-on-error: true # JBIS 偶发失败时仍用已有数据部署，不阻断当天发布
 
+      # ---- 自算榜（中央2歳 × 芝/ダート × 牡・セ/牝）----
+      # 与主采集串行放在同一 job：两者都要提交数据 + 触发 Pages 部署，
+      # 拆成两个 workflow 会并发 push 同一个分支、抢同一个 pages environment。
+      # 缓存（成绩 CSV / 产驹一覧，约 12MB）不入库，用 actions/cache 在 run 之间传递；
+      # restore-keys 前缀匹配让每次都能拿到上一次的缓存（cache 条目本身不可变）。
+      - name: Restore self cache
+        uses: actions/cache@v4
+        with:
+          path: data-self/cache
+          key: self-cache-${{ github.run_id }}
+          restore-keys: |
+            self-cache-
+
+      - name: Collect self snapshots
+        run: node src/self/collect.js
+        continue-on-error: true # 自算失败时沿用上一份快照，自算 tab 不消失，官方榜照常发布
+
       - name: Build site
         run: node src/build-site.js
 
@@ -42,7 +62,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # data-self 只提交快照的 gz 副本（原始 .json / .races.json / cache / logs 均被 .gitignore 排除），
+          # 1.7MB/天 → 86KB/天，见 src/self/lib/snapshot.js
           git add data
+          if [ -d data-self ]; then git add data-self; fi
           if git diff --cached --quiet; then
             echo "no new snapshots"
           else

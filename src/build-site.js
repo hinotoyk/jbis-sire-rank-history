@@ -2,6 +2,7 @@
 // 板 = 类型 × 集計年度（board:"yearly"，如 t2-annual-central@2026）或 世代连续板（board:"cohort"，如 t4-gen-central-2023）
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 import { execSync } from "node:child_process";
 import { TYPES, PERIODS } from "./config.js";
 
@@ -10,17 +11,31 @@ const SITE_DIR = path.resolve("site");
 // 输出目录可用 OUT_DIR 覆盖（默认 _site）：便于在不清理正式产物的情况下另建一份预览
 const OUT_DIR = path.resolve(process.env.OUT_DIR || "_site");
 
+// 快照文件可能是 .json 或 .json.gz：官方 data/ 提交原始 JSON，
+// 自算 data-self/ 入库只提交 gz（1.7MB/天 → 86KB/天，见 src/self/lib/snapshot.js）
 function listDates(dir) {
   if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir)
-    .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
-    .map((f) => f.slice(0, 10))
-    .sort();
+  const set = new Set();
+  for (const f of fs.readdirSync(dir)) {
+    const m = /^(\d{4}-\d{2}-\d{2})\.json(\.gz)?$/.exec(f);
+    if (m) set.add(m[1]);
+  }
+  return [...set].sort();
+}
+
+// 优先原始 JSON，其次 gz；都没有返回 null
+function snapshotFile(dir, date) {
+  const raw = path.join(dir, `${date}.json`);
+  if (fs.existsSync(raw)) return raw;
+  const gz = `${raw}.gz`;
+  return fs.existsSync(gz) ? gz : null;
 }
 
 function loadSnapshot(file) {
-  return JSON.parse(fs.readFileSync(file, "utf8"));
+  if (!file) return null;
+  const buf = fs.readFileSync(file);
+  const text = file.endsWith(".gz") ? zlib.gunzipSync(buf).toString("utf8") : buf.toString("utf8");
+  return JSON.parse(text);
 }
 
 // 从若干"日期文件直存"目录加载快照（yearly 板 = 单个 y1 目录；cohort 板 = 跨年多目录合并）
@@ -28,7 +43,10 @@ function loadSnapshotsFrom(dirs) {
   const snaps = [];
   for (const dir of dirs) {
     if (!fs.existsSync(dir)) continue;
-    for (const d of listDates(dir)) snaps.push(loadSnapshot(path.join(dir, `${d}.json`)));
+    for (const d of listDates(dir)) {
+      const f = snapshotFile(dir, d);
+      if (f) snaps.push(loadSnapshot(f));
+    }
   }
   return snaps.sort((a, b) => a.date.localeCompare(b.date));
 }
@@ -177,65 +195,264 @@ for (const b of boards) {
   console.log(`[build] ${b.boardId}: date=${latest.date} rows=${latest.rows.length}`);
 }
 
-// ---- 自算板（data-self/）：2歳 × 芝/ダート × 牡/牝，JBIS 官方未提供的维度 ----
-// 与 data/ 完全独立（docs/DESIGN.md §14）；没有跑过自算管道时跳过，前端入口按 index.self 决定
-const SELF_DIR = path.resolve("data-self");
-const selfDates = [];
+// ---- 自算板（data-self/）：中央 2歳 的 場 × 性 拆分 ----
+// JBIS 2歳榜不提供 場/性 两个维度，全部由产驹级成绩聚合（docs/DESIGN.md §14）。
+// 产出与官方板「同构」：每一格都自带 賞金/回数/頭数/重賞/代表産駒，
+// 前端切 場/性 只是换一列数据，表格列与样式 100% 复用官方榜（不另做布局）。
+// 自算目录可用 SELF_DIR 覆盖（默认 data-self），便于用离线重算的样例快照做预览。
+const SELF_DIR = path.resolve(process.env.SELF_DIR || "data-self");
+const SELF_SURFS = ["overall", "turf", "dirt"];
+const SELF_SEXES = ["overall", "colt", "filly"];
+const selfKey = (s, x) => `${s}|${x}`;
+
+function zeroCell() {
+  return {
+    prize: 0, prizeGraded: 0,
+    runs: 0, wins: 0, gradedWins: 0,
+    runners: 0, winners: 0, gradedWinners: 0, earners: 0,
+    // 自算榜专属：战绩 2着/3着 与胜场距离（1着 复用 wins，着外 = runs - wins - r2 - r3）
+    r2: 0, r3: 0, winDistSum: 0, winDistCnt: 0,
+    top: null,
+  };
+}
+
+// 采集侧按「場|性」分牡/牝/セ 三桶存，展示口径把 牡 + セ 合并为 colt
+function mergeCells(list) {
+  const o = zeroCell();
+  for (const c of list) {
+    if (!c) continue;
+    for (const k of [
+      "prize", "prizeGraded", "runs", "wins", "gradedWins",
+      "runners", "winners", "gradedWinners", "earners",
+      "r2", "r3", "winDistSum", "winDistCnt",
+    ]) {
+      o[k] += c[k] || 0;
+    }
+    if (c.top && (!o.top || c.top.prize > o.top.prize)) o.top = c.top;
+  }
+  // 三桶相加会带浮点尾巴（如 30194.399999999998），统一收敛到 1 位小数
+  for (const k in o) {
+    if (typeof o[k] === "number") o[k] = +o[k].toFixed(1);
+  }
+  return o;
+}
+
+function displayCells(cells) {
+  const g = (s, sex) => cells?.[`${s}|${sex}`] || null;
+  const out = {};
+  for (const s of SELF_SURFS) {
+    out[selfKey(s, "overall")] = mergeCells([g(s, "牡"), g(s, "牝"), g(s, "セ")]);
+    out[selfKey(s, "colt")] = mergeCells([g(s, "牡"), g(s, "セ")]);
+    out[selfKey(s, "filly")] = mergeCells([g(s, "牝")]);
+  }
+  return out;
+}
+
+// 每格独立排名（赏金降序，0 赏金不上榜）—— 与官方榜「同列同义」，切维度即换一列名次
+function rankCells(rows) {
+  const out = rows.map(() => ({}));
+  for (const s of SELF_SURFS) {
+    for (const x of SELF_SEXES) {
+      const k = selfKey(s, x);
+      rows
+        .map((r, i) => ({ i, p: r.cells[k]?.prize || 0 }))
+        .filter((o) => o.p > 0)
+        .sort((a, b) => b.p - a.p)
+        .forEach((o, n) => (out[o.i][k] = n + 1));
+    }
+  }
+  return out;
+}
+
+// 期间名映射：快照里用 day/week/month/year，前端沿用官方榜的 daily/weekly/monthly/yearly
+const SELF_PERIODS = { day: "daily", week: "weekly", month: "monthly", year: "yearly" };
+
+function shapeSnapshot(snap) {
+  return (snap.rows || [])
+    .filter((r) => r.self && r.cells)
+    .map((r) => ({
+      sire: r.sire,
+      cells: displayCells(r.cells),
+      periods: r.periods || null, // 期间 Δ：每格 × 四档
+      official: r.official || {},
+      progeny: r.progeny,
+      diff: r.diff,
+    }));
+}
+
+// 官方 2歳榜同日快照：只为给自算表补「AEI」与官方 Δ（AEI 是整榜指数，无法按場/性再拆）
+function officialBoardOf(year) {
+  const f = path.join(derivedRoot, `t1-2yo-central@${year}`, "latest.json");
+  if (!fs.existsSync(f)) return new Map();
+  const b = JSON.parse(fs.readFileSync(f, "utf8"));
+  return new Map((b.rows || []).map((r) => [r.sire.id, r]));
+}
+
+const selfYears = [];
 if (fs.existsSync(SELF_DIR)) {
   for (const y of fs.readdirSync(SELF_DIR).filter((n) => /^\d{4}$/.test(n)).sort()) {
-    for (const d of listDates(path.join(SELF_DIR, y))) selfDates.push(path.join(SELF_DIR, y, `${d}.json`));
+    const dates = listDates(path.join(SELF_DIR, y));
+    if (dates.length) selfYears.push({ year: parseInt(y, 10), dates, latest: dates[dates.length - 1] });
   }
 }
+
 let selfMeta = { available: false };
-if (selfDates.length) {
-  const snap = JSON.parse(fs.readFileSync(selfDates[selfDates.length - 1], "utf8"));
-  const selfOut = {
-    schema: "jbis.sire.self.board/v1",
-    id: snap.id,
-    name: snap.name,
-    date: snap.date,
-    boardYear: snap.boardYear,
-    birthYear: snap.birthYear,
-    status: snap.status,
-    method: snap.method,
-    caveats: snap.caveats,
-    source: snap.source,
-    totals: snap.totals,
-    bySex: snap.bySex,
-    dates: selfDates.map((p) => path.basename(p, ".json")), // 预留：将来做自算榜的时间序列
-    rows: snap.rows
-      .map((r) => ({
-        rank: r.official.rank,
-        selfRank: r.selfRank,
-        sire: r.sire,
-        official: {
-          prizeOverall: r.official.prizeOverall,
-          starts: r.official.starts, runners: r.official.runners,
-          wins: r.official.wins, winners: r.official.winners,
-        },
-        self: {
-          prizeCentral: r.self.prizeCentral,
-          prizeTurf: r.self.prizeTurf,
-          prizeDirt: r.self.prizeDirt,
-          runs: r.self.runs, wins: r.self.wins, gradedWins: r.self.gradedWins,
-          earners: r.self.earners,
-        },
-        bySex: r.bySex, // { 牡/牝/セ: { prizeCentral, prizeTurf, prizeDirt, earners, runs, wins } }
-        progeny: r.progeny, // { total, earners, bySexCount }
-        diff: r.diff, // { prize, exact }
-      }))
-      .sort((a, b) => (a.selfRank ?? a.rank) - (b.selfRank ?? b.rank)),
-  };
-  fs.writeFileSync(path.join(derivedRoot, "self.json"), JSON.stringify(selfOut));
+if (selfYears.length) {
+  const selfOutDir = path.join(derivedRoot, "self");
+  fs.mkdirSync(selfOutDir, { recursive: true });
+
+  for (const y of selfYears) {
+    const selfYearDir = path.join(SELF_DIR, String(y.year));
+    const load = (d) => loadSnapshot(snapshotFile(selfYearDir, d));
+    const snap = load(y.latest);
+    const rows = shapeSnapshot(snap);
+    const ranks = rankCells(rows);
+
+    // 期间 Δ 不再靠「与上一份快照比」：快照里已由 assemble 按日/周/月/年四档算好
+    // （起点榜单由成绩缓存重放得出，比只留一天快照精确，也不受快照是否缺失影响）
+    const ob = officialBoardOf(y.year);
+
+    const sumBy = (f) => +rows.reduce((a, r) => a + (f(r) || 0), 0).toFixed(1);
+    const selfTotal = sumBy((r) => r.cells[selfKey("overall", "overall")].prize);
+    const turf = sumBy((r) => r.cells[selfKey("turf", "overall")].prize);
+    const dirt = sumBy((r) => r.cells[selfKey("dirt", "overall")].prize);
+
+    const outRows = rows
+      .map((r, i) => {
+        const o = ob.get(r.sire.id);
+        const changes = {};
+        for (const s of SELF_SURFS) {
+          for (const x of SELF_SEXES) {
+            const k = selfKey(s, x);
+            const rank = ranks[i][k] ?? null;
+            // 全表统一用自算四档 Δ（含「合計・合計」）。不再混用官方 Δ：
+            // 官方 Δ 的基准是「上一周桶里最后一份快照」，快照有时隔几天才有一份，
+            // 与自算「上周日 / 上月末 / 去年末」的日历边界不等价，同一张表里两套口径会互相打架。
+            const pack = {};
+            let any = false;
+            for (const [src, name] of Object.entries(SELF_PERIODS)) {
+              const d = r.periods?.[src]?.[k];
+              if (!d) { pack[name] = null; continue; }
+              any = true;
+              pack[name] = {
+                prevRank: d.prevRank,
+                rank: d.rank ?? rank,
+                delta: d.delta,
+                prevPrize: null, // 区间口径只给增量，不还原起点赏金（终点−起点对区间无含义）
+                prizeDelta: d.prizeDelta,
+              };
+            }
+            changes[k] = any ? pack : null;
+          }
+        }
+        return {
+          sire: r.sire,
+          cells: r.cells,
+          ranks: ranks[i],
+          changes,
+          // 官方整榜口径（不随 場/性 变化）：「合計・合計」格直接用这套值，
+          // 使默认视图与官方榜逐列完全一致；AEI 也只能是整榜值（JBIS 不按場/性拆）
+          official: {
+            rank: o?.rank ?? r.official.rank ?? null,
+            starts: o?.starts ?? r.official.starts ?? null,
+            runners: o?.runners ?? r.official.runners ?? null,
+            wins: o?.wins ?? r.official.wins ?? null,
+            winners: o?.winners ?? r.official.winners ?? null,
+            prizeOverall: o?.prizeOverall ?? r.official.prizeOverall ?? null,
+            prizeGraded: o?.prizeGraded ?? r.official.prizeGraded ?? null,
+            aeiOverall: o?.aeiOverall ?? r.official.aeiOverall ?? null,
+            aeiGraded: o?.aeiGraded ?? r.official.aeiGraded ?? null,
+            gradedWins: o?.gradedWins ?? r.official.gradedWins ?? null,
+            gradedWinners: o?.gradedWinners ?? r.official.gradedWinners ?? null,
+            repProgeny: o?.repProgeny ?? r.official.repProgeny ?? null,
+          },
+          progeny: r.progeny,
+          diff: r.diff,
+        };
+      })
+      .sort((a, b) => b.cells[selfKey("overall", "overall")].prize - a.cells[selfKey("overall", "overall")].prize);
+
+    const out = {
+      schema: "jbis.sire.self.board/v3",
+      id: snap.id || "self-2yo-central",
+      name: snap.name || "中央 サラ系 2歳（自算）",
+      year: snap.boardYear || y.year,
+      birthYear: snap.birthYear,
+      date: snap.date,
+      status: snap.status,
+      method: snap.method,
+      caveats: snap.caveats,
+      source: snap.source,
+      surfaces: SELF_SURFS,
+      sexes: SELF_SEXES,
+      // 期间定义：前端「期間」行按此渲染，Δ 列取 change[period]
+      periods: snap.periods || null,
+      races: `${y.year}.races.json`, // 逐场明细（懒加载，仅点开赏金单元格时取）
+      totals: {
+        sires: outRows.length,
+        official: sumBy((r) => r.official.prizeOverall),
+        self: selfTotal,
+        turf,
+        dirt,
+        jump: +(selfTotal - turf - dirt).toFixed(1), // 障害（跳栏）：既非芝也非ダ，非误差
+        exactSires: rows.filter((r) => r.diff?.exact).length,
+        dates: y.dates,
+      },
+      rows: outRows,
+    };
+    fs.writeFileSync(path.join(selfOutDir, `${y.year}.json`), JSON.stringify(out));
+
+    // 曲线：逐日名次序列。官方榜的 series 来自官方每日快照，自算榜同理取自 data-self 的每日快照，
+    // 所以只有 2 天也能出线，随快照积累自然变长（不需要额外抓取）。
+    // 名次是「每格独立」的：同一頭种马在 芝|牡 与 ダ|牝 的名次不同，故每天存满 9 个格，
+    // 前端按当前 場/性 取对应格。
+    const histDir = path.join(derivedRoot, "self-history", String(y.year));
+    fs.mkdirSync(histDir, { recursive: true });
+    const perDate = y.dates.map((d) => {
+      const sr = shapeSnapshot(load(d));
+      return { date: d, rows: sr, ranks: rankCells(sr) };
+    });
+    for (const r of rows) {
+      const history = perDate.map((p) => {
+        const i = p.rows.findIndex((x) => x.sire.id === r.sire.id);
+        return { date: p.date, ranks: i < 0 ? null : p.ranks[i] };
+      });
+      fs.writeFileSync(
+        path.join(histDir, `${r.sire.id}.json`),
+        JSON.stringify({ sire: r.sire, history })
+      );
+    }
+    console.log(`[build] self-history ${y.year}: ${rows.length} 頭 × ${perDate.length} 日`);
+
+    // 逐场明细：与榜单分开，避免主文件翻倍（约 2500 场 ≈ 300KB）
+    const racesSrc = path.join(SELF_DIR, String(y.year), `${y.latest}.races.json`);
+    if (fs.existsSync(racesSrc)) {
+      fs.copyFileSync(racesSrc, path.join(selfOutDir, `${y.year}.races.json`));
+    } else {
+      console.log(`[build] self ${y.year}: 缺明细文件（${path.basename(racesSrc)}），期间弹层将不可用`);
+    }
+    console.log(`[build] self ${y.year}: date=${out.date} sire=${out.rows.length} status=${out.status}`);
+  }
+
+  // 年度索引（前端 L3 年度行的数据源）
+  const yearsDesc = selfYears.map((y) => y.year).sort((a, b) => b - a);
+  const newestYear = selfYears.find((y) => y.year === yearsDesc[0]);
+  const newest = loadSnapshot(snapshotFile(path.join(SELF_DIR, String(yearsDesc[0])), newestYear.latest));
   selfMeta = {
     available: true,
-    id: selfOut.id,
-    name: selfOut.name,
-    date: selfOut.date,
-    status: selfOut.status,
-    sires: selfOut.rows.length,
+    id: newest.id || "self-2yo-central",
+    name: newest.name || "中央 サラ系 2歳（自算）",
+    date: newest.date || newestYear.latest,
+    status: newest.status,
+    sires: (newest.rows || []).filter((r) => r.self && r.cells).length,
+    years: yearsDesc,
   };
-  console.log(`[build] self: date=${selfOut.date} sire=${selfOut.rows.length} status=${selfOut.status}`);
+  fs.writeFileSync(path.join(derivedRoot, "self", "index.json"), JSON.stringify({
+    schema: "jbis.sire.self.index/v1",
+    generatedAt: new Date().toISOString(),
+    ...selfMeta,
+    dates: Object.fromEntries(selfYears.map((y) => [y.year, y.dates])),
+  }));
 }
 
 // ---- 板索引（UI 的 tabs / 场地 / 年份切换依据） ----

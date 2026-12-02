@@ -17,6 +17,8 @@ html[data-theme="mint"] {
   --accent-soft: #e6f4f1;
   --bar: #cde4e0;
   --bar-2: #9fccc5;
+  /* 内容区宽度：全站统一 1440px（官方榜与自算榜同宽，切换标签不跳动） */
+  --page-w: 1440px;
 }
 html[data-theme="mist"] {
   --bg: #ffffff;
@@ -70,9 +72,9 @@ body {
 /* ---------- masthead ---------- */
 .masthead { background: var(--card); border-bottom: 1px solid var(--line); }
 .masthead-inner {
-  max-width: 1200px;
+  max-width: var(--page-w);
   margin: 0 auto;
-  padding: 16px 24px 0;
+  padding: 16px 16px 0;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -86,9 +88,9 @@ body {
 
 /* ---------- tabs ---------- */
 .tabs {
-  max-width: 1200px;
+  max-width: var(--page-w);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 16px;
   display: flex;
   flex-wrap: wrap; /* 窄屏换行而非横向滚动（滚动条会在右上角漏出 ▲▼ 小控件） */
   gap: 2px 24px;
@@ -117,9 +119,9 @@ body {
 
 /* ---------- 年度切换器（yearly 板） ---------- */
 .year-switch {
-  max-width: 1200px;
+  max-width: var(--page-w);
   margin: 0 auto;
-  padding: 10px 24px 2px;
+  padding: 10px 16px 2px;
   display: none;
   align-items: center;
   gap: 8px;
@@ -150,7 +152,7 @@ body {
 }
 
 /* ---------- 布局 ---------- */
-main { max-width: 1200px; margin: 0 auto; padding: 20px 24px 44px; display: flex; flex-direction: column; gap: 16px; }
+main { max-width: var(--page-w); margin: 0 auto; padding: 20px 16px 44px; display: flex; flex-direction: column; gap: 16px; }
 
 /* ---------- hero（轻量No.1条） ---------- */
 .hero {
@@ -206,7 +208,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 20px 24px 44px; display: flex
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 8px;
-  padding: 16px 18px 12px;
+  padding: 16px 14px 12px;
 }
 .panel-title {
   margin: 0 0 6px;
@@ -337,26 +339,21 @@ td.gap, .mb-gap { color: var(--muted); font-variant-numeric: tabular-nums; }
   animation: row-in .3s cubic-bezier(.22, .61, .36, 1) both;
 }
 
-/* ---------- 自算视图（2歳 × 芝/ダート × 牡/牝；非 JBIS 官方维度） ---------- */
-/* 视图切换：app.js 在 body 上设 data-view = rank | self，两套区块互斥显示 */
-#self-view { display: none; flex-direction: column; gap: 16px; }
-body[data-view="self"] #self-view { display: flex; }
-body[data-view="self"] .rank-only { display: none !important; }
-
-.self-note { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
-.self-note b { color: var(--ink); font-weight: 600; letter-spacing: .02em; }
-.self-sum { margin: 0; }
-.self-sum > div { border-left: 0; padding-left: 0; padding-right: 26px; }
-.self-sum dt { font-size: 10px; }
-.self-sum dd { font-size: 18px; }
+/* ---------- 自算（2歳 × 芝/ダート × 牡・セ/牝） ----------
+   自算 tab 复用官方榜全部版式，这里只保留「该数据非 JBIS 官方拆分」的轻量标注 */
+.self-tag {
+  display: inline-block; margin-left: 4px; padding: 0 4px;
+  font-size: 9px; line-height: 1.5; border-radius: 3px;
+  color: var(--muted); border: 1px solid var(--line);
+}
 
 /* ---------- footer ---------- */
 /* 排布对齐 racing-calendar：flex 横排 + wrap + 居中，宽度够时整排一行（不换行），
    窄屏才自然折行；版本徽章是同行末尾的 flex item，不单独占行。 */
 footer {
-  max-width: 1200px;
+  max-width: var(--page-w);
   margin: 0 auto;
-  padding: 12px 24px 4px;
+  padding: 12px 16px 4px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -379,9 +376,9 @@ footer {
 }
 /* 署名行：footer 之后的独立收尾行，居中、比正文更淡（不抢内容注意力） */
 .powered {
-  max-width: 1200px;
+  max-width: var(--page-w);
   margin: 0 auto;
-  padding: 0 24px 28px;
+  padding: 0 16px 28px;
   text-align: center;
   font-size: 11px;
   letter-spacing: .5px;
@@ -461,9 +458,199 @@ footer {
   }
   .mb-stat { white-space: nowrap; }
   .mb-rep { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* 自算榜专属第三行：戦績 / 勝馬率 / 平均勝距（官方榜不渲染该行，故无需显隐开关） */
+  .mb-row3 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    margin-top: 3px;
+    padding-left: 34px;
+    font-size: 11.5px;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .mb-kv { white-space: nowrap; }
+  .mb-kv b { font-weight: 600; color: var(--muted); margin-right: 4px; font-size: 10.5px; }
 
-  /* 自算视图：汇总条收紧；明细在 MB 走卡片，次要列（障害/頭数/自算−官方）不占位 */
-  .self-sum > div { padding-right: 14px; }
-  .self-sum dd { font-size: 16px; }
+  /* 明细在 MB 走卡片，仅供表格使用的次要列不占位 */
   .c-hide-mb { display: none; }
+}
+
+/* ============================================================
+   自算榜专属：戦績 / 勝馬率 / 平均勝距 列 + 期间赏金明细弹层
+   官方榜没有这些列，用 body.self-view 整体控制显隐（列数恒定，只切可见性）
+   ============================================================ */
+
+/* 页面宽度与留白已全站统一（--page-w = 1440px，侧边 16px，面板 14px），
+   官方榜与自算榜同宽 —— 切换标签时表格左右边界不会跳动。
+   原先「只放宽自算榜」的 body.self-view 覆盖已删除，避免两套宽度。 */
+
+/* 宽屏下才把自算表字号放回来：窄屏放字号等于又压回去 */
+@media (min-width: 1360px) {
+  body.self-view #rank-table { font-size: 12.5px; }
+  body.self-view #rank-table thead th { font-size: 10px; }
+}
+
+#rank-table th.col-self,
+#rank-table td.col-self { display: none; }
+
+body.self-view #rank-table th.col-self,
+body.self-view #rank-table td.col-self { display: table-cell; }
+
+/* 自算榜 16 列（比官方 12 列多 戦績/勝馬率/平均勝距離 芝・ダ）：
+   自动布局会按 min-content 把表格撑到 1100px+，窄窗口必然出横向滚动条。
+   改成「定宽 + col 百分比」：表格恒等于容器宽度，永不横向滚动。
+   列宽写在 <col> 上而不是 th 上 —— 自算榜表头是两行（平均勝距離 colspan=2），
+   th:nth-child 已不再对应列号。 */
+body.self-view #rank-table {
+  min-width: 0;
+  width: 100%;
+  table-layout: fixed;
+  font-size: 12px;
+}
+/* 1順位 2種牡馬名 3Δ順位 4出走 5勝利 6戦績 7勝馬率 8芝 9ダート 10重賞
+   11AEI 12賞金全般 13差 14賞金重賞 15Δ賞金 16代表産駒 */
+body.self-view #rank-table col:nth-child(1)  { width: 4%; }
+body.self-view #rank-table col:nth-child(2)  { width: 12%; }
+body.self-view #rank-table col:nth-child(3)  { width: 4.5%; }
+body.self-view #rank-table col:nth-child(4)  { width: 5%; }
+body.self-view #rank-table col:nth-child(5)  { width: 5%; }
+body.self-view #rank-table col:nth-child(6)  { width: 7.3%; }
+body.self-view #rank-table col:nth-child(7)  { width: 5.2%; }
+body.self-view #rank-table col:nth-child(8)  { width: 4.8%; }
+body.self-view #rank-table col:nth-child(9)  { width: 5.2%; }
+body.self-view #rank-table col:nth-child(10) { width: 5.8%; }
+body.self-view #rank-table col:nth-child(11) { width: 6%; }
+body.self-view #rank-table col:nth-child(12) { width: 6.8%; }
+body.self-view #rank-table col:nth-child(13) { width: 4.8%; }
+body.self-view #rank-table col:nth-child(14) { width: 6.8%; }
+body.self-view #rank-table col:nth-child(15) { width: 5.2%; }
+body.self-view #rank-table col:nth-child(16) { width: 10%; }
+
+/* 表头：一律不折行（折行会把「万円」「回/頭」劈成两截，这是上一版最丑的地方），
+   列太窄时靠字号而不是断词来适配 */
+body.self-view #rank-table thead th {
+  white-space: nowrap;
+  padding: 0 4px;
+  font-size: 9.5px;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+/* 两行表头的高度必须写死：sticky 用绝对像素，第二行吸附高度 = 第一行实测高度。
+   box-sizing 为 border-box，height 已含 1px 下边框 → 第一行实测 30px，与第二行 top:30 对齐 */
+body.self-view #rank-table thead tr:first-child th { height: 30px; padding: 3px 4px; }
+body.self-view #rank-table thead tr:nth-child(2) th { height: 26px; padding: 2px 4px; top: 30px; }
+/* 分组表头：平均勝距離 横跨 芝 / ダート 两列（与 JBIS 官方表一致） */
+body.self-view #rank-table thead th.grp {
+  text-align: center;
+  color: var(--muted);
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+/* 芝 | ダート 之间的分隔线，让「两列同属一组」看得出来 */
+body.self-view #rank-table thead tr:nth-child(2) th:last-child { border-left: 1px solid var(--line); }
+body.self-view #rank-table tbody td {
+  padding: 6px 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 定宽布局下 padding 若被算在百分比之外，16 列累计会溢出并重新出现横向滚动条 */
+body.self-view #rank-table thead th,
+body.self-view #rank-table tbody td { box-sizing: border-box; }
+/* 定宽后最长的三类内容各自缩一点，避免被截断 */
+body.self-view #rank-table td:nth-child(6) { font-size: 11px; letter-spacing: 0; } /* 26-23-23-76 */
+body.self-view #rank-table td:nth-child(11) { font-size: 11px; }                   /* 1.19 / 0.53 */
+body.self-view #rank-table td:nth-child(2),
+body.self-view #rank-table td:nth-child(16) { max-width: none; }
+
+/* 侧栏/小窗下再降一档字号，保证 16 列仍不被挤成省略号 */
+@media (max-width: 1100px) {
+  body.self-view #rank-table { font-size: 11px; }
+  body.self-view #rank-table thead th { font-size: 9px; }
+  body.self-view #rank-table tbody td { padding: 6px 3px; }
+  body.self-view #rank-table td:nth-child(6),
+  body.self-view #rank-table td:nth-child(11) { font-size: 10.5px; }
+}
+
+/* 戦績 四段用等宽数字，纵向扫读时 1-2-3-外 能对齐 */
+#rank-table td.col-self.rec { font-variant-numeric: tabular-nums; letter-spacing: .3px; color: var(--ink); }
+
+/* Δ賞金 可点（仅自算榜）：不覆盖涨跌色，用底色 + 光标表示可钻取 */
+#rank-table td.drillable { cursor: pointer; }
+#rank-table td.drillable:hover {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--line);
+  border-radius: 4px;
+}
+
+.drill-mask {
+  position: fixed; inset: 0; z-index: 90;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  background: rgba(18, 30, 28, .42);
+}
+.drill-mask[hidden] { display: none; }
+
+.drill-panel {
+  background: var(--card);
+  border-radius: 14px;
+  width: min(880px, 100%);
+  max-height: min(76vh, 720px);
+  display: flex; flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .22);
+  overflow: hidden;
+}
+
+.drill-head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.drill-titles b { display: block; font-size: 15px; color: var(--ink); }
+.drill-titles span { font-size: 12px; color: var(--muted); }
+
+#drill-close {
+  border: 0; background: transparent; cursor: pointer;
+  font-size: 22px; line-height: 1; padding: 0 4px; color: var(--muted);
+}
+#drill-close:hover { color: var(--ink); }
+
+.drill-body { overflow: auto; padding: 0 18px; }
+
+.drill-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.drill-table th {
+  position: sticky; top: 0; z-index: 1;
+  background: var(--card);
+  text-align: left; font-weight: 600; color: var(--muted);
+  padding: 8px 6px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.drill-table td {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--ink); vertical-align: middle;
+}
+.drill-table th.dl, .drill-table td.dl {
+  max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.drill-table th.dr, .drill-table td.num { text-align: right; white-space: nowrap; }
+/* 1着行置顶并高亮：一眼看出「谁赢了什么」 */
+.drill-table tr.win td { background: var(--accent-soft); font-weight: 600; }
+.drill-table .g {
+  display: inline-block; margin-left: 6px; padding: 0 5px;
+  border-radius: 4px; background: var(--accent); color: #fff; font-size: 10.5px;
+}
+.drill-table a { color: inherit; }
+
+.drill-foot {
+  padding: 10px 18px;
+  border-top: 1px solid var(--line);
+  font-size: 12px; color: var(--muted);
+}
+.drill-foot b { color: var(--ink); }
+
+.drill-empty { padding: 26px 4px; text-align: center; color: var(--muted); }
+
+@media (max-width: 720px) {
+  .drill-panel { max-height: 84vh; }
+  .drill-table th.dl, .drill-table td.dl { max-width: 130px; }
 }

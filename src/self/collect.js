@@ -20,15 +20,20 @@ import path from "node:path";
 import { SELF, PATHS, JRA_COURSES, SEX_KEYS, pathsFor } from "./config.js";
 import { createFetcher } from "./lib/net.js";
 import { parseRows, parseProgenyRows, progenyPageCount, parseRecordCsv } from "./lib/parse.js";
+// 聚合/装配走共享模块：与 recalc.js 同一个出口，避免「日常采集」与「离线重算」口径分叉
+import { aggregate } from "./lib/aggregate.js";
+import { assemble, buildRaceDetails } from "./lib/rebuild.js";
+import { writeSnapshot } from "./lib/snapshot.js";
 
 // ---------- 参数 ----------
-const opt = { limit: Infinity, resume: false, refresh: false, year: null };
+const opt = { limit: Infinity, resume: false, refresh: false, recalc: false, year: null };
 {
   const a = process.argv.slice(2);
   for (let i = 0; i < a.length; i++) {
     if (a[i] === "--limit") opt.limit = parseInt(a[++i], 10);
     else if (a[i] === "--resume") opt.resume = true;
     else if (a[i] === "--refresh") opt.refresh = true;
+    else if (a[i] === "--recalc") opt.recalc = true;
     else if (a[i] === "--year") opt.year = parseInt(a[++i], 10);
   }
 }
@@ -137,64 +142,22 @@ async function fetchRecord(horse) {
 }
 
 // ---------- 4) 聚合 ----------
-function emptySexBucket() {
-  return { prizeCentral: 0, prizeTurf: 0, prizeDirt: 0, earners: 0, runs: 0, wins: 0 };
-}
+// 聚合实现已抽到 lib/aggregate.js（九宫格 + 战绩四段 + 胜场距离 + 时间窗口），
+// 聚合后的「排名 / 期间 Δ / 逐场明细」装配在 lib/rebuild.js。
+// 这里只保留采集流程本身的逻辑，避免同一口径出现两份实现。
 
-function aggregate(horses) {
-  const bySex = Object.fromEntries(SEX_KEYS.map((s) => [s, emptySexBucket()]));
-  const t = {
-    prizeCentral: 0, prizeTurf: 0, prizeDirt: 0, prizeAnyVenue: 0,
-    runs: 0, wins: 0, gradedWins: 0, earners: 0,
-  };
-  const prizeMismatch = [];
+// 官方榜单行 → 快照里的 official 字段。
+// 必须带全 12 列对应的值：前端「合計・合計」直接用这里（自算在这一格本就应逐匹等于官方），
+// 少了字段就会让合計格的 AEI 重/賞金重賞/代表産駒 退回自算值或空白。
+const officialOf = (o) => ({
+  rank: o.rank,
+  starts: o.starts, runners: o.runners, wins: o.wins, winners: o.winners,
+  gradedWins: o.gradedWins, gradedWinners: o.gradedWinners,
+  aeiOverall: o.aeiOverall, aeiGraded: o.aeiGraded,
+  prizeOverall: o.prizeOverall, prizeGraded: o.prizeGraded,
+  repProgeny: o.repProgeny || null,
+});
 
-  for (const h of horses) {
-    const races = h.races || [];
-    const sex = bySex[h.sex];
-    let anyVenue = 0;
-    let central = 0;
-
-    for (const r of races) {
-      anyVenue += r.prize;
-      if (!JRA_COURSES.has(r.course)) continue; // 地方/海外不计入中央榜
-      central += r.prize;
-      t.runs++;
-      if (sex) sex.runs++;
-      if (r.surface === "芝") {
-        t.prizeTurf += r.prize;
-        if (sex) sex.prizeTurf += r.prize;
-      } else if (r.surface === "ダ") {
-        t.prizeDirt += r.prize;
-        if (sex) sex.prizeDirt += r.prize;
-      }
-      if (r.rank === 1) {
-        t.wins++;
-        if (sex) sex.wins++;
-        if (r.grade) t.gradedWins++;
-      }
-    }
-
-    t.prizeCentral += central;
-    if (sex) sex.prizeCentral += central;
-    t.prizeAnyVenue += anyVenue;
-    if (central > 0) {
-      t.earners++;
-      if (sex) sex.earners++;
-    }
-    // 逐匹交叉校验：成绩 CSV 合计应等于产驹页的生涯総賞金
-    if (races.length && Math.abs(anyVenue - h.prize) > 0.05) {
-      prizeMismatch.push({ name: h.name, listing: h.prize, records: +anyVenue.toFixed(1) });
-    }
-  }
-
-  const round = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === "number" ? +v.toFixed(1) : v]));
-  return {
-    totals: round(t),
-    bySex: Object.fromEntries(Object.entries(bySex).map(([k, v]) => [k, round(v)])),
-    prizeMismatch,
-  };
-}
 
 // ---------- 5) 主流程 ----------
 // 榜单是后续一切的前提，单独硬重试：JBIS 会随机/短时封禁 /horse 与 /ranking，等它过去即可
@@ -216,17 +179,26 @@ console.log(`[self] 官方榜单 ${ranking.total} 頭（${ranking.pages} 页）`
 const targets = ranking.rows.slice(0, Number.isFinite(opt.limit) ? opt.limit : undefined);
 const partial = loadPartial();
 // incomplete（成绩页抓取失败）的行不能进完成集，否则续跑会永远跳过它
-const done = new Map((partial?.rows || []).filter((r) => r.self && !r.incomplete).map((r) => [r.sire.id, r]));
-if (done.size) console.log(`[self] 断点续跑：已完成 ${done.size} 頭`);
+// --recalc：忽略完成集，全量按当前口径重放。成绩页/产驹页都走缓存，正常不产生网络请求，
+// 用于「聚合口径修正后不需要重抓」的场景（例如重賞判定、场地归类改了）。
+const done = new Map(
+  (opt.recalc ? [] : partial?.rows || []).filter((r) => r.self && !r.incomplete).map((r) => [r.sire.id, r])
+);
+if (opt.recalc) console.log("[self] --recalc：忽略断点完成集，按缓存全量重算");
+else if (done.size) console.log(`[self] 断点续跑：已完成 ${done.size} 頭`);
 
-const rows = [];
+const rows = [];      // 断点用（含未完成行），每 5 頭落盘
+const items = [];     // 参与装配的種馬（有产驹成绩，最终 cells/periods 由 assemble 产出）
+const carried = [];   // 无法重算的行：断点续跑跳过的、抓取失败/incomplete 的，原样保留
 const startedAt = Date.now();
 let i = 0;
 
 for (const o of targets) {
   i++;
   if (done.has(o.sire.id)) {
-    rows.push(done.get(o.sire.id));
+    const d = done.get(o.sire.id);
+    rows.push(d);
+    carried.push(d); // 断点里没有产驹成绩，无法重算期间 Δ，只能原样沿用
     continue;
   }
 
@@ -237,9 +209,11 @@ for (const o of targets) {
   try {
     progeny = await fetchProgeny(o.sire);
 
-    // 只对有赏金的产驹取成绩（0 赏金马对赏金聚合无贡献，抓了也是空转）
-    const earners = progeny.rows.filter((h) => h.prize > 0);
-    await mapLimit(earners, SELF.maxConcurrent, async (h) => {
+    // 出走过的产驹都要取成绩：0 赏金马不影响赏金聚合，但直接决定「出走 回/頭」两列，
+    // 只抓有赏金的会把这列系统性低估（实测漏掉约 18% 的产驹、少算约 1/4 的出走回数）。
+    // 完全没出走的（lastRace 为空）不必抓——2 歳赛季还没出场，成绩页必然空。
+    const toFetch = progeny.rows.filter((h) => h.prize > 0 || h.lastRace);
+    await mapLimit(toFetch, SELF.maxConcurrent, async (h) => {
       const c = loadCache(h.id);
       if (!opt.refresh && cacheFresh(c, h)) {
         h.races = c.races;
@@ -262,38 +236,48 @@ for (const o of targets) {
 
     // 有抓取失败 → 该种马标记 incomplete：不写进断点完成集，下次 --resume 重算
     if (recFailed.length) {
-      rows.push({
+      const inc = {
         sire: { id: o.sire.id, name: o.sire.name },
-        official: { rank: o.rank, prizeOverall: o.prizeOverall, starts: o.starts, runners: o.runners, wins: o.wins, winners: o.winners, aeiOverall: o.aeiOverall },
+        official: officialOf(o),
         self: null, diff: null, bySex: null,
         incomplete: { recordsFailed: recFailed.length, horses: recFailed.slice(0, 10) },
-      });
+      };
+      rows.push(inc);
+      carried.push(inc); // 成绩不全，不进装配（否则会被当成完整数据算进榜）
       console.log(`[${i}/${targets.length}] ⚠ ${o.sire.name} 成绩失败 ${recFailed.length} 匹，留待续跑`);
       if (i % 5 === 0 || i === targets.length) savePartial({ date: now.date, boardYear, rows });
       continue;
     }
 
     const agg = aggregate(progeny.rows);
-    const official = {
-      rank: o.rank, prizeOverall: o.prizeOverall, starts: o.starts, runners: o.runners,
-      wins: o.wins, winners: o.winners, aeiOverall: o.aeiOverall,
-    };
+    const official = officialOf(o);
     const diff = +(agg.totals.prizeCentral - (o.prizeOverall || 0)).toFixed(1);
 
-    rows.push({
+    const progenyMeta = {
+      total: progeny.rows.length,
+      earners: progeny.rows.filter((h) => h.prize > 0).length,
+      bySexCount: Object.fromEntries(SEX_KEYS.map((s) => [s, progeny.rows.filter((h) => h.sex === s).length])),
+    };
+    const coverage = { pages: progeny.pages, recordsFetched: recFetched, recordsCached: toFetch.length - recFetched };
+    const ms = Date.now() - t0;
+
+    // 断点行：只留判断「已完成」所需的最小信息 + cells，最终产物在循环后用 assemble 重出
+    const row = {
       sire: { id: o.sire.id, name: o.sire.name },
       official,
       self: agg.totals,
       diff: { prize: diff, exact: Math.abs(diff) < 1 },
       bySex: agg.bySex,
-      progeny: {
-        total: progeny.rows.length,
-        earners: progeny.rows.filter((h) => h.prize > 0).length,
-        bySexCount: Object.fromEntries(SEX_KEYS.map((s) => [s, progeny.rows.filter((h) => h.sex === s).length])),
-      },
-      coverage: { pages: progeny.pages, recordsFetched: recFetched, recordsCached: progeny.rows.filter((h) => h.prize > 0).length - recFetched },
+      cells: agg.cells, // 場|性 九宫格（前端导航按此切换，rank 在 build 侧计算）
+      progeny: progenyMeta,
+      coverage,
       prizeMismatch: agg.prizeMismatch.slice(0, 5),
-      ms: Date.now() - t0,
+      ms,
+    };
+    rows.push(row);
+    items.push({
+      sire: row.sire, official, progeny: progeny.rows,
+      progenyMeta, coverage, ms, fallback: row,
     });
 
     const mark = Math.abs(diff) < 1 ? "✓" : "✗";
@@ -305,19 +289,26 @@ for (const o of targets) {
     );
   } catch (e) {
     console.log(`[${i}/${targets.length}] ! ${o.sire.name} 失败: ${e.message}`);
-    rows.push({
+    const err = {
       sire: { id: o.sire.id, name: o.sire.name },
-      official: { rank: o.rank, prizeOverall: o.prizeOverall, starts: o.starts, runners: o.runners, wins: o.wins, winners: o.winners, aeiOverall: o.aeiOverall },
+      official: officialOf(o),
       self: null, diff: null, bySex: null, error: String(e.message || e),
-    });
+    };
+    rows.push(err);
+    carried.push(err);
   }
 
   if (i % 5 === 0 || i === targets.length) savePartial({ date: now.date, boardYear, rows });
 }
 
-// ---------- 6) 排序 / 汇总 / 落盘 ----------
-const valid = rows.filter((r) => r.self);
-const pending = rows.filter((r) => !r.self);
+// ---------- 6) 装配 / 排序 / 汇总 / 落盘 ----------
+// 采集阶段只负责把「产驹 + 成绩」取齐；排名、期间 Δ、逐场明细统一由 assemble 产出，
+// 与 recalc.js 走同一条路径（口径不分叉）。
+const built = items.length ? assemble(items, { date: now.date, boardYear }) : { rows: [], windows: null };
+const assembled = built.rows;
+const allRows = [...assembled, ...carried];
+const valid = allRows.filter((r) => r.self);
+const pending = allRows.filter((r) => !r.self);
 valid.sort((a, b) => b.self.prizeCentral - a.self.prizeCentral);
 valid.forEach((r, k) => (r.selfRank = k + 1));
 
@@ -338,7 +329,7 @@ const sexTotals = Object.fromEntries(SEX_KEYS.map((s) => {
 }));
 
 const snapshot = {
-  schema: "jbis.sire.self/v1",
+  schema: "jbis.sire.self/v3",
   id: SELF.id,
   name: SELF.name,
   date: now.date,
@@ -349,7 +340,7 @@ const snapshot = {
   caveats: [
     "赏金口径 = 中央 10 竞马场；地方/海外赏金不计入（与 JBIS 中央榜一致）",
     "芝 + ダート 之和小于总合，差额为障害（跳栏）赛，非误差",
-    "runs/wins 仅覆盖「有赏金产驹」（0 赏金马未抓成绩页），低于官方出走/胜利数属预期",
+    "runs/wins 覆盖全部出走过（或有赏金）的产驹；两者都不满足的当歳未出走马不计，故低于官方出走数属预期（差额来自未出走马与地方/海外赛事）",
     "本榜为自算，非 JBIS 官方发布的维度；官方值仅作校验",
   ],
   source: {
@@ -368,6 +359,14 @@ const snapshot = {
     prizeMismatchHorses: valid.reduce((a, r) => a + r.prizeMismatch.length, 0),
   },
   bySex: sexTotals,
+  // 期间定义（日/周/月/年）：语义与官方榜一致 —— 都是「相对上一同粒度周期的增量」，
+  // 不改变榜单本身的排序与赏金，只驱动 Δ順位 / Δ賞金 两列（前端「期間」行）。
+  periods: {
+    keys: ["day", "week", "month", "year"],
+    windows: built.windows
+      ? Object.fromEntries(Object.entries(built.windows).map(([k, w]) => [k, { ...w }]))
+      : {},
+  },
   status: pending.length ? "partial" : "complete",
   pending: pending.map((r) => ({ sire: r.sire, reason: r.incomplete ? `records failed: ${r.incomplete.recordsFailed}` : r.error })),
   rows: valid,
@@ -380,7 +379,16 @@ const snapshot = {
   log: P.log,
 };
 
-fs.writeFileSync(P.snapshot, JSON.stringify(snapshot));
+writeSnapshot(P.snapshot, snapshot); // 原始 JSON + .gz 同时落盘（入库只提交 gz）
+
+// 逐场明细（期间弹层数据源）：与快照分开存，主文件不至于膨胀一倍。
+// 只收「中央 10 场 + 有赏金」的场次，弹层加总才能对上该期间的新增赏金。
+const raceDetails = buildRaceDetails(items, now.date);
+const racesPath = P.snapshot.replace(/\.json$/, ".races.json");
+fs.writeFileSync(racesPath, JSON.stringify({
+  schema: "jbis.sire.self.races/v1", date: now.date, periods: snapshot.periods, rows: raceDetails,
+}));
+
 fs.writeFileSync(P.progress, JSON.stringify({
   date: now.date, boardYear, finished: valid.length, expected: ranking.total,
   requests: fetcher.stats.total, elapsedSec: snapshot.requests.elapsedSec,

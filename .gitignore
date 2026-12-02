@@ -26,3 +26,13 @@ probe/*.jsonl
 
 # 构建预览目录（OUT_DIR 覆盖时的非正式产物）
 _preview/
+
+# 自算预览快照（离线重算的样例，非正式产物）
+_preview-self/
+
+# 自算逐场明细：约 400KB+/天、仅构建期需要（当日采集现场生成），入库会随天数线性膨胀
+data-self/**/*.races.json
+
+# 自算快照：入库只提交 gzip（1.7MB/天 → 86KB/天）；原始 JSON 是本地可读副本，不入库。
+# build-site / status / summary 都优先读原始 JSON，没有则自动解压 .gz（见 src/self/lib/snapshot.js）
+data-self/**/*.json
