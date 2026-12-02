@@ -24,9 +24,11 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    # 官方采集约 2 分钟；自算缓存冷启动可能 2 小时上下（4000+ 次请求，1.5s 间隔单流），
-    # 缓存热了之后约 15～25 分钟。给 180 分钟上限，避免异常挂死占满 6 小时配额。
-    timeout-minutes: 180
+    # 官方采集约 2 分钟；自算增量约 15～60 分钟（取决于当日出走马数）。
+    # 冷启动不可行：4643 次请求（4384 成绩 CSV + 259 产物一覧），且 CI 出口 IP 的 403 比例
+    # >60%，自适应节流把间隔顶到 8s，实测 152 分钟只推到 63/247、且越跑越慢 → 见 seed 步骤。
+    # 350 分钟接近 GitHub 托管 runner 的 6 小时上限，只作为 warm 跑异常时的安全余量。
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
 
@@ -44,12 +46,34 @@ jobs:
       # 缓存（成绩 CSV / 产驹一覧，约 12MB）不入库，用 actions/cache 在 run 之间传递；
       # restore-keys 前缀匹配让每次都能拿到上一次的缓存（cache 条目本身不可变）。
       - name: Restore self cache
+        id: selfcache
         uses: actions/cache@v4
         with:
           path: data-self/cache
           key: self-cache-${{ github.run_id }}
           restore-keys: |
             self-cache-
+
+      # 冷启动兜底：cache 完全未命中时，从 release 拉一份种子（约 570KB）解压到 data-self/cache。
+      # 没有它，一次冷跑要 4643 次请求、被 403 限速拖到 10 小时以上，必然超时且超时后
+      # cache 的 post 步骤不执行（实测：取消/超时只会跑 checkout 的 Post job cleanup），什么都留不下。
+      # 种子只是引导：命中后 CI 自己会保存带 run_id 的新 cache，后续不再回落到这里。
+      # 注意 SELF.refreshDays=3 —— 种子里的成绩 CSV 超过 3 天会被逐匹重抓而失效。
+      - name: Seed self cache (cold start)
+        run: |
+          mkdir -p data-self/cache
+          n=$(find data-self/cache -name '*.json' | wc -l)
+          if [ "$n" -ge 1000 ]; then
+            echo "cache already warm ($n files), skip seed"
+            exit 0
+          fi
+          if curl -fsSL --retry 3 -o /tmp/self-cache-seed.tar.gz \
+              "${{ github.server_url }}/${{ github.repository }}/releases/download/self-cache-seed-v1/self-cache-seed.tar.gz"; then
+            tar xzf /tmp/self-cache-seed.tar.gz -C data-self/cache
+            echo "seeded $(find data-self/cache -name '*.json' | wc -l) cache files"
+          else
+            echo "::warning::种子下载失败，本次按冷启动跑（很可能超时）"
+          fi
 
       - name: Collect self snapshots
         run: node src/self/collect.js
