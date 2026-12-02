@@ -273,11 +273,50 @@ function shapeSnapshot(snap) {
     .map((r) => ({
       sire: r.sire,
       cells: displayCells(r.cells),
+      rawCells: r.cells, // 原始三桶（牡/牝/セ）：算合并列的期间 Δ 用，写盘前会删掉
       periods: r.periods || null, // 期间 Δ：每格 × 四档
       official: r.official || {},
       progeny: r.progeny,
       diff: r.diff,
     }));
+}
+
+// 快照里的 cell key 恒为「場|牡」「場|牝」「場|セ」（12 格）；展示层的「牡・セ」是合并视图。
+// 合并规则在这一个地方定义：合計 = 牡+牝+セ，牡・セ = 牡+セ，牝 = 牝。
+const SEX_MERGE = { overall: ["牡", "牝", "セ"], colt: ["牡", "セ"], filly: ["牝"] };
+
+// 区间起点赏金 = 当前赏金 − 区间内增量。赏金单调递增，所以这个式子是精确的，
+// 不需要为了合并列再去重放一份起点榜单。
+function prevPrizeOf(rawCells, periods, src, s, x) {
+  let p = 0;
+  for (const raw of SEX_MERGE[x]) {
+    const c = rawCells?.[`${s}|${raw}`];
+    if (!c) continue;
+    p += (c.prize || 0) - (periods?.[src]?.[`${s}|${raw}`]?.prizeDelta || 0);
+  }
+  return +p.toFixed(1);
+}
+
+// 合并列在四档区间起点的名次：必须先算出全部种牡马的起点赏金，再在整榜上排一次，
+// 否则「牡・セ」这一列的 Δ 会是「牡」和「セ」两个名次相减，口径就错了。
+function prevRankTables(rows) {
+  const out = {};
+  for (const src of Object.keys(SELF_PERIODS)) {
+    out[src] = {};
+    for (const s of SELF_SURFS) {
+      for (const x of SELF_SEXES) {
+        const arr = rows.map((r) => prevPrizeOf(r.rawCells, r.periods, src, s, x));
+        const m = {};
+        arr
+          .map((p, i) => ({ i, p }))
+          .filter((o) => o.p > 0)
+          .sort((a, b) => b.p - a.p)
+          .forEach((o, n) => (m[o.i] = n + 1));
+        out[src][selfKey(s, x)] = m;
+      }
+    }
+  }
+  return out;
 }
 
 // 官方 2歳榜同日快照：只为给自算表补「AEI」与官方 Δ（AEI 是整榜指数，无法按場/性再拆）
@@ -307,6 +346,7 @@ if (selfYears.length) {
     const snap = load(y.latest);
     const rows = shapeSnapshot(snap);
     const ranks = rankCells(rows);
+    const prevRanks = prevRankTables(rows);
 
     // 期间 Δ 不再靠「与上一份快照比」：快照里已由 assemble 按日/周/月/年四档算好
     // （起点榜单由成绩缓存重放得出，比只留一天快照精确，也不受快照是否缺失影响）
@@ -331,15 +371,21 @@ if (selfYears.length) {
             const pack = {};
             let any = false;
             for (const [src, name] of Object.entries(SELF_PERIODS)) {
-              const d = r.periods?.[src]?.[k];
-              if (!d) { pack[name] = null; continue; }
+              // 起点名次按「合并后的赏金」在整榜上重排，快照里只有三桶的名次，
+              // 直接查 periods[`${s}|colt`] 会取不到（那是展示层的键，快照里不存在）。
+              const prevRank = prevRanks[src][k][i] ?? null;
+              const prizeDelta = +SEX_MERGE[x]
+                .reduce((a, raw) => a + (r.periods?.[src]?.[`${s}|${raw}`]?.prizeDelta || 0), 0)
+                .toFixed(1);
+              if (rank == null && prevRank == null) { pack[name] = null; continue; }
               any = true;
               pack[name] = {
-                prevRank: d.prevRank,
-                rank: d.rank ?? rank,
-                delta: d.delta,
+                prevRank,
+                rank,
+                // 与快照约定一致：delta = 现在名次 − 起点名次（负数 = 名次前进）
+                delta: prevRank == null || rank == null ? null : rank - prevRank,
                 prevPrize: null, // 区间口径只给增量，不还原起点赏金（终点−起点对区间无含义）
-                prizeDelta: d.prizeDelta,
+                prizeDelta,
               };
             }
             changes[k] = any ? pack : null;
