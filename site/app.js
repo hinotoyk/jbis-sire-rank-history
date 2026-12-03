@@ -415,7 +415,8 @@ function selfBoard(d) {
       const change = flat ? (flat.daily ? flat : { daily: flat, weekly: flat, monthly: flat, yearly: flat }) : null;
       const o = r.official || {};
       const pick = (officialVal, selfVal) => (isTotal && officialVal != null ? officialVal : selfVal);
-      // 戦績四段：1着 用 wins，着外 = 出走 − 1着 − 2着 − 3着（含 4着及以后、中止、取消、除外）
+      // 戦績四段：1着 用 wins，着外 = 出走 − 1着 − 2着 − 3着（含 4着及以后、中止）。
+      // 除外/取消 属于未实际出走，官方榜亦不计，故已在聚合层剔除，不进入任何一段。
       const r1 = cell.wins || 0, r2 = cell.r2 || 0, r3 = cell.r3 || 0;
       const runs = cell.runs || 0;
       const out = Math.max(0, runs - r1 - r2 - r3);
@@ -470,7 +471,7 @@ const SELF_HEAD = `
     <th class="c-rankdelta" rowspan="2" title="与上一快照的名次变化">Δ順位</th>
     <th id="th-starts" rowspan="2">出走 回/頭</th>
     <th id="th-wins" rowspan="2">勝利 回/頭</th>
-    <th id="th-record" class="col-self" rowspan="2" title="戦績：1着-2着-3着-着外（着外含4着及以后、中止、取消、除外）">戦績 1-2-3-外</th>
+    <th id="th-record" class="col-self" rowspan="2" title="戦績：1着-2着-3着-着外（着外含4着及以后、中止；除外・取消为未出走，不计入，与官方榜口径一致）">戦績 1-2-3-外</th>
     <th id="th-winrate" class="col-self" rowspan="2" title="勝馬率 = 勝利頭数 ÷ 出走頭数">勝馬率</th>
     <th class="col-self grp" colspan="2" title="勝ちレースの平均距離（1着のみ・当該場×性の範囲）">平均勝距離</th>
     <th id="th-graded" rowspan="2">重賞 回/頭</th>
@@ -847,7 +848,7 @@ function renderTablePc(L) {
       <td class="num c-rankdelta ${deltaCls(ch)}" title="${deltaTitle(ch)}">${deltaTxt(ch)}</td>
       <td class="num">${fmt(r.starts)} / ${fmt(r.runners)}</td>
       <td class="num">${fmt(r.wins)} / ${fmt(r.winners)}</td>
-      <td class="num col-self rec" title="1着-2着-3着-着外（着外含4着及以后、中止、取消、除外）">${
+      <td class="num col-self rec" title="1着-2着-3着-着外（着外含4着及以后、中止；除外・取消不计入）">${
         r.record ? `${r.record.r1}-${r.record.r2}-${r.record.r3}-${r.record.out}` : "—"
       }</td>
       <td class="num col-self" title="勝馬率 = 勝利頭数 ÷ 出走頭数">${

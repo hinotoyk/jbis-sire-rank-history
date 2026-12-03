@@ -129,8 +129,16 @@ function loadCache(id) {
   }
 }
 
+// 缓存结构升级：v3 起 races 需要 status（区分 中止 / 除外 / 取消）。
+// 老缓存里这些行只有 rank=null，没有 status，会被当成普通着外计入回数——
+// 与官方榜口径不符，且无法在本地判定，所以只能重抓（全榜仅 20 余匹，成本可忽略）。
+// 只看中央赛事：地方/海外的 null 行不参与中央榜，不值得为它们重抓。
+const needsStatusBackfill = (races) =>
+  (races || []).some((r) => r.rank === null && r.status === undefined && JRA_COURSES.has(r.course));
+
 function cacheFresh(c, horse) {
   if (!c || !Array.isArray(c.races)) return false;
+  if (needsStatusBackfill(c.races)) return false;
   if (c.listingLastRace !== horse.lastRace) return false;
   const ageDays = (Date.now() - Date.parse(c.fetchedAt)) / 86400000;
   return ageDays < SELF.refreshDays;

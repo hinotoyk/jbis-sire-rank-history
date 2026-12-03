@@ -89,6 +89,9 @@ export function aggregate(horses, win) {
       if (!inWindow(r.date, win)) continue;
       anyVenue += r.prize;
       if (!JRA_COURSES.has(r.course)) continue; // 地方/海外不计入中央榜
+      // 官方榜口径：出走回数统计「中止」，不统计「除外」「取消」（这两类是未实际出走）。
+      // 与官方对齐后，本模块的 runs 即为可校验量，diff.starts 才不会被虚增行抵掉。
+      if (r.status === "除外" || r.status === "取消") continue;
       central += r.prize;
       t.runs++;
       if (sex) sex.runs++;
@@ -125,7 +128,8 @@ export function aggregate(horses, win) {
             }
           } else if (r.rank === 2) c.r2 += 1;
           else if (r.rank === 3) c.r3 += 1;
-          // 着外（4着及以后 / 中止 / 取消 / 除外）：不单独存，前端用 runs 减出来
+          // 着外（4着及以后 / 中止）：不单独存，前端用 runs 减出来。
+          // 除外/取消 已在循环开头跳过，不进入任何计数（与官方榜回数口径一致）。
 
           const hc = (horseCell[k] ||= { prize: 0, runs: 0, wins: 0, gradedWins: 0 });
           hc.prize += r.prize;

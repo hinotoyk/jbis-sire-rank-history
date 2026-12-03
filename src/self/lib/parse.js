@@ -74,12 +74,19 @@ export function parseRecordCsv(text) {
     const c = splitCsvLine(lines[i]);
     if (c.length < 19) continue;
     const pm = (c[17] || "").match(/([\d,]+\.?\d*)/);
+    const rankRaw = (c[4] || "").trim();
+    const rank = parseInt(rankRaw, 10);
+    // 着顺为 "**" 的行：第 19 列（1着馬）会写「除外」「取消」「中止」。
+    // 官方榜的出走回数统计中止、不统计除外/取消，所以要保留这个标记供聚合层区分。
+    const mark = (c[18] || "").trim();
+    const status = Number.isFinite(rank) ? null : ["除外", "取消", "中止"].find((s) => mark.includes(s)) || null;
     races.push({
       date: (c[0] || "").trim().replace(/\./g, "-"),
       course: (c[1] || "").trim(),
       race: (c[2] || "").trim(),
       grade: (c[3] || "").trim(),
-      rank: parseInt(c[4], 10) || null,
+      rank: Number.isFinite(rank) ? rank : null,
+      status, // null = 正常完走或普通着顺
       surface: (c[5] || "").trim(), // 芝 / ダ / 障
       distance: (c[6] || "").trim(),
       prize: pm ? parseFloat(pm[1].replace(/,/g, "")) : 0,
