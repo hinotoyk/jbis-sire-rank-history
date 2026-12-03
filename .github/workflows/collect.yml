@@ -45,20 +45,22 @@ jobs:
       # 拆成两个 workflow 会并发 push 同一个分支、抢同一个 pages environment。
       # 缓存（成绩 CSV / 产驹一覧，约 12MB）不入库，用 actions/cache 在 run 之间传递；
       # restore-keys 前缀匹配让每次都能拿到上一次的缓存（cache 条目本身不可变）。
+      # 缓存 key 用 v2 前缀：v1 时代的缓存少了 55 匹漏抓产驹，回数/头数会比官方少
+      # 116 回 / 55 头，且增量模式下再也不会被补抓（官方值没变），必须强制换代。
       - name: Restore self cache
         id: selfcache
         uses: actions/cache@v4
         with:
           path: data-self/cache
-          key: self-cache-${{ github.run_id }}
+          key: self-cache-v2-${{ github.run_id }}
           restore-keys: |
-            self-cache-
+            self-cache-v2-
 
-      # 冷启动兜底：cache 完全未命中时，从 release 拉一份种子（约 570KB）解压到 data-self/cache。
+      # 冷启动兜底：cache 完全未命中时，从 release 拉一份种子（约 574KB）解压到 data-self/cache。
       # 没有它，一次冷跑要 4643 次请求、被 403 限速拖到 10 小时以上，必然超时且超时后
       # cache 的 post 步骤不执行（实测：取消/超时只会跑 checkout 的 Post job cleanup），什么都留不下。
       # 种子只是引导：命中后 CI 自己会保存带 run_id 的新 cache，后续不再回落到这里。
-      # 注意 SELF.refreshDays=3 —— 种子里的成绩 CSV 超过 3 天会被逐匹重抓而失效。
+      # v2 起种子已与官方逐匹对齐（回数/头数/賞金/勝利/重賞 五项全 0 误差）。
       - name: Seed self cache (cold start)
         run: |
           mkdir -p data-self/cache
@@ -68,7 +70,7 @@ jobs:
             exit 0
           fi
           if curl -fsSL --retry 3 -o /tmp/self-cache-seed.tar.gz \
-              "${{ github.server_url }}/${{ github.repository }}/releases/download/self-cache-seed-v1/self-cache-seed.tar.gz"; then
+              "${{ github.server_url }}/${{ github.repository }}/releases/download/self-cache-seed-v2/self-cache-seed-v2.tar.gz"; then
             tar xzf /tmp/self-cache-seed.tar.gz -C data-self/cache
             echo "seeded $(find data-self/cache -name '*.json' | wc -l) cache files"
           else

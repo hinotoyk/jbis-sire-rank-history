@@ -228,6 +228,9 @@ function reusableOffline(o) {
   if (officialSig(p.official) !== officialSig(officialOf(o))) return false;
   const c = p.cells?.["overall|overall"];
   if (!c) return false;
+  // 缓存本身必须还在：否则「复用」会读成空成绩，把整头种马算成 0 却仍标记为一致。
+  // 缓存目录整体丢失时这一条会把所有种马都退回正常抓取。
+  if (!fs.existsSync(progenyCachePath(o.sire.id))) return false;
   return c.runs === (o.starts || 0) && c.runners === (o.runners || 0);
 }
 const partial = loadPartial();
@@ -268,13 +271,20 @@ for (const o of targets) {
     // 出走过的产驹都要取成绩：0 赏金马不影响赏金聚合，但直接决定「出走 回/頭」两列，
     // 只抓有赏金的会把这列系统性低估（实测漏掉约 18% 的产驹、少算约 1/4 的出走回数）。
     // 完全没出走的（lastRace 为空）不必抓——2 歳赛季还没出场，成绩页必然空。
-    const toFetch = progeny.rows.filter((h) => h.prize > 0 || h.lastRace);
+    //
+    // reuse（官方值未变）时不能再用这个条件筛：补抓回来的马恰好都是
+    // 「0 赏金 + 前走为空」，一筛就被排除，缓存里的成绩永远进不了榜单。
+    // 此时改为遍历全部产驹——有缓存就用，没缓存说明确实没跑，按空成绩处理。
+    const toFetch = reuse
+      ? progeny.rows
+      : progeny.rows.filter((h) => h.prize > 0 || h.lastRace);
     await mapLimit(toFetch, SELF.maxConcurrent, async (h) => {
       const c = loadCache(h.id);
       if (!opt.refresh && cacheFresh(c, h, reuse)) {
         h.races = c.races;
         return;
       }
+      if (reuse) { h.races = []; return; } // 官方值未变 + 无缓存 ⇒ 这匹马确实没出走
       try {
         h.races = await fetchRecord(h);
         recFetched++;
