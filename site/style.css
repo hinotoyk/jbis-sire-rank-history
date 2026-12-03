@@ -621,18 +621,19 @@ body.self-view #rank-table td:nth-child(16) { max-width: none; }
 .drill-table th {
   position: sticky; top: 0; z-index: 1;
   background: var(--card);
-  text-align: left; font-weight: 600; color: var(--muted);
+  text-align: center; font-weight: 600; color: var(--muted);
   padding: 8px 6px; border-bottom: 1px solid var(--line); white-space: nowrap;
 }
 .drill-table td {
   padding: 7px 6px;
   border-bottom: 1px solid var(--line-soft);
   color: var(--ink); vertical-align: middle;
+  text-align: center;
 }
 .drill-table th.dl, .drill-table td.dl {
   max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.drill-table th.dr, .drill-table td.num { text-align: right; white-space: nowrap; }
+.drill-table th.dr, .drill-table td.num { text-align: center; white-space: nowrap; }
 /* 1着行置顶并高亮：一眼看出「谁赢了什么」 */
 .drill-table tr.win td { background: var(--accent-soft); font-weight: 600; }
 .drill-table .g {
