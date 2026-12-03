@@ -23,7 +23,7 @@ import { parseRows, parseProgenyRows, progenyPageCount, parseRecordCsv } from ".
 // 聚合/装配走共享模块：与 recalc.js 同一个出口，避免「日常采集」与「离线重算」口径分叉
 import { aggregate } from "./lib/aggregate.js";
 import { assemble, buildRaceDetails } from "./lib/rebuild.js";
-import { writeSnapshot } from "./lib/snapshot.js";
+import { writeSnapshot, readSnapshot, listSnapshotDates } from "./lib/snapshot.js";
 
 // ---------- 参数 ----------
 const opt = { limit: Infinity, resume: false, refresh: false, recalc: false, year: null };
@@ -92,11 +92,13 @@ async function fetchRanking() {
 // 当天缓存：产驹一覧只在有马出走后变化，续跑/重跑不必重抓（省 ~270 次请求）
 const progenyCachePath = (sireId) => path.join(PATHS.cache, `progeny-${sireId}-${birthYear}.json`);
 
-async function fetchProgeny(sire) {
+async function fetchProgeny(sire, reuseCache = false) {
   if (!opt.refresh) {
     try {
       const c = JSON.parse(fs.readFileSync(progenyCachePath(sire.id), "utf8"));
-      if (c.date === now.date && Array.isArray(c.rows)) return { rows: c.rows, pages: c.pages, cached: true };
+      // reuseCache：官方值未变 → 产驹清单一字未动，跨日也照用（增量模式的核心）
+      if (Array.isArray(c.rows) && (reuseCache || c.date === now.date))
+        return { rows: c.rows, pages: c.pages, cached: true };
     } catch { /* 无缓存 */ }
   }
   const base =
@@ -136,9 +138,12 @@ function loadCache(id) {
 const needsStatusBackfill = (races) =>
   (races || []).some((r) => r.rank === null && r.status === undefined && JRA_COURSES.has(r.course));
 
-function cacheFresh(c, horse) {
+function cacheFresh(c, horse, trust = false) {
   if (!c || !Array.isArray(c.races)) return false;
   if (needsStatusBackfill(c.races)) return false;
+  // trust：官方值未变，说明该种马没有新出走，缓存就是最新——不再看前走日期与保鲜期。
+  // 前走日期本身不可靠（会滞后或恒空），正常情况下只能当「有变化」的提示，不能当唯一依据。
+  if (trust) return true;
   if (c.listingLastRace !== horse.lastRace) return false;
   const ageDays = (Date.now() - Date.parse(c.fetchedAt)) / 86400000;
   return ageDays < SELF.refreshDays;
@@ -185,6 +190,46 @@ const ranking = await fetchRankingWithWait();
 console.log(`[self] 官方榜单 ${ranking.total} 頭（${ranking.pages} 页）`);
 
 const targets = ranking.rows.slice(0, Number.isFinite(opt.limit) ? opt.limit : undefined);
+
+// ---------- 增量判定：官方值一日未变，该种马就一次请求都不发 ----------
+// 依据：产驹一覧只在「该种马有新马出走」时变化，而新出走必然改动官方榜的
+// 出走回数/頭数/勝利/賞金。所以官方这几个值同日相同 ⇒ 产驹清单与成绩都无需重抓。
+// 效果：无赛日 = 0 次请求（只剩榜单本身 3 页）；赛日只处理真正变化的种马。
+const SIG_FIELDS = [
+  "starts", "runners", "wins", "winners",
+  "gradedWins", "gradedWinners", "prizeOverall", "prizeGraded",
+];
+const officialSig = (o) => SIG_FIELDS.map((k) => o?.[k] ?? "").join("|");
+
+function loadPrevSnapshot(dir, beforeDate) {
+  if (!fs.existsSync(dir)) return null;
+  const years = fs.readdirSync(dir).filter((n) => /^\d{4}$/.test(n)).sort().reverse();
+  for (const y of years) {
+    const dates = listSnapshotDates(path.join(dir, y)).filter((d) => d < beforeDate);
+    if (!dates.length) continue;
+    const d = dates[dates.length - 1];
+    const snap = readSnapshot(path.join(dir, y), d);
+    if (snap?.rows) return { date: d, snap };
+  }
+  return null;
+}
+
+const prev = opt.recalc ? null : loadPrevSnapshot(PATHS.data, now.date);
+const prevRows = new Map((prev?.snap?.rows || []).map((r) => [r.sire.id, r]));
+if (prev) console.log(`[self] 增量基准 ${prev.date}：${prevRows.size} 頭`);
+else console.log("[self] 无上份快照可比，本轮按全量处理");
+
+// 可复用条件：官方值一字未变，且上份快照里该种马本来就和官方对得上。
+// 后者是兜底——若上次还差着，说明本地漏了马，绝不能信缓存，要重抓一遍。
+function reusableOffline(o) {
+  if (opt.refresh || !prev) return false;
+  const p = prevRows.get(o.sire.id);
+  if (!p) return false;
+  if (officialSig(p.official) !== officialSig(officialOf(o))) return false;
+  const c = p.cells?.["overall|overall"];
+  if (!c) return false;
+  return c.runs === (o.starts || 0) && c.runners === (o.runners || 0);
+}
 const partial = loadPartial();
 // incomplete（成绩页抓取失败）的行不能进完成集，否则续跑会永远跳过它
 // --recalc：忽略完成集，全量按当前口径重放。成绩页/产驹页都走缓存，正常不产生网络请求，
@@ -200,6 +245,7 @@ const items = [];     // 参与装配的種馬（有产驹成绩，最终 cells/
 const carried = [];   // 无法重算的行：断点续跑跳过的、抓取失败/incomplete 的，原样保留
 const startedAt = Date.now();
 let i = 0;
+let reusedSires = 0;  // 官方值未变、整头跳过网络请求的种马数
 
 for (const o of targets) {
   i++;
@@ -211,11 +257,13 @@ for (const o of targets) {
   }
 
   const t0 = Date.now();
+  const reuse = reusableOffline(o);
+  if (reuse) reusedSires++;
   let progeny = { rows: [], pages: 0 };
   let recFetched = 0;
   const recFailed = [];
   try {
-    progeny = await fetchProgeny(o.sire);
+    progeny = await fetchProgeny(o.sire, reuse);
 
     // 出走过的产驹都要取成绩：0 赏金马不影响赏金聚合，但直接决定「出走 回/頭」两列，
     // 只抓有赏金的会把这列系统性低估（实测漏掉约 18% 的产驹、少算约 1/4 的出走回数）。
@@ -223,7 +271,7 @@ for (const o of targets) {
     const toFetch = progeny.rows.filter((h) => h.prize > 0 || h.lastRace);
     await mapLimit(toFetch, SELF.maxConcurrent, async (h) => {
       const c = loadCache(h.id);
-      if (!opt.refresh && cacheFresh(c, h)) {
+      if (!opt.refresh && cacheFresh(c, h, reuse)) {
         h.races = c.races;
         return;
       }
@@ -413,6 +461,7 @@ console.log(`种马 ${valid.length} 頭（未完成 ${pending.length}）| 官方
 console.log(`逐匹完全一致 ${snapshot.totals.exactSires}/${valid.length}`);
 console.log(`牡 ${sexTotals["牡"].share}% / 牝 ${sexTotals["牝"].share}% （セ ${sexTotals["セ"].prizeCentral} 万）`);
 console.log(`请求 ${fetcher.stats.total} 次（ok ${fetcher.stats.ok} / err ${fetcher.stats.err} / 403 ${fetcher.stats.blocked}），耗时 ${snapshot.requests.elapsedSec}s`);
+console.log(`增量跳过 ${reusedSires}/${targets.length} 頭（官方值未变化，直接复用缓存）`);
 console.log(`快照 -> ${P.snapshot}`);
 
 // ---------- 工具 ----------
