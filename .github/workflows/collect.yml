@@ -47,11 +47,15 @@ jobs:
       # restore-keys 前缀匹配让每次都能拿到上一次的缓存（cache 条目本身不可变）。
       # 缓存 key 用 v2 前缀：v1 时代的缓存少了 55 匹漏抓产驹，回数/头数会比官方少
       # 116 回 / 55 头，且增量模式下再也不会被补抓（官方值没变），必须强制换代。
+      # data-self/.run（断点文件 2026-12-07 起）一并缓存：采集被取消/超时后，
+      # 下一次 run 带 --resume 就能接着跑，不必从第 1 头重来。
       - name: Restore self cache
         id: selfcache
         uses: actions/cache@v4
         with:
-          path: data-self/cache
+          path: |
+            data-self/cache
+            data-self/.run
           key: self-cache-v2-${{ github.run_id }}
           restore-keys: |
             self-cache-v2-
@@ -77,8 +81,13 @@ jobs:
             echo "::warning::种子下载失败，本次按冷启动跑（很可能超时）"
           fi
 
+      # --resume：从 data-self/.run/<date>.partial.json 接着跑（按日期校验，跨日自动作废）。
+      # 步骤级 timeout 必须小于 job 的 350 分钟：让超时发生在步骤级，job 才能继续走到
+      # 「Post Restore self cache」把断点存回 cache；否则整个 job 被判超时，post 步骤不执行，
+      # 进度一样全丢（手动取消同样救不回，取消只会跑 checkout 的 Post cleanup）。
       - name: Collect self snapshots
-        run: node src/self/collect.js
+        run: node src/self/collect.js --resume
+        timeout-minutes: 300
         continue-on-error: true # 自算失败时沿用上一份快照，自算 tab 不消失，官方榜照常发布
 
       - name: Build site
