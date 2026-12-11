@@ -92,14 +92,22 @@ async function fetchRanking() {
 // 当天缓存：产驹一覧只在有马出走后变化，续跑/重跑不必重抓（省 ~270 次请求）
 const progenyCachePath = (sireId) => path.join(PATHS.cache, `progeny-${sireId}-${birthYear}.json`);
 
+// 产驹缓存只读入口：复用判定与增量抓取都靠它，避免每处各写一遍 JSON.parse
+function readProgenyCache(sireId) {
+  try {
+    const c = JSON.parse(fs.readFileSync(progenyCachePath(sireId), "utf8"));
+    return Array.isArray(c.rows) ? c : null;
+  } catch {
+    return null;
+  }
+}
+
 async function fetchProgeny(sire, reuseCache = false) {
   if (!opt.refresh) {
-    try {
-      const c = JSON.parse(fs.readFileSync(progenyCachePath(sire.id), "utf8"));
-      // reuseCache：官方值未变 → 产驹清单一字未动，跨日也照用（增量模式的核心）
-      if (Array.isArray(c.rows) && (reuseCache || c.date === now.date))
-        return { rows: c.rows, pages: c.pages, cached: true };
-    } catch { /* 无缓存 */ }
+    const c = readProgenyCache(sire.id);
+    // reuseCache：官方值未变 → 产驹清单一字未动，跨日也照用（增量模式的核心）
+    if (c && (reuseCache || c.date === now.date))
+      return { rows: c.rows, pages: c.pages, cached: true };
   }
   const base =
     `https://www.jbis.or.jp/horse/${sire.id}/sire/progeny/` +
@@ -219,8 +227,17 @@ const prevRows = new Map((prev?.snap?.rows || []).map((r) => [r.sire.id, r]));
 if (prev) console.log(`[self] 增量基准 ${prev.date}：${prevRows.size} 頭`);
 else console.log("[self] 无上份快照可比，本轮按全量处理");
 
-// 可复用条件：官方值一字未变，且上份快照里该种马本来就和官方对得上。
-// 后者是兜底——若上次还差着，说明本地漏了马，绝不能信缓存，要重抓一遍。
+// 可复用条件（2026-12-11 事故后重写）
+//
+// 官方那 8 项数值一字未变 ⇒ 该种马没有新马出走 ⇒ 产驹清单一字未动 ⇒ 已有的成绩缓存就是最新结果。
+// 旧实现在此之上又要求「自算回数/头数与官方逐项相等」，但自算口径本就更窄
+// （官方含地方/海外出走与障害，见 caveats），永远不可能相等 —— 实测 12-10 有 37 头因此
+// 被判不可复用，每天都要重抓产驹一覧。2026-12-11 的网络抖动恰好砸在这约 40 次请求上，
+// 排名最前的 9 头（含官方 #1 エフフォーリア）全部 60s 超时 → 整头被丢弃。
+//
+// 现在只保留「真的不能复用」的三类判据：缓存缺失、产驹清单比上份快照缩水（上次就漏抓，
+// 即 v1 缓存少 55 匹那类）、自算值反超官方（聚合口径炸了，例如同一场重复计）。
+// 「自算 < 官方」是口径差，不是异常，不再阻断复用。
 function reusableOffline(o) {
   if (opt.refresh || !prev) return false;
   const p = prevRows.get(o.sire.id);
@@ -230,8 +247,31 @@ function reusableOffline(o) {
   if (!c) return false;
   // 缓存本身必须还在：否则「复用」会读成空成绩，把整头种马算成 0 却仍标记为一致。
   // 缓存目录整体丢失时这一条会把所有种马都退回正常抓取。
-  if (!fs.existsSync(progenyCachePath(o.sire.id))) return false;
-  return c.runs === (o.starts || 0) && c.runners === (o.runners || 0);
+  const cached = readProgenyCache(o.sire.id);
+  if (!cached) return false;
+  // 产驹清单不得比上份快照缩水（官方值未变时正常应完全相等）
+  if (cached.rows.length < (p.progeny?.total ?? 0)) return false;
+  // 自算值只能「小于等于官方」；反超即口径异常，退回重抓
+  if ((c.runs || 0) > (o.starts || 0) || (c.runners || 0) > (o.runners || 0)) return false;
+  if ((c.prizeCentral || 0) > (o.prizeOverall || 0) + 0.5) return false;
+  return true;
+}
+
+// 抓取失败时的降级：有上一份快照的完整行就原样沿用，没有才记为 pending。
+// 2026-12-11 教训：整头丢弃会让榜少行、所有顺位前移（官方 #1 都消失），
+// 而 totals 只对留下的行求和 → diff 仍是 0，谁也发现不了。留行 + 标记远比缺行安全。
+function carryPrev(o, reason) {
+  const p = prevRows.get(o.sire.id);
+  if (!p || !p.self || !p.cells) return null;
+  const row = JSON.parse(JSON.stringify(p));
+  // 官方列换成当日值：沿用的是「自算」，官方那一列没有理由跟着变旧。
+  // diff 也按当日官方重算 —— 否则哪天官方值变了、这一头又恰好抓失败，
+  // exactSires 会拿昨天的 diff 说「0 误差」，又把问题藏起来。
+  row.official = officialOf(o);
+  const diff = +(row.self.prizeCentral - (o.prizeOverall || 0)).toFixed(1);
+  row.diff = { prize: diff, exact: Math.abs(diff) < 1, stale: true };
+  row.stale = { from: prev.date, reason, at: now.capturedAt };
+  return row;
 }
 const partial = loadPartial();
 // incomplete（成绩页抓取失败）的行不能进完成集，否则续跑会永远跳过它
@@ -260,13 +300,25 @@ for (const o of targets) {
   }
 
   const t0 = Date.now();
-  const reuse = reusableOffline(o);
-  if (reuse) reusedSires++;
+  let reuse = reusableOffline(o);
   let progeny = { rows: [], pages: 0 };
   let recFetched = 0;
   const recFailed = [];
   try {
     progeny = await fetchProgeny(o.sire, reuse);
+
+    // 复用路径把「官方值未变 + 无成绩缓存」当成没出走（races=[]）。缓存被裁掉/丢失时
+    // 这会把整头种马静默算小，所以复用前先验证：凡有赏金或有前走日期的产驹都必须有缓存，
+    // 缺一个就退回常规抓取（官方值没变，重抓的也只是这一头，成本可控）。
+    if (reuse) {
+      const lacking = progeny.rows.filter((h) => (h.prize > 0 || h.lastRace) && !fs.existsSync(cachePath(h.id)));
+      if (lacking.length) {
+        console.log(`  ~ ${o.sire.name} 复用前提不成立（${lacking.length} 匹缺成绩缓存），改走常规抓取`);
+        reuse = false;
+      } else {
+        reusedSires++;
+      }
+    }
 
     // 出走过的产驹都要取成绩：0 赏金马不影响赏金聚合，但直接决定「出走 回/頭」两列，
     // 只抓有赏金的会把这列系统性低估（实测漏掉约 18% 的产驹、少算约 1/4 的出走回数）。
@@ -300,17 +352,25 @@ for (const o of targets) {
       }
     });
 
-    // 有抓取失败 → 该种马标记 incomplete：不写进断点完成集，下次 --resume 重算
+    // 有抓取失败 → 优先沿用上份快照的完整行（值是真值，只是日期旧，标 stale）；
+    // 上份也没有才标记 incomplete：不写进断点完成集，下次 --resume 重算
     if (recFailed.length) {
-      const inc = {
-        sire: { id: o.sire.id, name: o.sire.name },
-        official: officialOf(o),
-        self: null, diff: null, bySex: null,
-        incomplete: { recordsFailed: recFailed.length, horses: recFailed.slice(0, 10) },
-      };
-      rows.push(inc);
-      carried.push(inc); // 成绩不全，不进装配（否则会被当成完整数据算进榜）
-      console.log(`[${i}/${targets.length}] ⚠ ${o.sire.name} 成绩失败 ${recFailed.length} 匹，留待续跑`);
+      const carry = carryPrev(o, `成绩抓取失败 ${recFailed.length} 匹：${recFailed.slice(0, 5).join("、")}`);
+      if (carry) {
+        rows.push(carry);
+        carried.push(carry);
+        console.log(`[${i}/${targets.length}] ↺ ${o.sire.name} 成绩失败 ${recFailed.length} 匹 → 沿用 ${prev.date} 完整值（不丢行）`);
+      } else {
+        const inc = {
+          sire: { id: o.sire.id, name: o.sire.name },
+          official: officialOf(o),
+          self: null, diff: null, bySex: null,
+          incomplete: { recordsFailed: recFailed.length, horses: recFailed.slice(0, 10) },
+        };
+        rows.push(inc);
+        carried.push(inc); // 成绩不全，不进装配（否则会被当成完整数据算进榜）
+        console.log(`[${i}/${targets.length}] ⚠ ${o.sire.name} 成绩失败 ${recFailed.length} 匹，留待续跑`);
+      }
       if (i % 5 === 0 || i === targets.length) savePartial({ date: now.date, boardYear, rows });
       continue;
     }
@@ -355,13 +415,20 @@ for (const o of targets) {
     );
   } catch (e) {
     console.log(`[${i}/${targets.length}] ! ${o.sire.name} 失败: ${e.message}`);
-    const err = {
-      sire: { id: o.sire.id, name: o.sire.name },
-      official: officialOf(o),
-      self: null, diff: null, bySex: null, error: String(e.message || e),
-    };
-    rows.push(err);
-    carried.push(err);
+    const carry = carryPrev(o, `产驹页抓取失败：${String(e.message || e)}`);
+    if (carry) {
+      rows.push(carry);
+      carried.push(carry);
+      console.log(`[${i}/${targets.length}] ↺ ${o.sire.name} 沿用 ${prev.date} 完整值（不丢行）`);
+    } else {
+      const err = {
+        sire: { id: o.sire.id, name: o.sire.name },
+        official: officialOf(o),
+        self: null, diff: null, bySex: null, error: String(e.message || e),
+      };
+      rows.push(err);
+      carried.push(err);
+    }
   }
 
   if (i % 5 === 0 || i === targets.length) savePartial({ date: now.date, boardYear, rows });
@@ -379,8 +446,12 @@ valid.sort((a, b) => b.self.prizeCentral - a.self.prizeCentral);
 valid.forEach((r, k) => (r.selfRank = k + 1));
 
 const sum = (arr, f) => +arr.reduce((a, x) => a + (f(x) || 0), 0).toFixed(1);
-const officialPrize = sum(valid, (r) => r.official.prizeOverall);
+// 官方合计必须按「官方全榜」求和，不能只对入榜行求和：
+// 只对入榜行求和时，缺一头就等于官方值也缺一块 → diff 恒为 0、「逐匹 0 误差」自我印证，
+// 缺失永远查不出来。2026-12-11 就是这样丢了 9 头、166,420 万，而 diff 仍然是 0。
+const officialPrize = +ranking.rows.reduce((a, o) => a + (o.prizeOverall || 0), 0).toFixed(1);
 const selfPrize = sum(valid, (r) => r.self.prizeCentral);
+const staleRows = valid.filter((r) => r.stale);
 
 const sexTotals = Object.fromEntries(SEX_KEYS.map((s) => {
   const p = sum(valid, (r) => r.bySex[s].prizeCentral);
@@ -416,6 +487,11 @@ const snapshot = {
   },
   totals: {
     sires: valid.length,
+    // 官方榜条目数 vs 实际入榜数：不等就是「缺行」，必须能一眼看出来（旧版只看 pending，
+    // 而 pending 只会因为「连上份快照都没有」才产生，正常日子里它永远是 0）
+    expectedSires: ranking.total,
+    missingSires: ranking.total - valid.length,
+    staleSires: staleRows.length,
     officialPrize,
     selfPrizeCentral: selfPrize,
     diff: +(selfPrize - officialPrize).toFixed(1),
@@ -433,8 +509,12 @@ const snapshot = {
       ? Object.fromEntries(Object.entries(built.windows).map(([k, w]) => [k, { ...w }]))
       : {},
   },
-  status: pending.length ? "partial" : "complete",
+  // partial 的判据不再只看 pending，而是「入榜行数是否等于官方榜条目数」：
+  // 缺行是必须能被下游（前端 / CI 校验 / 人眼）发现的事实。
+  status: pending.length || valid.length !== ranking.total ? "partial" : "complete",
   pending: pending.map((r) => ({ sire: r.sire, reason: r.incomplete ? `records failed: ${r.incomplete.recordsFailed}` : r.error })),
+  // 沿用前日值的种马（抓取失败但保留了行）：值是真值、日期旧，前端与巡检都要能报出来
+  stale: staleRows.map((r) => ({ sire: r.sire, from: r.stale.from, reason: r.stale.reason })),
   rows: valid,
   requests: {
     total: fetcher.stats.total, ok: fetcher.stats.ok, err: fetcher.stats.err,
@@ -460,14 +540,24 @@ fs.writeFileSync(P.progress, JSON.stringify({
   requests: fetcher.stats.total, elapsedSec: snapshot.requests.elapsedSec,
   updatedAt: new Date().toISOString(),
 }, null, 2));
-if (pending.length) {
-  console.log(`\n[!] 未完成 ${pending.length} 頭（成绩页抓取失败），已保留断点，请用 --resume 续跑`);
+// 只要没凑满官方条目数就保留断点（旧版只看 pending，而有了「沿用前日值」的降级后
+// pending 可能为 0 却仍然缺行 —— 那就成了既没补齐、又把断点删了）
+if (snapshot.status === "partial") {
+  console.log(`\n[!] status=partial：入榜 ${valid.length}/${ranking.total} 頭，已保留断点，请用 --resume 续跑`);
 } else if (fs.existsSync(P.partial)) {
   fs.rmSync(P.partial);
 }
 
 console.log("\n=== 汇总 ===");
-console.log(`种马 ${valid.length} 頭（未完成 ${pending.length}）| 官方合计 ${officialPrize.toFixed(1)} 万 | 自算 ${selfPrize.toFixed(1)} 万 | 差 ${(selfPrize - officialPrize).toFixed(1)} 万 (${snapshot.totals.diffRate}%)`);
+console.log(`种马 ${valid.length}/${ranking.total} 頭（缺 ${ranking.total - valid.length} / 沿用前日 ${staleRows.length}）| 官方合计 ${officialPrize.toFixed(1)} 万 | 自算 ${selfPrize.toFixed(1)} 万 | 差 ${(selfPrize - officialPrize).toFixed(1)} 万 (${snapshot.totals.diffRate}%)`);
+if (valid.length !== ranking.total) {
+  console.log(`[!] 入榜 ${valid.length} 頭少于官方 ${ranking.total} 頭 —— 快照已标记 status=partial，前端会显示缺失提示`);
+  for (const r of pending) console.log(`    缺：${r.sire.name}`);
+}
+if (staleRows.length) {
+  console.log(`[!] ${staleRows.length} 頭沿用前日完整值（抓取失败已降级，不丢行）：${staleRows.map((r) => r.sire.name).join("、")}`);
+}
+
 console.log(`逐匹完全一致 ${snapshot.totals.exactSires}/${valid.length}`);
 console.log(`牡 ${sexTotals["牡"].share}% / 牝 ${sexTotals["牝"].share}% （セ ${sexTotals["セ"].prizeCentral} 万）`);
 console.log(`请求 ${fetcher.stats.total} 次（ok ${fetcher.stats.ok} / err ${fetcher.stats.err} / 403 ${fetcher.stats.blocked}），耗时 ${snapshot.requests.elapsedSec}s`);

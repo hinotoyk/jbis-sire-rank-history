@@ -25,7 +25,14 @@ const totOff = rows.reduce((a, r) => a + (r.official.prizeOverall || 0), 0);
 const L = [];
 L.push(`# 自算快照 ${S.date}（${S.name}）`);
 L.push("");
-L.push(`- 状态：**${S.status}**${S.pending?.length ? `（未完成 ${S.pending.length} 頭）` : ""}`);
+// 缺口要写在摘要第一行：缺行（pending）与沿用前日值（stale）是两种不同的问题，
+// 旧摘要只报 pending，而 2026-12-11 的 9 头恰好是 pending —— 但只要有降级兜底，
+// pending 会变成 0 而 stale 非 0，只报 pending 就又看不出来了。
+const gaps = [];
+if (S.pending?.length) gaps.push(`缺失 ${S.pending.length} 頭`);
+if (S.stale?.length) gaps.push(`沿用前日値 ${S.stale.length} 頭`);
+if (S.totals?.missingSires > 0) gaps.push(`入榜少 ${S.totals.missingSires} 頭`);
+L.push(`- 状态：**${S.status}**${gaps.length ? `（${gaps.join("・")}）` : ""}`);
 L.push(`- 集計年度 ${S.boardYear} / 出生年 ${S.birthYear} / 种马 ${rows.length} 頭 / 产驹 ${n(S.totals.progenyRows, 0)} 匹`);
 L.push(`- 请求 ${S.requests.total} 次（403 命中 ${S.requests.blocked403} 次），耗时 ${(S.requests.elapsedSec / 60).toFixed(1)} 分钟`);
 L.push("");

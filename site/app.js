@@ -507,7 +507,26 @@ function applySelfBoard(board) {
   document.body.classList.add("self-view"); // 打开自算专属列（戦績/勝馬率/平均勝距）
   renderMeta();
   // 只在这一行加「自算」前缀：版式与官方榜一致，但要能看出数据来源不同
-  $("#meta").textContent = `自算 · ${board.year} 年 · ${board.date} 更新 ｜ 全 ${board.total} 頭`;
+  const metaEl = $("#meta");
+  metaEl.textContent = `自算 · ${board.year} 年 · ${board.date} 更新 ｜ 全 ${board.total} 頭`;
+  metaEl.title = "";
+  // 数据完整性告警：缺行/沿用前日值必须在页面上直说。
+  // 2026-12-11 事故复盘：9 头种马（含官方第 1 位的 エフフォーリア）因产驹页超时被整头丢弃，
+  // 快照 totals 只在这 242 行上求和 → diff 仍是 0、exact 242/242，页面看不出任何异常，
+  // 用户只能靠自己发现排名变了。所以缺失信息随产物下发，这里渲染成告警。
+  const miss = board.self?.missing;
+  const gaps = [];
+  if (miss?.expected && miss.actual < miss.expected) gaps.push(`欠 ${miss.expected - miss.actual} 頭`);
+  if (miss?.stale?.length) gaps.push(`沿用前日値 ${miss.stale.length} 頭`);
+  if (!gaps.length && board.self?.status && board.self.status !== "complete") gaps.push(board.self.status);
+  if (gaps.length) {
+    const sp = document.createElement("span");
+    sp.className = "warn";
+    sp.textContent = ` ｜ ⚠ ${gaps.join("・")}`;
+    metaEl.appendChild(sp);
+    const names = [...(miss?.sires || []), ...(miss?.stale || [])].map((s) => s.name);
+    metaEl.title = names.length ? `本期数据不完整：${names.join("、")}` : "本期数据不完整";
+  }
   $("#th-aei").title = "AEI（産駒の獲得収入指数）：整榜口径，JBIS 不提供按 場/性 拆分";
   // 「出走」列在按格视图下偏窄：自算只抓了有赏金的产驹成绩（0 赏金马对赏金无贡献，抓了是空转），
   // 所以这些马的出走没被计入。合計・合計 用官方值不受影响。勝利/重賞 不受影响（赢了必有赏金）。

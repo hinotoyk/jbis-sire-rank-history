@@ -7,6 +7,7 @@
   "scripts": {
     "collect": "node src/collect.js",
     "self": "node src/self/collect.js",
+    "verify:self": "node src/self/verify.js",
     "build": "node src/build-site.js",
     "serve": "node src/server.js",
     "start": "node src/collect.js && node src/build-site.js && node src/server.js"

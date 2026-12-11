@@ -68,6 +68,7 @@ export function createFetcher({
     stats.byPurpose[key] = (stats.byPurpose[key] || 0) + 1;
 
     let lastErr;
+    let timeouts = 0; // 同一 URL 连续超时次数：JBIS 边节点偶发「不应答」，硬重试 7 次会把一头种马拖成 8 分钟
     for (let attempt = 0; attempt <= retries; attempt++) {
       await acquire();
       const t0 = Date.now();
@@ -114,7 +115,17 @@ export function createFetcher({
         rel();
         note(false);
         lastErr = e;
+        const timedOut = e?.name === "AbortError" || /aborted|timeout/i.test(String(e?.message || e));
         log({ seq: n, ts: new Date().toISOString(), purpose, url, status: "ERR", error: String(e.message || e), ms: Date.now() - t0, attempt });
+        // 超时是「对面不应答」，重试同一个 URL 往往还是不应答：
+        // 2026-12-11 一头种马被 7 次 × 60s 拖成 8 分钟，整榜累计 147 分钟，
+        // 期间 9 头（含官方 #1）全被丢弃。现在同 URL 连续 2 次超时就放弃，
+        // 交给上层的「沿用上一日完整值」兜底 —— 尽快失败比慢慢失败安全得多。
+        if (timedOut && ++timeouts >= 2) {
+          log({ seq: n, ts: new Date().toISOString(), purpose, url, status: "GIVEUP", note: "连续 2 次超时，放弃重试", ms: Date.now() - t0 });
+          break;
+        }
+        if (!timedOut) timeouts = 0;
         if (attempt < retries) await sleep(1500 * 2 ** attempt);
       }
     }

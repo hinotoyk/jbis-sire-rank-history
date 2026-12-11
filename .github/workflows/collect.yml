@@ -90,6 +90,25 @@ jobs:
         timeout-minutes: 300
         continue-on-error: true # 自算失败时沿用上一份快照，自算 tab 不消失，官方榜照常发布
 
+      # 自检：入榜头数必须等于官方榜条目数（与官方榜做集合比对，而不是只看 totals 是否自洽）。
+      # 2026-12-11 就是整 9 头丢失而 diff 仍为 0、无人发现；这个脚本会在 Actions 里打红字 annotation。
+      # 不阻断发布：partial 也比「什么都没有」好，前端已会显示「欠 N 頭」提示。
+      - name: Verify self snapshot
+        id: verify
+        continue-on-error: true
+        run: node src/self/verify.js
+
+      # partial → 隔 5 分钟补跑一次（JBIS 边节点抖动通常几分钟内恢复）。
+      # 只补自算、不重跑官方采集；--resume 会从断点接着跑，不会从第 1 头重来。
+      - name: Retry self collect when partial
+        if: steps.verify.outcome == 'failure'
+        continue-on-error: true
+        timeout-minutes: 90
+        run: |
+          sleep 300
+          node src/self/collect.js --resume
+          node src/self/verify.js
+
       - name: Build site
         run: node src/build-site.js
 

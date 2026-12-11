@@ -426,6 +426,17 @@ if (selfYears.length) {
       birthYear: snap.birthYear,
       date: snap.date,
       status: snap.status,
+      // 缺失可视：前端靠这三项显示「本期欠 N 頭」横幅（2026-12-11 事故：9 头种马被静默丢弃，
+      // 页面却显示得一切正常，所以缺失必须进产物、并由前端渲染）。
+      //   expected  官方榜条目数（快照 totals.expectedSires，旧快照可能没有 → 退回 rows 长度）
+      //   sires     完全缺失、连行都没有的种马（快照 pending）
+      //   stale     抓取失败但沿用前日完整值的种马（快照 rows[].stale）
+      missing: {
+        expected: snap.totals?.expectedSires ?? outRows.length,
+        actual: outRows.length,
+        sires: (snap.pending || []).map((p) => ({ id: p.sire.id, name: p.sire.name, reason: p.reason })),
+        stale: (snap.rows || []).filter((r) => r.stale).map((r) => ({ id: r.sire.id, name: r.sire.name, from: r.stale.from })),
+      },
       method: snap.method,
       caveats: snap.caveats,
       source: snap.source,
