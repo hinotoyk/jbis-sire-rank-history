@@ -1,16 +1,19 @@
 name: collect & deploy
 
-# 每日北京时间 11:30（JST 12:30）采集 → 快照标注采集当天日期 → 构建 → 提交数据 → 发布 GitHub Pages
-# 时点选在 JST 中午之后：JBIS 的サイアーランキング在上午（约 JST 09:30～11:00，周末赛果并入在周一）刷新，
+# 2026-12-20 起：定时采集改由洛杉矶 VPS 的 cron 执行（11:30 CST = 03:30 UTC，准点），采集后 push 数据；
+# 本 workflow 两条入口：
+#   - push（data/** / data-self/** / 本文件）：只做「构建 → 部署」，采集各步按 github.event_name != 'push' 跳过
+#   - workflow_dispatch：手动兜底，在 GitHub runner 上完整跑一次采集 → 构建 → 部署
+# 时点仍为 JST 12:30：JBIS 的サイアーランキング在上午（约 JST 09:30～11:00，周末赛果并入在周一）刷新，
 # 原 07:17 JST 的采集早于这一步，会长期抓到前一档旧数字（2026-10-26 实测：08:26 JST 仍是周五数据，11:20 才变）
-# 距 JST 零点 12.5 小时，GitHub 调度延迟（实测 0.8～7.8 小时）不会使日期跨到次日
-# 非整点触发：避开 GitHub 整点高负载队列，降低 schedule 被延迟/跳过的概率
-# 注意：GitHub 定时任务可能有 15 分钟～数小时的调度延迟；仓库 60 天无活动会被暂停（本仓库每日提交数据不会触发）
 
 on:
-  schedule:
-    - cron: "30 3 * * *" # 11:30 北京时间 = 12:30 JST = 03:30 UTC
-  workflow_dispatch: # 支持手动触发（Actions 页面 → Run workflow）
+  push:
+    paths:
+      - "data/**"
+      - "data-self/**"
+      - ".github/workflows/collect.yml" # 改构建流程本身时也重新发布
+  workflow_dispatch: # 手动兜底：在 GitHub runner 上完整跑一次采集 → 构建 → 部署
 
 permissions:
   contents: write # 提交新快照
@@ -37,6 +40,7 @@ jobs:
           node-version: 24
 
       - name: Collect snapshots
+        if: github.event_name != 'push'
         run: node src/collect.js
         continue-on-error: true # JBIS 偶发失败时仍用已有数据部署，不阻断当天发布
 
@@ -50,6 +54,7 @@ jobs:
       # data-self/.run（断点文件 2026-12-07 起）一并缓存：采集被取消/超时后，
       # 下一次 run 带 --resume 就能接着跑，不必从第 1 头重来。
       - name: Restore self cache
+        if: github.event_name != 'push'
         id: selfcache
         uses: actions/cache@v4
         with:
@@ -66,6 +71,7 @@ jobs:
       # 种子只是引导：命中后 CI 自己会保存带 run_id 的新 cache，后续不再回落到这里。
       # v2 起种子已与官方逐匹对齐（回数/头数/賞金/勝利/重賞 五项全 0 误差）。
       - name: Seed self cache (cold start)
+        if: github.event_name != 'push'
         run: |
           mkdir -p data-self/cache
           n=$(find data-self/cache -name '*.json' | wc -l)
@@ -86,6 +92,7 @@ jobs:
       # 「Post Restore self cache」把断点存回 cache；否则整个 job 被判超时，post 步骤不执行，
       # 进度一样全丢（手动取消同样救不回，取消只会跑 checkout 的 Post cleanup）。
       - name: Collect self snapshots
+        if: github.event_name != 'push'
         run: node src/self/collect.js --resume
         timeout-minutes: 300
         continue-on-error: true # 自算失败时沿用上一份快照，自算 tab 不消失，官方榜照常发布
@@ -94,6 +101,7 @@ jobs:
       # 2026-12-11 就是整 9 头丢失而 diff 仍为 0、无人发现；这个脚本会在 Actions 里打红字 annotation。
       # 不阻断发布：partial 也比「什么都没有」好，前端已会显示「欠 N 頭」提示。
       - name: Verify self snapshot
+        if: github.event_name != 'push'
         id: verify
         continue-on-error: true
         run: node src/self/verify.js
@@ -101,7 +109,7 @@ jobs:
       # partial → 隔 5 分钟补跑一次（JBIS 边节点抖动通常几分钟内恢复）。
       # 只补自算、不重跑官方采集；--resume 会从断点接着跑，不会从第 1 头重来。
       - name: Retry self collect when partial
-        if: steps.verify.outcome == 'failure'
+        if: github.event_name != 'push' && steps.verify.outcome == 'failure'
         continue-on-error: true
         timeout-minutes: 90
         run: |
@@ -166,3 +174,4 @@ jobs:
         id: deployment3
         if: failure() && steps.deployment2.outcome == 'failure'
         uses: actions/deploy-pages@v4
+
