@@ -9,6 +9,8 @@ name: collect & deploy
 
 on:
   push:
+    branches:
+      - main
     paths:
       - "data/**"
       - "data-self/**"
