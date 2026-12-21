@@ -14,6 +14,8 @@ on:
     paths:
       - "data/**"
       - "data-self/**"
+      - "src/**"
+      - "site/**"
       - ".github/workflows/collect.yml" # 改构建流程本身时也重新发布
   workflow_dispatch: # 手动兜底：在 GitHub runner 上完整跑一次采集 → 构建 → 部署
 
