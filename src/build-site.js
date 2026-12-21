@@ -510,11 +510,26 @@ if (selfYears.length) {
     // 逐场明细：与榜单分开，避免主文件翻倍（约 2500 场 ≈ 300KB）
     const racesSrc = path.join(SELF_DIR, String(y.year), `${y.latest}.races.json`);
     const racesDest = path.join(selfOutDir, `${y.year}.races.json`);
+    let racesObj = null;
     if (fs.existsSync(racesSrc)) {
-      fs.copyFileSync(racesSrc, racesDest);
+      racesObj = JSON.parse(fs.readFileSync(racesSrc, "utf8"));
     } else if (fs.existsSync(`${racesSrc}.gz`)) {
       // CI（push 触发的构建）工作区只有入库文件：.races.json 被 .gitignore 排除，只提交了 .gz
-      fs.writeFileSync(racesDest, zlib.gunzipSync(fs.readFileSync(`${racesSrc}.gz`)));
+      racesObj = JSON.parse(zlib.gunzipSync(fs.readFileSync(`${racesSrc}.gz`)).toString("utf8"));
+    }
+    if (racesObj) {
+      // 弹窗「区间」与 Δ 同基准：上一同粒度周期桶的最新快照日期 ~ 最新快照日期
+      // （日=昨日~今日、周=上周最后一天~本周最新；月/年无上桶快照时保持日历区间，如 12-01 起）
+      const wins = racesObj.periods?.windows;
+      if (wins) {
+        for (const src of Object.keys(SELF_PERIODS)) {
+          if (selfBase[src] && wins[src]) {
+            wins[src].from = selfBase[src].ref;
+            wins[src].to = y.latest;
+          }
+        }
+      }
+      fs.writeFileSync(racesDest, JSON.stringify(racesObj));
     } else {
       console.log(`[build] self ${y.year}: 缺明细文件（${path.basename(racesSrc)}[.gz]），期间弹层将不可用`);
     }
