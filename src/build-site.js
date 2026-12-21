@@ -483,10 +483,14 @@ if (selfYears.length) {
 
     // 逐场明细：与榜单分开，避免主文件翻倍（约 2500 场 ≈ 300KB）
     const racesSrc = path.join(SELF_DIR, String(y.year), `${y.latest}.races.json`);
+    const racesDest = path.join(selfOutDir, `${y.year}.races.json`);
     if (fs.existsSync(racesSrc)) {
-      fs.copyFileSync(racesSrc, path.join(selfOutDir, `${y.year}.races.json`));
+      fs.copyFileSync(racesSrc, racesDest);
+    } else if (fs.existsSync(`${racesSrc}.gz`)) {
+      // CI（push 触发的构建）工作区只有入库文件：.races.json 被 .gitignore 排除，只提交了 .gz
+      fs.writeFileSync(racesDest, zlib.gunzipSync(fs.readFileSync(`${racesSrc}.gz`)));
     } else {
-      console.log(`[build] self ${y.year}: 缺明细文件（${path.basename(racesSrc)}），期间弹层将不可用`);
+      console.log(`[build] self ${y.year}: 缺明细文件（${path.basename(racesSrc)}[.gz]），期间弹层将不可用`);
     }
     console.log(`[build] self ${y.year}: date=${out.date} sire=${out.rows.length} status=${out.status}`);
   }

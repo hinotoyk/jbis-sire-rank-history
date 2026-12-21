@@ -17,6 +17,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 import { SELF, PATHS, JRA_COURSES, SEX_KEYS, pathsFor } from "./config.js";
 import { createFetcher } from "./lib/net.js";
 import { parseRows, parseProgenyRows, progenyPageCount, parseRecordCsv } from "./lib/parse.js";
@@ -531,9 +532,21 @@ writeSnapshot(P.snapshot, snapshot); // 原始 JSON + .gz 同时落盘（入库�
 // 只收「中央 10 场 + 有赏金」的场次，弹层加总才能对上该期间的新增赏金。
 const raceDetails = buildRaceDetails(items, now.date);
 const racesPath = P.snapshot.replace(/\.json$/, ".races.json");
-fs.writeFileSync(racesPath, JSON.stringify({
-  schema: "jbis.sire.self.races/v1", date: now.date, periods: snapshot.periods, rows: raceDetails,
-}));
+// merge：--resume 时 items 只含本次重算的少数头，直接重写会把其余种马的明细清空（2026-12-21 实测）；
+// 同日已有明细里「本次没重算的種马」行原样保留，再与本次产出拼接。
+let prevRaceRows = [];
+try {
+  const prevRaces = JSON.parse(fs.readFileSync(racesPath, "utf8"));
+  if (prevRaces.date === now.date && Array.isArray(prevRaces.rows)) prevRaceRows = prevRaces.rows;
+} catch {}
+const rebuiltIds = new Set(items.map((it) => it.sire.id));
+const mergedRaceDetails = [...prevRaceRows.filter((r) => !rebuiltIds.has(r.s)), ...raceDetails];
+const racesText = JSON.stringify({
+  schema: "jbis.sire.self.races/v1", date: now.date, periods: snapshot.periods, rows: mergedRaceDetails,
+});
+fs.writeFileSync(racesPath, racesText);
+// 入库只提交 gz（.races.json 被 .gitignore 排除）；build-site 在 CI 里从 .gz 还原
+fs.writeFileSync(`${racesPath}.gz`, zlib.gzipSync(Buffer.from(racesText, "utf8"), { level: 9 }));
 
 fs.writeFileSync(P.progress, JSON.stringify({
   date: now.date, boardYear, finished: valid.length, expected: ranking.total,

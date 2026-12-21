@@ -14,6 +14,7 @@
 //
 // 聚合与装配逻辑在 lib/{aggregate,rebuild}.js —— 与 collect.js 共用，保证两条路径口径不分叉。
 import fs from "node:fs";
+import zlib from "node:zlib";
 import path from "node:path";
 import { PATHS } from "./config.js";
 import { assemble, buildRaceDetails, PERIOD_KEYS } from "./lib/rebuild.js";
@@ -161,9 +162,11 @@ writeSnapshot(snapPath, out); // 原始 JSON + .gz（入库只提交 gz）
 // ---------- 逐场明细 ----------
 const details = buildRaceDetails(items, date);
 const racesPath = path.join(PATHS.data, target.year, `${date}.races.json`);
-fs.writeFileSync(racesPath, JSON.stringify({
+const racesText = JSON.stringify({
   schema: "jbis.sire.self.races/v1", date, periods: out.periods, rows: details,
-}));
+});
+fs.writeFileSync(racesPath, racesText);
+fs.writeFileSync(`${racesPath}.gz`, zlib.gzipSync(Buffer.from(racesText, "utf8"), { level: 9 }));
 
 const secs = ((Date.now() - startedAt) / 1000).toFixed(1);
 console.log(`[recalc] ${date} 種牡馬 ${valid.length} 頭，耗时 ${secs}s（读成绩缓存 ${readHorses} 匹）`);
