@@ -348,8 +348,22 @@ if (selfYears.length) {
     const ranks = rankCells(rows);
     const prevRanks = prevRankTables(rows);
 
-    // 期间 Δ 不再靠「与上一份快照比」：快照里已由 assemble 按日/周/月/年四档算好
-    // （起点榜单由成绩缓存重放得出，比只留一天快照精确，也不受快照是否缺失影响）
+    // 期间 Δ 基准 = 上一同粒度周期桶内的最新快照（与官方板同一口径，见 refDateOf）：
+    //   日=昨日快照、周=上周最后一天（或上周桶内最新）、月=上月末、年=上年末。
+    // 自算快照历史（data-self 自 2026-12-01 起）不足、上一桶无快照时（如月/年），
+    // 回退到快照内 assemble 的日历区间增量（periods[src].prizeDelta / prevRank）。
+    const selfBase = {};
+    for (const src of Object.keys(SELF_PERIODS)) {
+      const ref = refDateOf(y.dates, SELF_PERIODS[src], y.latest);
+      if (!ref) { selfBase[src] = null; continue; }
+      const bRows = shapeSnapshot(load(ref));
+      const bRanks = rankCells(bRows);
+      selfBase[src] = {
+        ref,
+        prize: new Map(bRows.map((r) => [r.sire.id, r.cells])),
+        rank: new Map(bRows.map((r, i) => [r.sire.id, bRanks[i]])),
+      };
+    }
     const ob = officialBoardOf(y.year);
 
     const sumBy = (f) => +rows.reduce((a, r) => a + (f(r) || 0), 0).toFixed(1);
@@ -365,18 +379,30 @@ if (selfYears.length) {
           for (const x of SELF_SEXES) {
             const k = selfKey(s, x);
             const rank = ranks[i][k] ?? null;
-            // 全表统一用自算四档 Δ（含「合計・合計」）。不再混用官方 Δ：
-            // 官方 Δ 的基准是「上一周桶里最后一份快照」，快照有时隔几天才有一份，
-            // 与自算「上周日 / 上月末 / 去年末」的日历边界不等价，同一张表里两套口径会互相打架。
+            // 全表统一用自算四档 Δ（含「合計・合計」），基准与官方板一致：上一同粒度周期桶内的最新快照
             const pack = {};
             let any = false;
+            const curPrize = r.cells[k]?.prize ?? 0;
             for (const [src, name] of Object.entries(SELF_PERIODS)) {
-              // 起点名次按「合并后的赏金」在整榜上重排，快照里只有三桶的名次，
-              // 直接查 periods[`${s}|colt`] 会取不到（那是展示层的键，快照里不存在）。
-              const prevRank = prevRanks[src][k][i] ?? null;
-              const prizeDelta = +SEX_MERGE[x]
-                .reduce((a, raw) => a + (r.periods?.[src]?.[`${s}|${raw}`]?.prizeDelta || 0), 0)
-                .toFixed(1);
+              const base = selfBase[src];
+              let prevRank = null, prevPrize = null, prizeDelta = null;
+              if (base) {
+                const bp = base.prize.get(r.sire.id)?.[k]?.prize;
+                if (bp != null) {
+                  prevPrize = +bp.toFixed(1);
+                  prizeDelta = +(curPrize - bp).toFixed(1);
+                  prevRank = base.rank.get(r.sire.id)?.[k] ?? null;
+                }
+              } else {
+                // 回退：由快照 assemble 的日历区间增量反推起点（上一桶无快照时用）
+                prevRank = prevRanks[src][k][i] ?? null;
+                if (r.periods?.[src]) {
+                  prizeDelta = +SEX_MERGE[x]
+                    .reduce((a, raw) => a + (r.periods[src][`${s}|${raw}`]?.prizeDelta || 0), 0)
+                    .toFixed(1);
+                  prevPrize = +(curPrize - prizeDelta).toFixed(1);
+                }
+              }
               if (rank == null && prevRank == null) { pack[name] = null; continue; }
               any = true;
               pack[name] = {
@@ -384,7 +410,7 @@ if (selfYears.length) {
                 rank,
                 // 与快照约定一致：delta = 现在名次 − 起点名次（负数 = 名次前进）
                 delta: prevRank == null || rank == null ? null : rank - prevRank,
-                prevPrize: null, // 区间口径只给增量，不还原起点赏金（终点−起点对区间无含义）
+                prevPrize,
                 prizeDelta,
               };
             }

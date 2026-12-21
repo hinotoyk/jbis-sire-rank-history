@@ -296,7 +296,25 @@ for (const o of targets) {
   if (done.has(o.sire.id)) {
     const d = done.get(o.sire.id);
     rows.push(d);
-    carried.push(d); // 断点里没有产驹成绩，无法重算期间 Δ，只能原样沿用
+    // 断点已完成的头不重抓，但要用本地缓存重建进 items 参与装配：
+    // 若原样塞进 carried，assemble 只会给本次重算的少数头算 periods，其余行的 periods 会缺失
+    //（2026-12-21 实测：224/257 行无 periods → 前端日/周/月 Δ 全显示 0）
+    const cachedProgeny = (() => {
+      const c = readProgenyCache(o.sire.id);
+      if (!c || !Array.isArray(c.rows)) return null;
+      return c.rows.map((h) => {
+        const hc = loadCache(h.id);
+        return { ...h, races: hc && Array.isArray(hc.races) ? hc.races : [] };
+      });
+    })();
+    if (cachedProgeny) {
+      items.push({
+        sire: d.sire, official: d.official || officialOf(o), progeny: cachedProgeny,
+        progenyMeta: d.progeny || null, coverage: d.coverage || null, ms: d.ms || 0, fallback: d,
+      });
+    } else {
+      carried.push(d);
+    }
     continue;
   }
 
