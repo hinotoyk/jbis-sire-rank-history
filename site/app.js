@@ -820,6 +820,12 @@ async function renderLine() {
 // 明细渲染双路径（渲染层分治）：同一份数据，PC = 11 列表格 / MB = 两行式卡片，两容器互斥
 function renderTable() {
   const L = state.latest;
+  const th = $("#th-prizedelta");
+  if (th) {
+    const self = !!L?.self || !!L?.rows?.[0]?.isSelf;
+    const base = SELF_PERIOD_BASE[state.period] || "基准";
+    th.title = self ? `Δ賞金：较${base}（万円）` : "与上一快照的賞金变化（万円）";
+  }
   const mb = JB.device.isMb();
   $("#rank-table").hidden = mb;
   $("#rank-cards").hidden = !mb;
@@ -864,7 +870,7 @@ function renderTablePc(L) {
     tr.innerHTML = `
       <td class="rank">${r.rank}</td>
       <td class="name">${sireLink}</td>
-      <td class="num c-rankdelta ${deltaCls(ch)}" title="${deltaTitle(ch)}">${deltaTxt(ch)}</td>
+      <td class="num c-rankdelta ${deltaCls(ch)}" title="${deltaTitle(ch, r.isSelf)}">${deltaTxt(ch)}</td>
       <td class="num">${fmt(r.starts)} / ${fmt(r.runners)}</td>
       <td class="num">${fmt(r.wins)} / ${fmt(r.winners)}</td>
       <td class="num col-self rec" title="1着-2着-3着-着外（着外含4着及以后、中止；除外・取消不计入）">${
@@ -884,7 +890,7 @@ function renderTablePc(L) {
       <td class="num">${fmt(r.prizeOverall, 1)}</td>
       <td class="num gap" title="${gap != null ? `距上一名 ${fmtManOku(gap)}円` : "ランキング先頭"}">${gap != null ? fmtManOku(gap) : "先頭"}</td>
       <td class="num">${fmt(r.prizeGraded, 1)}</td>
-      <td class="num c-prizedelta${r.isSelf ? " drillable" : ""}" ${r.isSelf ? `data-drill="${r.sire.id}"` : ""} title="${prizeDeltaTitle(ch)}${r.isSelf ? "（点击查看该期间赢得赏金的比赛）" : ""}">${prizeDeltaTxt(ch)}</td>
+      <td class="num c-prizedelta${r.isSelf ? " drillable" : ""}" ${r.isSelf ? `data-drill="${r.sire.id}"` : ""} title="${prizeDeltaTitle(ch, r.isSelf)}${r.isSelf ? "（点击查看该期间赢得赏金的比赛）" : ""}">${prizeDeltaTxt(ch)}</td>
       <td class="name">${rep}</td>`;
     frag.appendChild(tr);
   }
@@ -909,7 +915,7 @@ function mbCardHTML(r) {
     <div class="mb-card${r.rank <= 3 ? " top3" : ""}${state.curve.has(r.sire.id) ? " picked" : ""}" data-sire="${r.sire.id || ""}">
       <div class="mb-row1">
         <span class="mb-rank">${r.rank}</span>
-        <span class="mb-delta ${deltaCls(ch)}" title="${deltaTitle(ch)}">${deltaTxt(ch)}</span>
+        <span class="mb-delta ${deltaCls(ch)}" title="${deltaTitle(ch, r.isSelf)}">${deltaTxt(ch)}</span>
         <span class="mb-name">${sireLink}</span>
         <span class="mb-prize-col">
           <span class="mb-prize">${fmt(r.prizeOverall, 0)}<small>万円</small></span>
@@ -1138,16 +1144,28 @@ function prizeDeltaTxt(ch) {
   if (!ch || ch.prizeDelta == null) return "—";
   return (ch.prizeDelta > 0 ? "+" : "") + fmt(ch.prizeDelta, 1);
 }
+// 自算榜四档基准（2026-12-21 定稿）：日=昨日、周=上周一、月=上月1日、年=年初至今；
+// 官方榜不是这套口径，文案维持「上一快照」不变
+const SELF_PERIOD_BASE = {
+  daily: "昨日快照",
+  weekly: "上周一快照",
+  monthly: "上月1日快照",
+  yearly: "年初",
+};
 // Δ 悬停/触摸解释（PC td 与 MB 卡片共用，title 供 hover/长按/读屏）
-function deltaTitle(ch) {
-  if (!ch || ch.delta == null) return "上一快照无数据，暂无对比";
-  if (ch.delta === 0) return "与上一快照持平";
-  return ch.delta < 0 ? `较上一快照上升 ${-ch.delta} 位` : `较上一快照下降 ${ch.delta} 位`;
+function deltaTitle(ch, isSelf) {
+  const base = isSelf ? SELF_PERIOD_BASE[state.period] || "基准" : "上一快照";
+  if (!ch || ch.delta == null) {
+    return isSelf && state.period === "yearly" ? "年度重置，无上年同期对比" : `${base}无数据，暂无对比`;
+  }
+  if (ch.delta === 0) return `与${base}持平`;
+  return ch.delta < 0 ? `较${base}上升 ${-ch.delta} 位` : `较${base}下降 ${ch.delta} 位`;
 }
-function prizeDeltaTitle(ch) {
-  if (!ch || ch.prizeDelta == null) return "上一快照无数据，暂无对比";
-  if (ch.prizeDelta === 0) return "与上一快照持平";
-  return `较上一快照${ch.prizeDelta > 0 ? "增加" : "减少"} ${fmt(Math.abs(ch.prizeDelta), 1)} 万円`;
+function prizeDeltaTitle(ch, isSelf) {
+  const base = isSelf ? SELF_PERIOD_BASE[state.period] || "基准" : "上一快照";
+  if (!ch || ch.prizeDelta == null) return `${base}无数据，暂无对比`;
+  if (ch.prizeDelta === 0) return `与${base}持平`;
+  return `较${base}${ch.prizeDelta > 0 ? "增加" : "减少"} ${fmt(Math.abs(ch.prizeDelta), 1)} 万円`;
 }
 
 // 明细切换动效：行级联入场（stagger）—— 每行/卡依次滑入，节奏递进；

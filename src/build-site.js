@@ -285,38 +285,67 @@ function shapeSnapshot(snap) {
 // 合并规则在这一个地方定义：合計 = 牡+牝+セ，牡・セ = 牡+セ，牝 = 牝。
 const SEX_MERGE = { overall: ["牡", "牝", "セ"], colt: ["牡", "セ"], filly: ["牝"] };
 
-// 区间起点赏金 = 当前赏金 − 区间内增量。赏金单调递增，所以这个式子是精确的，
-// 不需要为了合并列再去重放一份起点榜单。
-function prevPrizeOf(rawCells, periods, src, s, x) {
-  let p = 0;
-  for (const raw of SEX_MERGE[x]) {
-    const c = rawCells?.[`${s}|${raw}`];
-    if (!c) continue;
-    p += (c.prize || 0) - (periods?.[src]?.[`${s}|${raw}`]?.prizeDelta || 0);
+// 自算四档基准日（快照 12:30 JST 抓取，已含前一日赛果）：
+//   日=昨日快照、周=上周一快照、月=上月1日快照；
+//   年=年度累计（本賞金按年重置，起点固定为 0，无基准快照）
+// 例（2026-12-21）：日=12-20、周=12-14、月=11-01
+function selfAnchorDate(dateStr, src) {
+  const [yy, mm, dd] = dateStr.split("-").map(Number);
+  if (src === "day") {
+    return new Date(Date.UTC(yy, mm - 1, dd - 1)).toISOString().slice(0, 10);
   }
-  return +p.toFixed(1);
+  if (src === "week") {
+    // ISO 周（周一起）：上周一 = 本周一 − 7 天
+    const dt = new Date(Date.UTC(yy, mm - 1, dd));
+    const monOffset = (dt.getUTCDay() + 6) % 7;
+    dt.setUTCDate(dt.getUTCDate() - monOffset - 7);
+    return dt.toISOString().slice(0, 10);
+  }
+  if (src === "month") {
+    // 上月 1 日（JS 月份可为负，跨年安全）
+    return new Date(Date.UTC(yy, mm - 2, 1)).toISOString().slice(0, 10);
+  }
+  return null;
 }
 
-// 合并列在四档区间起点的名次：必须先算出全部种牡马的起点赏金，再在整榜上排一次，
-// 否则「牡・セ」这一列的 Δ 会是「牡」和「セ」两个名次相减，口径就错了。
-function prevRankTables(rows) {
-  const out = {};
-  for (const src of Object.keys(SELF_PERIODS)) {
-    out[src] = {};
-    for (const s of SELF_SURFS) {
-      for (const x of SELF_SEXES) {
-        const arr = rows.map((r) => prevPrizeOf(r.rawCells, r.periods, src, s, x));
-        const m = {};
-        arr
-          .map((p, i) => ({ i, p }))
-          .filter((o) => o.p > 0)
-          .sort((a, b) => b.p - a.p)
-          .forEach((o, n) => (m[o.i] = n + 1));
-        out[src][selfKey(s, x)] = m;
+// 基准快照缺失时（如 2026-12 自算快照始于 12-01、没有 11-01），
+// 用逐场明细汇总锚点日（含）之后的赏金增量，反推锚点累计赏金并重排起点名次。
+function racesBasisOf(rows, racesObj, anchorDate) {
+  if (!racesObj || !Array.isArray(racesObj.rows) || !anchorDate) return null;
+  const add = new Map();
+  for (const x of racesObj.rows) {
+    if (!(x && x.s && x.d && x.d >= anchorDate)) continue;
+    const surfs = x.u === "t" ? ["overall", "turf"] : x.u === "d" ? ["overall", "dirt"] : ["overall"];
+    const sexes =
+      x.x === "牝" ? ["overall", "filly"] : x.x === "牡" || x.x === "セ" ? ["overall", "colt"] : ["overall"];
+    for (const s of surfs) {
+      for (const q of sexes) {
+        const key = `${x.s}|${s}|${q}`;
+        add.set(key, (add.get(key) || 0) + (x.p || 0));
       }
     }
   }
-  return out;
+  const prizeMap = new Map();
+  const basisRows = rows.map((r) => {
+    const cells = {};
+    for (const s of SELF_SURFS) {
+      for (const x of SELF_SEXES) {
+        const k = selfKey(s, x);
+        const cur = r.cells[k]?.prize || 0;
+        const delta = add.get(`${r.sire.id}|${k}`) || 0;
+        cells[k] = { prize: +Math.max(0, cur - delta).toFixed(1) };
+      }
+    }
+    prizeMap.set(r.sire.id, cells);
+    return { sire: r.sire, cells };
+  });
+  const bRanks = rankCells(basisRows);
+  return {
+    ref: anchorDate,
+    source: "races",
+    prize: prizeMap,
+    rank: new Map(basisRows.map((r, i) => [r.sire.id, bRanks[i]])),
+  };
 }
 
 // 官方 2歳榜同日快照：只为给自算表补「AEI」与官方 Δ（AEI 是整榜指数，无法按場/性再拆）
@@ -346,23 +375,53 @@ if (selfYears.length) {
     const snap = load(y.latest);
     const rows = shapeSnapshot(snap);
     const ranks = rankCells(rows);
-    const prevRanks = prevRankTables(rows);
 
-    // 期间 Δ 基准 = 上一同粒度周期桶内的最新快照（与官方板同一口径，见 refDateOf）：
-    //   日=昨日快照、周=上周最后一天（或上周桶内最新）、月=上月末、年=上年末。
-    // 自算快照历史（data-self 自 2026-12-01 起）不足、上一桶无快照时（如月/年），
-    // 回退到快照内 assemble 的日历区间增量（periods[src].prizeDelta / prevRank）。
-    const selfBase = {};
-    for (const src of Object.keys(SELF_PERIODS)) {
-      const ref = refDateOf(y.dates, SELF_PERIODS[src], y.latest);
-      if (!ref) { selfBase[src] = null; continue; }
+    // 逐场明细：锚点快照缺失时的兜底 + 页面弹窗区间，提前加载
+    const racesSrc = path.join(SELF_DIR, String(y.year), `${y.latest}.races.json`);
+    const racesDest = path.join(selfOutDir, `${y.year}.races.json`);
+    let racesObj = null;
+    if (fs.existsSync(racesSrc)) {
+      racesObj = JSON.parse(fs.readFileSync(racesSrc, "utf8"));
+    } else if (fs.existsSync(`${racesSrc}.gz`)) {
+      // CI（push 触发的构建）工作区只有入库文件：.races.json 被 .gitignore 排除，只提交了 .gz
+      racesObj = JSON.parse(zlib.gunzipSync(fs.readFileSync(`${racesSrc}.gz`)).toString("utf8"));
+    }
+
+    // 自算四档 Δ 基准（与官方榜不同，2026-12-21 定稿）：
+    //   日=昨日快照；周=上周一快照（含上一整周）；月=上月1日快照（含上一整月）；年=年度累计（起点 0）
+    // 锚点快照缺失（自算历史自 2026-12-01 起，2026-12 没有 11-01 快照）→ 用逐场明细反推基准。
+    const basisFromSnapshot = (ref) => {
       const bRows = shapeSnapshot(load(ref));
       const bRanks = rankCells(bRows);
-      selfBase[src] = {
+      return {
         ref,
+        source: "snapshot",
         prize: new Map(bRows.map((r) => [r.sire.id, r.cells])),
         rank: new Map(bRows.map((r, i) => [r.sire.id, bRanks[i]])),
       };
+    };
+    const zeroCells = {};
+    for (const s of SELF_SURFS) {
+      for (const x of SELF_SEXES) zeroCells[selfKey(s, x)] = { prize: 0 };
+    }
+    const selfBase = {};
+    for (const src of Object.keys(SELF_PERIODS)) {
+      if (src === "year") {
+        // 本賞金年度重置：基准恒为 0（prevPrize=0，无起点名次，Δ順位为 —）
+        selfBase[src] = {
+          ref: null,
+          source: "baseline",
+          prize: new Map(rows.map((r) => [r.sire.id, zeroCells])),
+          rank: new Map(),
+        };
+        continue;
+      }
+      const anchor = selfAnchorDate(y.latest, src);
+      if (anchor && y.dates.includes(anchor)) {
+        selfBase[src] = basisFromSnapshot(anchor);
+      } else {
+        selfBase[src] = racesBasisOf(rows, racesObj, anchor);
+      }
     }
     const ob = officialBoardOf(y.year);
 
@@ -379,7 +438,7 @@ if (selfYears.length) {
           for (const x of SELF_SEXES) {
             const k = selfKey(s, x);
             const rank = ranks[i][k] ?? null;
-            // 全表统一用自算四档 Δ（含「合計・合計」），基准与官方板一致：上一同粒度周期桶内的最新快照
+            // 全表统一用自算四档 Δ（含「合計・合計」）；基准见 selfBase（日/周/月按上述锚点，年=年初 0）
             const pack = {};
             let any = false;
             const curPrize = r.cells[k]?.prize ?? 0;
@@ -392,15 +451,6 @@ if (selfYears.length) {
                   prevPrize = +bp.toFixed(1);
                   prizeDelta = +(curPrize - bp).toFixed(1);
                   prevRank = base.rank.get(r.sire.id)?.[k] ?? null;
-                }
-              } else {
-                // 回退：由快照 assemble 的日历区间增量反推起点（上一桶无快照时用）
-                prevRank = prevRanks[src][k][i] ?? null;
-                if (r.periods?.[src]) {
-                  prizeDelta = +SEX_MERGE[x]
-                    .reduce((a, raw) => a + (r.periods[src][`${s}|${raw}`]?.prizeDelta || 0), 0)
-                    .toFixed(1);
-                  prevPrize = +(curPrize - prizeDelta).toFixed(1);
                 }
               }
               if (rank == null && prevRank == null) { pack[name] = null; continue; }
@@ -508,23 +558,15 @@ if (selfYears.length) {
     console.log(`[build] self-history ${y.year}: ${rows.length} 頭 × ${perDate.length} 日`);
 
     // 逐场明细：与榜单分开，避免主文件翻倍（约 2500 场 ≈ 300KB）
-    const racesSrc = path.join(SELF_DIR, String(y.year), `${y.latest}.races.json`);
-    const racesDest = path.join(selfOutDir, `${y.year}.races.json`);
-    let racesObj = null;
-    if (fs.existsSync(racesSrc)) {
-      racesObj = JSON.parse(fs.readFileSync(racesSrc, "utf8"));
-    } else if (fs.existsSync(`${racesSrc}.gz`)) {
-      // CI（push 触发的构建）工作区只有入库文件：.races.json 被 .gitignore 排除，只提交了 .gz
-      racesObj = JSON.parse(zlib.gunzipSync(fs.readFileSync(`${racesSrc}.gz`)).toString("utf8"));
-    }
     if (racesObj) {
-      // 弹窗「区间」与 Δ 同基准：上一同粒度周期桶的最新快照日期 ~ 最新快照日期
-      // （日=昨日~今日、周=上周最后一天~本周最新；月/年无上桶快照时保持日历区间，如 12-01 起）
+      // 弹窗「区间」与 Δ 同基准：日=昨日、周=上周一、月=上月1日（快照缺失时已按赛日明细反推）
+      // 年保持年初~最新（年度累计）
       const wins = racesObj.periods?.windows;
       if (wins) {
         for (const src of Object.keys(SELF_PERIODS)) {
-          if (selfBase[src] && wins[src]) {
-            wins[src].from = selfBase[src].ref;
+          const b = selfBase[src];
+          if (b && b.ref && wins[src]) {
+            wins[src].from = b.ref;
             wins[src].to = y.latest;
           }
         }
