@@ -978,22 +978,41 @@ async function loadSelfRaces() {
   return state.racesCache;
 }
 
-function drillRows(sireId, races) {
+function drillRows(sireId, races, target) {
   const wk = PERIOD_WINDOW_KEY[state.period] || "day";
-  const w = races.periods?.windows?.[wk] || {};
+  const gw = races.periods?.windows?.[wk] || {};
   // 性别维度：牡・セ 合并口径要同时收 牡 与 セ（与单元格合并规则一致）
   const sexKeys = state.sex === "colt" ? ["牡", "セ"] : state.sex === "filly" ? ["牝"] : null;
-  return races.rows
+  const base = races.rows
     .filter((x) => {
       if (x.s !== sireId) return false;
-      if (w.from && x.d < w.from) return false;
-      if (w.to && x.d > w.to) return false;
       if (state.surface === "turf" && x.u !== "t") return false;
       if (state.surface === "dirt" && x.u !== "d") return false;
       if (sexKeys && !sexKeys.includes(x.x)) return false;
       return true;
     })
     .sort((a, b) => (a.k === 1 ? 0 : 1) - (b.k === 1 ? 0 : 1) || b.p - a.p);
+
+  // 区间以单元格的 Δ 值为准：从最新日期往前累加，累计达到 Δ 的最早日期即区间起点
+  // （周末快照沿用缓存不刷新，周一 Δ 会一并补进周六+周日赛果，单按日历区间会漏）
+  if (target != null && target > 0) {
+    const byDate = new Map();
+    for (const x of base) byDate.set(x.d, (byDate.get(x.d) || 0) + x.p);
+    const dates = [...byDate.keys()].sort().reverse();
+    let acc = 0;
+    let from = null;
+    for (const d of dates) {
+      acc += byDate.get(d);
+      from = d;
+      if (acc >= target - 0.05) break;
+    }
+    if (from != null) return { rows: base.filter((x) => x.d >= from), from, to: dates[0] };
+    return { rows: [], from: gw.from, to: gw.to };
+  }
+
+  // Δ 缺失/为 0：退回日历区间
+  const rows = base.filter((x) => (!gw.from || x.d >= gw.from) && (!gw.to || x.d <= gw.to));
+  return { rows, from: gw.from, to: gw.to };
 }
 
 function ensureDrill() {
@@ -1050,9 +1069,11 @@ async function openDrill(sireId) {
     return;
   }
 
-  const rows = drillRows(sireId, races);
-  const wk = PERIOD_WINDOW_KEY[state.period] || "day";
-  const w = races.periods?.windows?.[wk] || {};
+  const k = selfCellKey(state.surface, state.sex);
+  const pack = row?.changes?.[k]?.[state.period];
+  const res = drillRows(sireId, races, pack ? pack.prizeDelta : null);
+  const rows = res.rows;
+  const w = { from: res.from, to: res.to };
 
   if (!rows.length) {
     body.innerHTML = `<p class="drill-empty">该期间没有产生赏金的比赛${
