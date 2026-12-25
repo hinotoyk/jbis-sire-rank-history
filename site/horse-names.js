@@ -12,6 +12,9 @@
  * 与母版的差异（本站的关键优势）：
  *   快照 rows[].sire / repProgeny 带 **JBIS 马匹 id**，而字典每条带 jbis_id
  *   （日马非空）→ **优先按 jbis_id 精确命中**（无重名问题）；
+ *   非日马（字典无 jbis_id、片假名表记也不在别名里）→ 本站自采集的
+ *   data/horse-en-names.json（id→英文名桥，src/enrich-en-names.js）回退：
+ *   ドレフォン(USA) → Drefong(USA) → 泽芳；
  *   名字归一索引仅作无 id 场景（如逐场明细的产驹、旧数据）的回退，
  *   回退路径完整保留母版的两级消歧（出生年 → 国别；无后缀优先 JPN）。
  *
@@ -71,6 +74,10 @@ JB.horseNames = (function () {
 
   var BY_ID = null;    /* { jbis_id: entry } —— id 精确索引（日马非空，首选） */
   var BY_NAME = null;  /* { folded: [entry...] } —— 名字归一索引（回退，可能一对多） */
+  var EN = null;       /* { jbis_id: en } —— 本站 id→英文名桥（data/horse-en-names.json，
+                        * 由 src/enrich-en-names.js 采集 JBIS 马匹页 hdg1-search__sub）。
+                        * 非日马的片假名表记不在字典别名里（字典只有英文名），
+                        * id→英文名→字典 是唯一通路：ドレフォン(USA) → Drefong(USA) → 泽芳 */
   var PROMISE = null;
   var SUFFIX = /\s*\(([A-Z]{2,3})\)$/;   /* 国别后缀：(USA) / (IRE) / (GER) … */
 
@@ -128,9 +135,30 @@ JB.horseNames = (function () {
     return MM_BASE;
   }
 
+  /* en 桥（同站相对路径，随 data/ 一起发布，几十 KB）：失败只降级掉
+   * 「非日马英文名回退」，不影响其余命中路径。独立于字典刷新——
+   * ready() 走 localStorage 缓存路径时不会调 refresh()，en 必须单独拉。 */
+  var EN_PROMISE = null;
+  function loadEn() {
+    if (EN_PROMISE) return EN_PROMISE;
+    EN_PROMISE = fetch("data/horse-en-names.json").then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (doc) {
+      if (doc && doc.horses) {
+        var m = {};
+        for (var id in doc.horses) {
+          if (doc.horses[id] && doc.horses[id].en) m[id] = doc.horses[id].en;
+        }
+        EN = m;
+      }
+      return true;
+    }).catch(function () { return false; /* 同 fail-closed */ });
+    return EN_PROMISE;
+  }
+
   function refresh() {
     var url = baseUrl().replace(/\/?$/, "/") + "data/cross/horse-names.json";
-    return fetch(url).then(function (r) {
+    var p = fetch(url).then(function (r) {
       if (!r.ok) throw new Error(String(r.status));
       return r.json();
     }).then(function (doc) {
@@ -140,20 +168,23 @@ JB.horseNames = (function () {
     }).catch(function () {
       return false; /* fail-closed：保持现状（空图/旧图）→ 原文 */
     });
+    return Promise.all([p, loadEn()]);
   }
 
-  /* SWR 就绪：有缓存立即 resolve（过期则后台刷新）；无缓存等首次拉取 */
+  /* SWR 就绪：有缓存立即用（过期则后台刷新）；无缓存等首次拉取。
+   * en 桥无论哪条路径都加载（本地缓存命中时 refresh 不会执行）；
+   * en 只有几十 KB 且同站，等待它不影响首屏；字典 SWR 后台刷新不阻塞。 */
   function ready() {
     if (PROMISE) return PROMISE;
     PROMISE = new Promise(function (resolve) {
       var cached = readCache();
       if (cached) {
         build(cached.doc);
-        if (Date.now() - cached.ts < TTL) return resolve(true);
-        refresh();
-        return resolve(true);
+        loadEn().then(function () { resolve(true); });
+        if (Date.now() - cached.ts >= TTL) refresh(); /* SWR：旧值先行，后台拉新 */
+        return;
       }
-      refresh().then(resolve);
+      refresh().then(resolve); /* 无缓存：等字典 + en 都就位 */
     });
     return PROMISE;
   }
@@ -201,8 +232,16 @@ JB.horseNames = (function () {
     return (jpn && jpn.length === 1) ? jpn[0] : null;
   }
 
+  /* en 桥：id → 本站英文名 → 字典（英文名自带国别后缀，hitName 内做国别过滤） */
+  function hitEn(jbisId, year) {
+    if (jbisId == null || !EN) return null;
+    var en = EN[String(jbisId)];
+    return en ? hitName(en, year) : null;
+  }
+
   /* 主入口：id 精确命中优先（本站数据自带 JBIS 马匹 id，无重名问题），
-   * 无 id / id 不在字典 → 名字归一回退（保留两级消歧）。
+   * 无 id / id 不在字典 → 名字归一回退（保留两级消歧）→ 仍落空且带 id
+   * → en 桥（id→英文名→字典，救非日马的片假名表记，如 ドレフォン(USA)）。
    * 兼容母版签名 hit(name, year)。 */
   function hit(x, year) {
     if (x == null) return null;
@@ -211,14 +250,20 @@ JB.horseNames = (function () {
     if (o.id && BY_ID) {
       var byId = BY_ID[String(o.id)];
       if (byId) return byId;                 /* id 精确命中：不理会名字歧义 */
-      if (o.name == null) return null;
     }
-    return hitName(o.name, o.year != null ? o.year : year);
+    var byN = hitName(o.name, o.year != null ? o.year : year);
+    if (byN) return byN;
+    if (o.id != null) return hitEn(o.id, o.year != null ? o.year : year);
+    return null;
   }
 
   function hitById(jbisId) {
-    if (jbisId == null || !BY_ID) return null;
-    return BY_ID[String(jbisId)] || null;
+    if (jbisId == null) return null;
+    if (BY_ID) {
+      var byId = BY_ID[String(jbisId)];
+      if (byId) return byId;
+    }
+    return hitEn(jbisId, null);
   }
 
   function cn(x, year) {

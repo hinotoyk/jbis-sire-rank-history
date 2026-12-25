@@ -98,6 +98,13 @@ jobs:
         continue-on-error: true
         run: node src/self/verify.js
 
+      # 英文名增量采集（跨站马名港译的 id→英文名桥，data/horse-en-names.json）：
+      # 增量（已采集的不重抓），日常只有新入榜的非日马，几秒级；首次全量约 409 匹 × 3s。
+      # 失败不阻断发布（客户端 fail-closed，缺的只是对应马的译名回退）。
+      - name: Enrich horse EN names
+        run: node src/enrich-en-names.js
+        continue-on-error: true
+
       # partial → 隔 5 分钟补跑一次（JBIS 边节点抖动通常几分钟内恢复）。
       # 只补自算、不重跑官方采集；--resume 会从断点接着跑，不会从第 1 头重来。
       - name: Retry self collect when partial

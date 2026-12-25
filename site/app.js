@@ -64,11 +64,14 @@ const jbisUrl = (id) => `https://www.jbis.or.jp/horse/${id}/`;
 // 本站 sire/repProgeny 自带 JBIS 马匹 id → 模块内优先按 id 精确命中。
 // ============================================================
 const hnHit = (o) => (window.JB && JB.horseNames ? JB.horseNames.hit(o) : null);
-// DOM 文本用：命中 → ruby 注音式 HTML（未命中 → 转义原文）；调用方负责外层超链/容器
+// DOM 文本用：两层式（.hn）—— 主行 = 译名（命中）或原文；副行 = 原名（小字弱化）。
+// 未命中也输出空副行占位 → 表格每行等高，配合 td vertical-align:top 让順位等
+// 单行列与主行文字对齐（ruby 注音式的行内基线错位已弃用，2026-12-25 用户反馈）。
+// 调用方负责外层超链/容器。
 const nameRuby = (o) => {
   const raw = esc(o?.name);
   const h = hnHit(o);
-  return h ? `<ruby>${esc(h.sc)}<rt>${raw}</rt></ruby>` : raw;
+  return `<span class="hn"><span class="hn-main">${h ? esc(h.sc) : raw}</span><span class="hn-sub">${h ? raw : ""}</span></span>`;
 };
 // 图表轴/图例用纯文本：命中 → 译名；未命中 → 原文
 const nameCn = (o) => {

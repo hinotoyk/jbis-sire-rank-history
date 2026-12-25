@@ -6,6 +6,7 @@
   "description": "JBIS 种马排名（リーディングサイアー）每日历史记录与 ECharts 展示",
   "scripts": {
     "collect": "node src/collect.js",
+    "enrich:en": "node src/enrich-en-names.js",
     "self": "node src/self/collect.js",
     "verify:self": "node src/self/verify.js",
     "build": "node src/build-site.js",
