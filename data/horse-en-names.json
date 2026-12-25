@@ -2,12 +2,7 @@
 	"_meta": {
 		"schema": "horse-en-names/v1",
 		"source": "jbis.or.jp /horse/{id}/ hdg1-search__sub",
-		"failures": {
-			"0001144181": {
-				"n": 1,
-				"last": "2026-12-25"
-			}
-		},
+		"failures": {},
 		"updated": "2026-12-25"
 	},
 	"horses": {
@@ -1954,6 +1949,36 @@
 		"0001441598": {
 			"en": "La Jolla Flavor(USA)",
 			"name": "ラホーヤフレイバー(USA)",
+			"at": "2026-12-25"
+		},
+		"0001144181": {
+			"en": "A Shin Top(USA)",
+			"name": "エーシントップ(USA)",
+			"at": "2026-12-25"
+		},
+		"0001441818": {
+			"en": "New Intrigue(IRE)",
+			"name": "ニューイントリーグ(IRE)",
+			"at": "2026-12-25"
+		},
+		"0001444355": {
+			"en": "La La Malbec(USA)",
+			"name": "ララマルベック(USA)",
+			"at": "2026-12-25"
+		},
+		"0001444346": {
+			"en": "Great Deal(USA)",
+			"name": "グレートディール(USA)",
+			"at": "2026-12-25"
+		},
+		"0001401317": {
+			"en": "Piko Tender(AUS)",
+			"name": "ピコテンダー(AUS)",
+			"at": "2026-12-25"
+		},
+		"0001444366": {
+			"en": "Dragon Giorno(USA)",
+			"name": "ドラゴンジョルノ(USA)",
 			"at": "2026-12-25"
 		}
 	}
