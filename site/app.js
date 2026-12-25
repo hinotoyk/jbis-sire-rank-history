@@ -57,6 +57,40 @@ const FIXED_SIRE = { id: "0001237042", name: "コントレイル" };
 const CURVE_MAX = 12;
 const jbisUrl = (id) => `https://www.jbis.or.jp/horse/${id}/`;
 
+// ============================================================
+// 跨站马名港译（ruby 注音式，2026-12-25 移植自 yunji-web/kzn-web）：
+// horse-names.js 命中 maming-tongyi 马名字典 → 译名为主名、原名小字注上方；
+// 未命中 / 字典未就绪 / 同名消歧失败 → 原文（fail-closed），数据原值一律不动。
+// 本站 sire/repProgeny 自带 JBIS 马匹 id → 模块内优先按 id 精确命中。
+// ============================================================
+const hnHit = (o) => (window.JB && JB.horseNames ? JB.horseNames.hit(o) : null);
+// DOM 文本用：两层式（.hn）—— 主行 = 译名（命中）或原文；副行 = 原名（小字弱化）。
+// 未命中也输出空副行占位 → 表格每行等高，配合 td vertical-align:top 让順位等
+// 单行列与主行文字对齐（ruby 注音式的行内基线错位已弃用，2026-12-25 用户反馈）。
+// 调用方负责外层超链/容器。
+const nameRuby = (o) => {
+  const raw = esc(o?.name);
+  const h = hnHit(o);
+  return `<span class="hn"><span class="hn-main">${h ? esc(h.sc) : raw}</span><span class="hn-sub">${h ? raw : ""}</span></span>`;
+};
+// 图表轴/图例用纯文本：命中 → 译名；未命中 → 原文
+const nameCn = (o) => {
+  const h = hnHit(o);
+  return h ? h.sc : String(o?.name ?? "");
+};
+// 字典就绪后重刷当前视图：首屏不等字典（慢速网络下先出原文数据），
+// 就绪后原地换译名；两次渲染都不带动效，避免二次 stagger
+let hnReady = false;
+JB.horseNames.ready().then(() => {
+  if (hnReady) return; // 字典加载失败的二次 resolve 不重刷
+  hnReady = true;
+  if (!state.latest) return; // 首屏渲染还没跑 → 首次渲染自然用上译名
+  renderHero();
+  renderBar();
+  renderTable();
+  renderLine();
+});
+
 // 深链：?type=...&year=...（theme 见上）
 const qsType = new URLSearchParams(location.search).get("type");
 const qsYear = (() => { const y = new URLSearchParams(location.search).get("year"); return y ? parseInt(y, 10) : null; })();
@@ -614,7 +648,7 @@ function renderHero() {
     return;
   }
   $("#hero-no").textContent = r.rank;
-  $("#hero-name").innerHTML = `<a class="sire-link" href="${jbisUrl(r.sire.id)}" target="_blank" rel="noopener">${esc(r.sire.name)}</a>`;
+  $("#hero-name").innerHTML = `<a class="sire-link" href="${jbisUrl(r.sire.id)}" target="_blank" rel="noopener" title="${esc(r.sire.name)}">${nameRuby(r.sire)}</a>`;
   $("#hero-sub").textContent = `${L.jp}${L.year ? `（${L.year}）` : ""} · ${L.date}`;
   const stats = [
     { label: "賞金全般", value: fmt(r.prizeOverall, 1), unit: "万円" },
@@ -645,7 +679,12 @@ function renderBar() {
       formatter: (ps) => {
         const r = top[ps[0].dataIndex];
         const gap = gapToPrev(L, r);
-        return `${esc(r.sire.name)}（#${r.rank}）<br/>賞金全般：${fmt(r.prizeOverall, 1)} 万円<br/>賞金重賞：${fmt(r.prizeGraded, 1)} 万円<br/>${gap != null ? `距上一名：${fmtManOku(gap)}円<br/>` : ""}勝利：${fmt(r.wins)} / ${fmt(r.winners)} 頭<br/>重賞：${fmt(r.gradedWins)} / ${fmt(r.gradedWinners)} 頭`;
+        // 命中字典 → 第一行译名 + #名次、第二行弱化原名；未命中 → 原文单行
+        const h = hnHit(r.sire);
+        const head = h
+          ? `${esc(h.sc)}（#${r.rank}）<br/><span style="opacity:.62">${esc(r.sire.name)}</span>`
+          : `${esc(r.sire.name)}（#${r.rank}）`;
+        return `${head}<br/>賞金全般：${fmt(r.prizeOverall, 1)} 万円<br/>賞金重賞：${fmt(r.prizeGraded, 1)} 万円<br/>${gap != null ? `距上一名：${fmtManOku(gap)}円<br/>` : ""}勝利：${fmt(r.wins)} / ${fmt(r.winners)} 頭<br/>重賞：${fmt(r.gradedWins)} / ${fmt(r.gradedWinners)} 頭`;
       },
     },
     grid: { left: narrow ? 112 : 156, right: narrow ? 52 : 56, top: 10, bottom: 30 },
@@ -660,7 +699,7 @@ function renderBar() {
     },
     yAxis: {
       type: "category",
-      data: top.map((r) => r.sire.name),
+      data: top.map((r) => nameCn(r.sire)), // 类目轴用译名（命中才换，未命中原文）
       inverse: true,
       axisLabel: { fontSize: 11.5, color: T.ink, fontFamily: FONT_BODY, width: narrow ? 100 : 148, overflow: "truncate" },
       axisLine: { lineStyle: { color: T.axis } },
@@ -762,9 +801,10 @@ async function renderLine() {
       if (!isSelf) return p.rank;
       return p.ranks ? p.ranks[k] ?? null : null;
     });
-    return { name: h.sire.name, vals, symbol: CURVE_SYMBOLS[i % CURVE_SYMBOLS.length] };
+    return { name: nameCn(h.sire), orig: h.sire.name, vals, symbol: CURVE_SYMBOLS[i % CURVE_SYMBOLS.length] }; // 图例/系列名用译名（命中才换）
   });
   state.lineMeta = Object.fromEntries(series.map((s) => [s.name, s.vals]));
+  state.lineOrig = series.map((s) => s.orig); // tooltip 里与译名并展的原名（按 seriesIndex 对齐）
 
   const c = chart("chart-line");
   c.off("legendselectchanged");
@@ -781,8 +821,13 @@ async function renderLine() {
       borderColor: T.tipLine,
       textStyle: { color: T.ink, fontSize: 12 },
       formatter: (ps) => {
+        // 系列名已是译名（命中时）：原名不同则括注展示（译名（原名）），未命中保持原文
         const rows = ps
-          .map((p) => `${p.marker}${esc(p.seriesName)}：${p.value == null ? "—" : "第 " + p.value + " 名"}`)
+          .map((p) => {
+            const orig = (state.lineOrig || [])[p.seriesIndex];
+            const nm = orig && orig !== p.seriesName ? `${esc(p.seriesName)}（${esc(orig)}）` : esc(p.seriesName);
+            return `${p.marker}${nm}：${p.value == null ? "—" : "第 " + p.value + " 名"}`;
+          })
           .join("<br/>");
         return `${ps[0]?.axisValue || ""}<br/>${rows}`;
       },
@@ -855,12 +900,12 @@ function renderTablePc(L) {
     if (state.curve.has(r.sire.id)) tr.classList.add("picked");
     // 自算榜 16 列定宽后长名会被省略号截断，title 兜住完整名（官方榜一样受益，无副作用）
     const sireLink = r.sire.id
-      ? `<a class="sire-link" href="${jbisUrl(r.sire.id)}" target="_blank" rel="noopener" title="${esc(r.sire.name)}">${esc(r.sire.name)}</a>`
-      : `<span title="${esc(r.sire.name)}">${esc(r.sire.name)}</span>`;
+      ? `<a class="sire-link" href="${jbisUrl(r.sire.id)}" target="_blank" rel="noopener" title="${esc(r.sire.name)}">${nameRuby(r.sire)}</a>`
+      : `<span title="${esc(r.sire.name)}">${nameRuby(r.sire)}</span>`;
     const rep = r.repProgeny
       ? r.repProgeny.id
-        ? `<a class="sire-link" href="${jbisUrl(r.repProgeny.id)}" target="_blank" rel="noopener" title="${esc(r.repProgeny.name)}">${esc(r.repProgeny.name)}</a>`
-        : `<span title="${esc(r.repProgeny.name)}">${esc(r.repProgeny.name)}</span>`
+        ? `<a class="sire-link" href="${jbisUrl(r.repProgeny.id)}" target="_blank" rel="noopener" title="${esc(r.repProgeny.name)}">${nameRuby(r.repProgeny)}</a>`
+        : `<span title="${esc(r.repProgeny.name)}">${nameRuby(r.repProgeny)}</span>`
       : "—";
     tr.title = "点击加入/移出排名曲线";
     const aeiCell = hasAeiGraded(L)
@@ -904,12 +949,12 @@ function mbCardHTML(r) {
   const ch = r.change?.[state.period];
   const gap = gapToPrev(L, r);
   const sireLink = r.sire.id
-    ? `<a class="sire-link" href="${jbisUrl(r.sire.id)}" target="_blank" rel="noopener">${esc(r.sire.name)}</a>`
-    : esc(r.sire.name);
+    ? `<a class="sire-link" href="${jbisUrl(r.sire.id)}" target="_blank" rel="noopener" title="${esc(r.sire.name)}">${nameRuby(r.sire)}</a>`
+    : `<span title="${esc(r.sire.name)}">${nameRuby(r.sire)}</span>`;
   const rep = r.repProgeny
     ? r.repProgeny.id
-      ? `<a class="sire-link" href="${jbisUrl(r.repProgeny.id)}" target="_blank" rel="noopener">${esc(r.repProgeny.name)}</a>`
-      : esc(r.repProgeny.name)
+      ? `<a class="sire-link" href="${jbisUrl(r.repProgeny.id)}" target="_blank" rel="noopener" title="${esc(r.repProgeny.name)}">${nameRuby(r.repProgeny)}</a>`
+      : `<span title="${esc(r.repProgeny.name)}">${nameRuby(r.repProgeny)}</span>`
     : "—";
   return `
     <div class="mb-card${r.rank <= 3 ? " top3" : ""}${state.curve.has(r.sire.id) ? " picked" : ""}" data-sire="${r.sire.id || ""}">
@@ -1059,7 +1104,7 @@ async function openDrill(sireId) {
   const periodLabel = { daily: "日", weekly: "周", monthly: "月", yearly: "年" }[state.period];
   const surfLabel = SELF_SURFS.find((x) => x.key === state.surface)?.label || "合計";
   const sexLabel = SELF_SEXES.find((x) => x.key === state.sex)?.label || "合計";
-  $("#drill-title").textContent = row ? row.sire.name : sireId;
+  $("#drill-title").textContent = row ? nameCn(row.sire) : sireId; // 弹层标题随字典换译名（未命中原文）
   $("#drill-sub").textContent = `期間=${periodLabel} ・ ${surfLabel} ・ ${sexLabel}`;
 
   const body = $("#drill-body");
@@ -1101,7 +1146,7 @@ async function openDrill(sireId) {
           <td>${x.d.slice(5)}</td>
           <td>${esc(x.c)}</td>
           <td class="dl">${esc(x.r)}${x.g ? `<span class="g">${esc(x.g)}</span>` : ""}</td>
-          <td class="dl"><a href="${jbisUrl(x.i)}" target="_blank" rel="noopener">${esc(x.h)}</a></td>
+          <td class="dl"><a href="${jbisUrl(x.i)}" target="_blank" rel="noopener" title="${esc(x.h)}">${nameRuby({ id: x.i, name: x.h })}</a></td>
           <td class="num">${x.k ? x.k + "着" : "—"}</td>
           <td class="num">${x.m ? x.m : "—"}${x.u === "j" ? "（障）" : ""}</td>
           <td class="num">${fmt(x.p, 1)}</td>
