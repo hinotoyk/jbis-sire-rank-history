@@ -3,7 +3,7 @@
 		"schema": "horse-en-names/v1",
 		"source": "jbis.or.jp /horse/{id}/ hdg1-search__sub",
 		"failures": {},
-		"updated": "2026-12-26"
+		"updated": "2026-12-27"
 	},
 	"horses": {
 		"0001330729": {
