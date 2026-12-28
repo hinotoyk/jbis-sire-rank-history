@@ -3,7 +3,7 @@
 		"schema": "horse-en-names/v1",
 		"source": "jbis.or.jp /horse/{id}/ hdg1-search__sub",
 		"failures": {},
-		"updated": "2026-12-27"
+		"updated": "2026-12-28"
 	},
 	"horses": {
 		"0001330729": {
@@ -1980,6 +1980,36 @@
 			"en": "Dragon Giorno(USA)",
 			"name": "ドラゴンジョルノ(USA)",
 			"at": "2026-12-25"
+		},
+		"0001429419": {
+			"en": "American Stella(USA)",
+			"name": "アメリカンステラ(USA)",
+			"at": "2026-12-28"
+		},
+		"0001444348": {
+			"en": "Nephrite Color(USA)",
+			"name": "ネフライトカラー(USA)",
+			"at": "2026-12-28"
+		},
+		"0001444225": {
+			"en": "Night Amethyst(AUS)",
+			"name": "ナイトアメジスト(AUS)",
+			"at": "2026-12-28"
+		},
+		"0001444870": {
+			"en": "I My Me(USA)",
+			"name": "アイマイミー(USA)",
+			"at": "2026-12-28"
+		},
+		"0001441821": {
+			"en": "Glucksklee(IRE)",
+			"name": "グリュックスクレー(IRE)",
+			"at": "2026-12-28"
+		},
+		"0001417766": {
+			"en": "Talimarjan(FR)",
+			"name": "タリマルジャン(FR)",
+			"at": "2026-12-28"
 		}
 	}
 }
