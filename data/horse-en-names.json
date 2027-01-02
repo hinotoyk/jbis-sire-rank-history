@@ -3,7 +3,7 @@
 		"schema": "horse-en-names/v1",
 		"source": "jbis.or.jp /horse/{id}/ hdg1-search__sub",
 		"failures": {},
-		"updated": "2027-01-01"
+		"updated": "2027-01-02"
 	},
 	"horses": {
 		"0001330729": {
@@ -2010,6 +2010,11 @@
 			"en": "Talimarjan(FR)",
 			"name": "タリマルジャン(FR)",
 			"at": "2026-12-28"
+		},
+		"0001398703": {
+			"en": "Advance Authen(USA)",
+			"name": "アドバンスオーセン(USA)",
+			"at": "2027-01-02"
 		}
 	}
 }
